@@ -9,8 +9,9 @@ src-tauri/gen/
 # Local user runtime cache & extracted icons (protect personal machine software list)
 data/
 
-# Compiled standalone binary in workspace root (publish via GitHub Releases instead)
+# Compiled standalone binary & portable zip in workspace root (publish via GitHub Releases instead)
 ToolShelf.exe
+*.zip
 
 # OS / Editor files
 .DS_Store
