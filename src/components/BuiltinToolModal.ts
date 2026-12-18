@@ -1,8 +1,9 @@
 import { BUILTIN_TOOLS } from "../builtinTools";
-import { ICONS, escapeHtml } from "../icons";
+import { ICONS, escapeHtml, highlightText } from "../icons";
 import type {
   BuiltinToolId,
   CmdTemplate,
+  GlossaryItem,
   HostsProfile,
   ImageCompressReport,
   ListeningPort,
@@ -43,12 +44,18 @@ export interface BuiltinToolModalState {
   qrSvg: string;
   rmbInput: string;
   tsInput: string;
-  // 6. CmdShelf
+  // 6. CmdShelf + Glossary
+  cmdSubTab: "templates" | "glossary";
   cmdList: CmdTemplate[];
   cmdGroup: string;
+  cmdSearch: string;
   cmdSelectedId: string;
   cmdVars: Record<string, string>;
   cmdAddOpen: boolean;
+  glossaryList: GlossaryItem[];
+  glossaryCat: string;
+  glossarySearch: string;
+  glossaryAddOpen: boolean;
   // 7. SaveShelf
   saveTargets: SaveTarget[];
   saveExpandedId: string | null;
@@ -94,11 +101,17 @@ export function createInitialBuiltinState(): BuiltinToolModalState {
     qrSvg: "",
     rmbInput: "12345.67",
     tsInput: String(Math.floor(Date.now() / 1000)),
+    cmdSubTab: "templates",
     cmdList: [],
     cmdGroup: "全部",
+    cmdSearch: "",
     cmdSelectedId: "",
     cmdVars: {},
     cmdAddOpen: false,
+    glossaryList: [],
+    glossaryCat: "全部",
+    glossarySearch: "",
+    glossaryAddOpen: false,
     saveTargets: [],
     saveExpandedId: null,
     saveSnapshots: [],
@@ -273,7 +286,7 @@ export function renderBuiltinToolModal(st: BuiltinToolModalState): string {
           </div>
           <button class="icon-act-btn" data-action="close-builtin-tool">${ICONS.close}</button>
         </div>
-        <div class="modal-body">${body}</div>
+        <div class="modal-body" data-scroll-preserve="bt-modal-body">${body}</div>
       </div>
     </div>
   `;
@@ -621,10 +634,62 @@ function renderQrRmbBody(st: BuiltinToolModalState): string {
 }
 
 function renderCmdShelfBody(st: BuiltinToolModalState): string {
-  const groups = ["全部", "办公公式", "视频与图片", "Git与开发", "Windows排障", "自定义模板"];
-  const filtered = st.cmdList.filter(
-    (c) => st.cmdGroup === "全部" || c.group === st.cmdGroup
-  );
+  return `
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;border-bottom:1px solid var(--border-color);padding-bottom:8px;">
+      <div style="display:flex;gap:6px;">
+        <button
+          class="view-tab-btn ${st.cmdSubTab === "templates" ? "active" : ""}"
+          style="border:1px solid var(--border-color);"
+          data-action="bt-cmd-subtab"
+          data-subtab="templates"
+        >
+          📋 模板与命令库 (${st.cmdList.length})
+        </button>
+        <button
+          class="view-tab-btn ${st.cmdSubTab === "glossary" ? "active" : ""}"
+          style="border:1px solid var(--border-color);"
+          data-action="bt-cmd-subtab"
+          data-subtab="glossary"
+        >
+          📖 名词解释、翻译与权威网站 (${st.glossaryList.length})
+        </button>
+      </div>
+      ${
+        st.cmdSubTab === "templates"
+          ? `<button class="btn btn-sm btn-primary" data-action="bt-cmd-toggle-add">
+              ${ICONS.plus}<span>${st.cmdAddOpen ? "取消新增" : "新增模板"}</span>
+            </button>`
+          : `<button class="btn btn-sm btn-primary" data-action="bt-gloss-toggle-add">
+              ${ICONS.plus}<span>${st.glossaryAddOpen ? "取消新增" : "收藏名词/网站"}</span>
+            </button>`
+      }
+    </div>
+
+    ${st.cmdSubTab === "templates" ? renderTemplatesTab(st) : renderGlossaryTab(st)}
+  `;
+}
+
+function renderTemplatesTab(st: BuiltinToolModalState): string {
+  const groups = [
+    "全部",
+    "财务与表格",
+    "办公与沟通",
+    "AI提示词",
+    "编程与开发",
+    "影音与图片",
+    "系统与排障",
+    "自定义模板",
+  ];
+  const q = st.cmdSearch.trim().toLowerCase();
+  const filtered = st.cmdList.filter((c) => {
+    if (st.cmdGroup !== "全部" && c.group !== st.cmdGroup) return false;
+    if (!q) return true;
+    return [c.title, c.group, c.description, c.template]
+      .join(" ")
+      .toLowerCase()
+      .includes(q);
+  });
+
   const selected =
     filtered.find((c) => c.id === st.cmdSelectedId) ?? filtered[0] ?? null;
 
@@ -632,18 +697,24 @@ function renderCmdShelfBody(st: BuiltinToolModalState): string {
   const rendered = selected ? renderTemplateString(selected.template, st.cmdVars) : "";
 
   return `
-    <div class="bt-tabs">
-      ${groups
-        .map(
-          (g) =>
-            `<button class="capsule-btn ${st.cmdGroup === g ? "active" : ""}" data-action="bt-cmd-group" data-group="${escapeHtml(
-              g
-            )}">${escapeHtml(g)}</button>`
-        )
-        .join("")}
-      <button class="btn btn-sm btn-primary" style="margin-left:auto;" data-action="bt-cmd-toggle-add">
-        ${ICONS.plus}<span>${st.cmdAddOpen ? "取消新增" : "新增自定义模板"}</span>
-      </button>
+    <div style="display:flex;gap:8px;align-items:center;margin-bottom:8px;flex-wrap:wrap;">
+      <input
+        id="bt-cmd-search"
+        class="form-control"
+        style="max-width:250px;"
+        placeholder="搜索模板（如 增值税、XLOOKUP、周报、Git、FFmpeg）..."
+        value="${escapeHtml(st.cmdSearch)}"
+      />
+      <div style="display:flex;gap:5px;flex-wrap:wrap;flex:1;">
+        ${groups
+          .map(
+            (g) =>
+              `<button class="capsule-btn ${st.cmdGroup === g ? "active" : ""}" data-action="bt-cmd-group" data-group="${escapeHtml(
+                g
+              )}">${escapeHtml(g)}</button>`
+          )
+          .join("")}
+      </div>
     </div>
 
     ${
@@ -654,10 +725,12 @@ function renderCmdShelfBody(st: BuiltinToolModalState): string {
           <input id="bt-cmd-new-title" class="form-control" placeholder="模板标题（如：常用报销邮件回复）" />
           <select id="bt-cmd-new-group" class="form-control">
             <option value="自定义模板">自定义模板</option>
-            <option value="办公公式">办公公式</option>
-            <option value="视频与图片">视频与图片</option>
-            <option value="Git与开发">Git与开发</option>
-            <option value="Windows排障">Windows排障</option>
+            <option value="财务与表格">财务与表格</option>
+            <option value="办公与沟通">办公与沟通</option>
+            <option value="AI提示词">AI提示词</option>
+            <option value="编程与开发">编程与开发</option>
+            <option value="影音与图片">影音与图片</option>
+            <option value="系统与排障">系统与排障</option>
           </select>
         </div>
         <textarea id="bt-cmd-new-body" class="form-control" placeholder="模板内容，支持使用 {{变量名:默认值}} 动态填空，例如：您好 {{姓名:张经理}}，附件为 {{月份:12}} 月报表。"></textarea>
@@ -669,11 +742,14 @@ function renderCmdShelfBody(st: BuiltinToolModalState): string {
         : ""
     }
 
-    <div style="display:grid;grid-template-columns:250px 1fr;gap:12px;">
-      <div style="max-height:360px;overflow-y:auto;">
-        ${filtered
-          .map(
-            (c) => `
+    <div style="display:grid;grid-template-columns:270px 1fr;gap:12px;">
+      <div data-scroll-preserve="cmd-list" style="max-height:410px;overflow-y:auto;padding-right:3px;">
+        ${
+          filtered.length === 0
+            ? `<div style="padding:20px;text-align:center;color:var(--text-muted);">未找到匹配模板</div>`
+            : filtered
+                .map(
+                  (c) => `
           <div
             class="bt-list-item"
             style="cursor:pointer;${
@@ -684,9 +760,14 @@ function renderCmdShelfBody(st: BuiltinToolModalState): string {
             data-action="bt-cmd-select"
             data-id="${escapeHtml(c.id)}"
           >
-            <div style="min-width:0;">
-              <div style="font-weight:600;">${escapeHtml(c.title)}</div>
-              <div style="font-size:11px;color:var(--text-muted);">${escapeHtml(c.group)}</div>
+            <div style="min-width:0;flex:1;">
+              <div style="font-weight:600;line-height:1.35;">${highlightText(
+                c.title,
+                st.cmdSearch
+              )}</div>
+              <div style="font-size:11px;color:var(--text-muted);margin-top:2px;">${escapeHtml(
+                c.group
+              )}</div>
             </div>
             ${
               c.is_custom
@@ -697,24 +778,26 @@ function renderCmdShelfBody(st: BuiltinToolModalState): string {
             }
           </div>
         `
-          )
-          .join("")}
+                )
+                .join("")
+        }
       </div>
 
-      <div>
+      <div data-scroll-preserve="cmd-detail" style="max-height:410px;overflow-y:auto;padding-right:4px;">
         ${
           selected
             ? `
-          <div style="font-weight:700;font-size:14px;margin-bottom:3px;">${escapeHtml(
-            selected.title
-          )}</div>
+          <div style="display:flex;align-items:center;gap:6px;margin-bottom:4px;">
+            <span class="pill pill-atlas-linked">${escapeHtml(selected.group)}</span>
+            <span style="font-weight:700;font-size:14.5px;">${escapeHtml(selected.title)}</span>
+          </div>
           <div style="font-size:12px;color:var(--text-secondary);margin-bottom:10px;">${escapeHtml(
             selected.description
           )}</div>
           ${
             vars.length > 0
               ? `<div class="info-kv-box">
-                  <div class="form-label">填写变量自动拼装</div>
+                  <div class="form-label">填写变量自动拼装（实时生效）</div>
                   <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:5px;">
                     ${vars
                       .map(
@@ -737,16 +820,150 @@ function renderCmdShelfBody(st: BuiltinToolModalState): string {
               : ""
           }
           <div class="form-label">生成结果（一键复制直接使用）</div>
-          <pre class="code-block" style="white-space:pre-wrap;margin-bottom:10px;">${escapeHtml(
+          <pre class="code-block" style="white-space:pre-wrap;margin-bottom:10px;line-height:1.55;">${escapeHtml(
             rendered
           )}</pre>
           <button class="btn btn-primary" data-action="copy-url" data-url="${escapeHtml(
             rendered
           )}">${ICONS.copy}<span>一键复制生成结果</span></button>
         `
-            : `<div class="empty-state">暂无模板</div>`
+            : `<div class="empty-state">请从左侧选择一个模板</div>`
         }
       </div>
+    </div>
+  `;
+}
+
+function renderGlossaryTab(st: BuiltinToolModalState): string {
+  const cats = ["全部", "办公与财务", "文件与影音", "电脑与硬件", "网络与安全", "编程与开发", "AI与大模型"];
+  const q = st.glossarySearch.trim().toLowerCase();
+  const filtered = st.glossaryList.filter((item) => {
+    if (st.glossaryCat !== "全部" && item.category !== st.glossaryCat) return false;
+    if (!q) return true;
+    return [
+      item.term,
+      item.translation,
+      item.category,
+      item.explanation,
+      item.example,
+      item.url_label,
+    ]
+      .join(" ")
+      .toLowerCase()
+      .includes(q);
+  });
+
+  return `
+    <div style="display:flex;gap:8px;align-items:center;margin-bottom:8px;flex-wrap:wrap;">
+      <input
+        id="bt-gloss-search"
+        class="form-control"
+        style="max-width:260px;"
+        placeholder="搜英文缩写或中文词（如 EXIF、ROI、专票、DNS、MCP）..."
+        value="${escapeHtml(st.glossarySearch)}"
+      />
+      <div style="display:flex;gap:5px;flex-wrap:wrap;flex:1;">
+        ${cats
+          .map(
+            (c) =>
+              `<button class="capsule-btn ${st.glossaryCat === c ? "active" : ""}" data-action="bt-gloss-cat" data-cat="${escapeHtml(
+                c
+              )}">${escapeHtml(c)}</button>`
+          )
+          .join("")}
+      </div>
+    </div>
+
+    ${
+      st.glossaryAddOpen
+        ? `
+      <div class="info-kv-box" style="border-color:var(--accent);">
+        <div style="display:grid;grid-template-columns:1fr 1fr 130px;gap:8px;margin-bottom:8px;">
+          <input id="bt-gloss-term" class="form-control" placeholder="英文/术语名（如：VPN / SLA）" />
+          <input id="bt-gloss-trans" class="form-control" placeholder="中文翻译（如：虚拟专用网络）" />
+          <select id="bt-gloss-cat-sel" class="form-control">
+            <option value="办公与财务">办公与财务</option>
+            <option value="文件与影音">文件与影音</option>
+            <option value="电脑与硬件">电脑与硬件</option>
+            <option value="网络与安全">网络与安全</option>
+            <option value="编程与开发">编程与开发</option>
+            <option value="AI与大模型">AI与大模型</option>
+          </select>
+        </div>
+        <textarea id="bt-gloss-exp" class="form-control" style="min-height:50px;margin-bottom:8px;" placeholder="大白话解释（一句话说明它是干嘛的）..."></textarea>
+        <div style="display:grid;grid-template-columns:1fr 1fr auto;gap:8px;">
+          <input id="bt-gloss-url" class="form-control" placeholder="参考官网/常用网址（可选 https://...）" />
+          <input id="bt-gloss-url-label" class="form-control" placeholder="网址标题（如：国税局查验平台）" />
+          <button class="btn btn-primary" data-action="bt-gloss-save-new">保存收藏</button>
+        </div>
+      </div>
+    `
+        : ""
+    }
+
+    <div data-scroll-preserve="gloss-list" style="max-height:410px;overflow-y:auto;padding-right:4px;">
+      ${
+        filtered.length === 0
+          ? `<div class="empty-state">没有匹配的名词解释，试试更换关键词或点击右上角自己收藏一条！</div>`
+          : filtered
+              .map(
+                (item) => `
+          <div class="bt-list-item" style="flex-direction:column;align-items:stretch;gap:5px;padding:10px 12px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+              <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">
+                <strong style="font-size:13.5px;color:var(--text-primary);">${highlightText(
+                  item.term,
+                  st.glossarySearch
+                )}</strong>
+                <span class="pill pill-atlas-linked">${highlightText(
+                  item.translation,
+                  st.glossarySearch
+                )}</span>
+                <span class="pill" style="background:var(--bg-subtle);color:var(--text-muted);">${escapeHtml(
+                  item.category
+                )}</span>
+              </div>
+              <div style="display:flex;gap:5px;align-items:center;">
+                ${
+                  item.url
+                    ? `<button
+                        class="btn btn-sm"
+                        data-action="open-url"
+                        data-url="${escapeHtml(item.url)}"
+                        title="${escapeHtml(item.url)}"
+                      >${ICONS.globe}<span>${escapeHtml(item.url_label || "权威参考")}</span></button>
+                      <button
+                        class="btn btn-sm"
+                        data-action="copy-url"
+                        data-url="${escapeHtml(item.url)}"
+                        title="复制网址"
+                      >${ICONS.copy}</button>`
+                    : ""
+                }
+                ${
+                  item.is_custom
+                    ? `<button class="btn btn-sm" data-action="bt-gloss-del" data-id="${escapeHtml(
+                        item.id
+                      )}">删</button>`
+                    : ""
+                }
+              </div>
+            </div>
+            <div style="font-size:12.5px;color:var(--text-primary);line-height:1.55;">
+              ${highlightText(item.explanation, st.glossarySearch)}
+            </div>
+            ${
+              item.example
+                ? `<div style="font-size:11.5px;color:var(--text-muted);">
+                    💡 场景：${highlightText(item.example, st.glossarySearch)}
+                  </div>`
+                : ""
+            }
+          </div>
+        `
+              )
+              .join("")
+      }
     </div>
   `;
 }
@@ -762,7 +979,7 @@ function renderSaveShelfBody(st: BuiltinToolModalState): string {
       </button>
     </div>
 
-    <div style="max-height:390px;overflow-y:auto;">
+    <div data-scroll-preserve="save-list" style="max-height:390px;overflow-y:auto;">
       ${st.saveTargets
         .map((t) => {
           const isExp = st.saveExpandedId === t.id;
@@ -875,7 +1092,7 @@ function renderPathTab(st: BuiltinToolModalState): string {
         </button>
       </div>
     </div>
-    <div style="max-height:330px;overflow-y:auto;">
+    <div data-scroll-preserve="diag-list" style="max-height:330px;overflow-y:auto;">
       ${rep.entries
         .map(
           (e) => `
@@ -920,7 +1137,7 @@ function renderPortsTab(st: BuiltinToolModalState): string {
       )}" />
       <button class="btn" data-action="bt-diag-refresh-ports">${ICONS.refresh}<span>刷新端口</span></button>
     </div>
-    <div style="max-height:330px;overflow-y:auto;">
+    <div data-scroll-preserve="diag-list" style="max-height:330px;overflow-y:auto;">
       ${
         list.length === 0
           ? `<div class="empty-state">无匹配的监听端口</div>`

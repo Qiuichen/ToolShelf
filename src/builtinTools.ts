@@ -18,6 +18,15 @@ export const BUILTIN_CATEGORIES: ReadonlyArray<BuiltinToolDef["category"]> = [
 
 export const BUILTIN_TOOLS: BuiltinToolDef[] = [
   {
+    id: "builtin:cmd_shelf",
+    name: "模板命令与名词词典 (CmdShelf)",
+    shortName: "模板与词典",
+    category: "内置 · 效率资产",
+    summary: "内置财务/办公/AI/编程/FFmpeg 45+ 填空模板 + 46+ 高频中英术语翻译、大白话解释与权威官网速查",
+    tags: ["财务公式", "编程命令", "AI提示词", "名词解释翻译", "常用官网"],
+    svgIcon: `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>`,
+  },
+  {
     id: "builtin:pdf",
     name: "PDF 离线排版台",
     shortName: "PDF 排版",
@@ -61,15 +70,6 @@ export const BUILTIN_TOOLS: BuiltinToolDef[] = [
     summary: "断网生成高清 PNG 二维码（开会传内网链接/文本），集成报销财务人民币大写转换与时间戳速算",
     tags: ["离线二维码", "人民币大写", "报销财务", "时间戳转换", "开会分享"],
     svgIcon: `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM18 18h3v3h-3zM18 14h3M14 18v3"/></svg>`,
-  },
-  {
-    id: "builtin:cmd_shelf",
-    name: "模板与命令箱 (CmdShelf)",
-    shortName: "模板命令箱",
-    category: "内置 · 效率资产",
-    summary: "内置 Excel 高频公式、会议纪要、FFmpeg、Git 与 Windows 排障模板，支持 {{变量}} 填空一键生成复制",
-    tags: ["Excel公式", "办公模板", "FFmpeg命令", "Git救命命令", "变量填空"],
-    svgIcon: `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>`,
   },
   {
     id: "builtin:save_shelf",

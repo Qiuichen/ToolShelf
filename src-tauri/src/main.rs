@@ -953,6 +953,32 @@ fn bt_cmd_delete(
 }
 
 #[tauri::command]
+fn bt_glossary_list(
+    state: State<'_, SharedState>,
+) -> Result<Vec<builtin_tools::glossary::GlossaryItem>, String> {
+    let data_dir = state.lock().map_err(|_| "状态锁异常".to_string())?.storage.data_dir.clone();
+    Ok(builtin_tools::glossary::load_all_glossary(&data_dir))
+}
+
+#[tauri::command]
+fn bt_glossary_save(
+    item: builtin_tools::glossary::GlossaryItem,
+    state: State<'_, SharedState>,
+) -> Result<Vec<builtin_tools::glossary::GlossaryItem>, String> {
+    let data_dir = state.lock().map_err(|_| "状态锁异常".to_string())?.storage.data_dir.clone();
+    builtin_tools::glossary::save_custom_glossary(&data_dir, item)
+}
+
+#[tauri::command]
+fn bt_glossary_delete(
+    id: String,
+    state: State<'_, SharedState>,
+) -> Result<Vec<builtin_tools::glossary::GlossaryItem>, String> {
+    let data_dir = state.lock().map_err(|_| "状态锁异常".to_string())?.storage.data_dir.clone();
+    builtin_tools::glossary::delete_custom_glossary(&data_dir, &id)
+}
+
+#[tauri::command]
 fn bt_save_list(state: State<'_, SharedState>) -> Result<Vec<builtin_tools::assets_tool::SaveTarget>, String> {
     let data_dir = state.lock().map_err(|_| "状态锁异常".to_string())?.storage.data_dir.clone();
     Ok(builtin_tools::assets_tool::list_save_targets(&data_dir))
@@ -1112,6 +1138,9 @@ fn main() {
             bt_cmd_list,
             bt_cmd_save,
             bt_cmd_delete,
+            bt_glossary_list,
+            bt_glossary_save,
+            bt_glossary_delete,
             bt_save_list,
             bt_save_add_custom,
             bt_save_create_snapshot,

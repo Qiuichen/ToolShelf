@@ -5,6 +5,7 @@ import type {
   BootstrapPayload,
   CmdTemplate,
   FolderDeleteCheck,
+  GlossaryItem,
   HostsProfile,
   ImageCompressReport,
   ListeningPort,
@@ -173,6 +174,15 @@ export const api = {
   },
   btCmdDelete(id: string): Promise<CmdTemplate[]> {
     return invoke<CmdTemplate[]>("bt_cmd_delete", { id });
+  },
+  btGlossaryList(): Promise<GlossaryItem[]> {
+    return invoke<GlossaryItem[]>("bt_glossary_list");
+  },
+  btGlossarySave(item: GlossaryItem): Promise<GlossaryItem[]> {
+    return invoke<GlossaryItem[]>("bt_glossary_save", { item });
+  },
+  btGlossaryDelete(id: string): Promise<GlossaryItem[]> {
+    return invoke<GlossaryItem[]>("bt_glossary_delete", { id });
   },
   btSaveList(): Promise<SaveTarget[]> {
     return invoke<SaveTarget[]>("bt_save_list");

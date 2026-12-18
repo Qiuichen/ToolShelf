@@ -1,5 +1,6 @@
 pub mod assets_tool;
 pub mod file_tidy;
+pub mod glossary;
 pub mod image_tool;
 pub mod pdf_tool;
 pub mod qr_tool;

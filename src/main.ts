@@ -210,13 +210,18 @@ function renderApp(): void {
   const selectionEnd =
     activeEl && "selectionEnd" in activeEl ? activeEl.selectionEnd : null;
 
-  // Preserve scroll positions
+  // Preserve scroll positions across main canvas & ALL [data-scroll-preserve] containers inside modals
   const prevTableScroll =
     root.querySelector(".table-scroll")?.scrollTop ?? 0;
   const prevAtlasScroll =
     root.querySelector(".atlas-scroll")?.scrollTop ?? 0;
   const prevSidebarScroll =
     root.querySelector(".sidebar")?.scrollTop ?? 0;
+  const preservedScrolls = new Map<string, number>();
+  root.querySelectorAll<HTMLElement>("[data-scroll-preserve]").forEach((el) => {
+    const key = el.getAttribute("data-scroll-preserve");
+    if (key) preservedScrolls.set(key, el.scrollTop);
+  });
 
   const visibleMyCount = state.apps.filter(
     (a) => !a.hidden && !(state.config.hide_runtimes && a.is_runtime)
@@ -324,6 +329,12 @@ function renderApp(): void {
   if (newAtlasScroll) newAtlasScroll.scrollTop = prevAtlasScroll;
   const newSidebar = root.querySelector(".sidebar");
   if (newSidebar) newSidebar.scrollTop = prevSidebarScroll;
+  preservedScrolls.forEach((top, key) => {
+    const el = root.querySelector<HTMLElement>(
+      `[data-scroll-preserve="${CSS.escape(key)}"]`
+    );
+    if (el) el.scrollTop = top;
+  });
 
   // Bind search input event & restore cursor position
   const searchInput = document.getElementById(
@@ -761,6 +772,10 @@ document.addEventListener("click", async (ev) => {
           state.builtinModal.qrSvg = await api.btQrSvg(state.builtinModal.qrText);
         } else if (bid === "builtin:cmd_shelf") {
           state.builtinModal.cmdList = await api.btCmdList();
+          state.builtinModal.glossaryList = await api.btGlossaryList();
+          if (!state.builtinModal.cmdSelectedId && state.builtinModal.cmdList.length > 0) {
+            state.builtinModal.cmdSelectedId = state.builtinModal.cmdList[0].id;
+          }
         } else if (bid === "builtin:save_shelf") {
           state.builtinModal.saveTargets = await api.btSaveList();
         } else if (bid === "builtin:path_guard") {
@@ -1035,17 +1050,79 @@ document.addEventListener("click", async (ev) => {
       break;
     }
 
-    // 6. CmdShelf
+    // 6. CmdShelf & Glossary
+    case "bt-cmd-subtab": {
+      state.builtinModal.cmdSubTab =
+        actionEl.getAttribute("data-subtab") === "glossary" ? "glossary" : "templates";
+      renderApp();
+      break;
+    }
     case "bt-cmd-group": {
-      state.builtinModal.cmdGroup = actionEl.getAttribute("data-group") || "全部";
+      const nextGroup = actionEl.getAttribute("data-group") || "全部";
+      state.builtinModal.cmdGroup = nextGroup;
+      const firstInGroup = state.builtinModal.cmdList.find(
+        (c) => nextGroup === "全部" || c.group === nextGroup
+      );
+      if (firstInGroup) {
+        state.builtinModal.cmdSelectedId = firstInGroup.id;
+      }
       state.builtinModal.cmdVars = {};
       renderApp();
       break;
     }
     case "bt-cmd-select": {
-      state.builtinModal.cmdSelectedId = actionEl.getAttribute("data-id") || "";
-      state.builtinModal.cmdVars = {};
+      const nextId = actionEl.getAttribute("data-id") || "";
+      if (nextId && nextId !== state.builtinModal.cmdSelectedId) {
+        state.builtinModal.cmdSelectedId = nextId;
+        state.builtinModal.cmdVars = {};
+        renderApp();
+      }
+      break;
+    }
+    case "bt-gloss-cat": {
+      state.builtinModal.glossaryCat = actionEl.getAttribute("data-cat") || "全部";
       renderApp();
+      break;
+    }
+    case "bt-gloss-toggle-add": {
+      state.builtinModal.glossaryAddOpen = !state.builtinModal.glossaryAddOpen;
+      renderApp();
+      break;
+    }
+    case "bt-gloss-save-new": {
+      const term = (document.getElementById("bt-gloss-term") as HTMLInputElement | null)?.value ?? "";
+      const translation = (document.getElementById("bt-gloss-trans") as HTMLInputElement | null)?.value ?? "";
+      const category = (document.getElementById("bt-gloss-cat-sel") as HTMLSelectElement | null)?.value ?? "办公与财务";
+      const explanation = (document.getElementById("bt-gloss-exp") as HTMLTextAreaElement | null)?.value ?? "";
+      const url = (document.getElementById("bt-gloss-url") as HTMLInputElement | null)?.value ?? "";
+      const url_label = (document.getElementById("bt-gloss-url-label") as HTMLInputElement | null)?.value ?? "";
+      try {
+        state.builtinModal.glossaryList = await api.btGlossarySave({
+          id: "",
+          term,
+          translation,
+          category,
+          explanation,
+          example: "",
+          url,
+          url_label,
+          is_custom: true,
+        });
+        state.builtinModal.glossaryAddOpen = false;
+        state.builtinModal.glossaryCat = category;
+        renderApp();
+        showToast("已收藏至本地名词与网址词典");
+      } catch (err) {
+        showToast(String(err));
+      }
+      break;
+    }
+    case "bt-gloss-del": {
+      ev.stopPropagation();
+      const id = actionEl.getAttribute("data-id") || "";
+      state.builtinModal.glossaryList = await api.btGlossaryDelete(id);
+      renderApp();
+      showToast("已删除自定义名词条目");
       break;
     }
     case "bt-cmd-toggle-add": {
@@ -1678,6 +1755,12 @@ document.addEventListener("input", (ev) => {
     renderApp();
   } else if (el.id === "bt-port-filter") {
     state.builtinModal.portFilter = el.value;
+    renderApp();
+  } else if (el.id === "bt-cmd-search") {
+    state.builtinModal.cmdSearch = el.value;
+    renderApp();
+  } else if (el.id === "bt-gloss-search") {
+    state.builtinModal.glossarySearch = el.value;
     renderApp();
   } else if (el.classList.contains("bt-cmd-var-input")) {
     const k = el.getAttribute("data-var-key");

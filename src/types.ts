@@ -212,6 +212,18 @@ export interface CmdTemplate {
   is_custom: boolean;
 }
 
+export interface GlossaryItem {
+  id: string;
+  term: string;
+  translation: string;
+  category: string;
+  explanation: string;
+  example: string;
+  url: string;
+  url_label: string;
+  is_custom: boolean;
+}
+
 export interface SaveTarget {
   id: string;
   name: string;
