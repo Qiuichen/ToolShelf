@@ -1,0 +1,18 @@
+# Dependencies & frontend build
+node_modules/
+dist/
+
+# Rust / Tauri build artifacts
+src-tauri/target/
+src-tauri/gen/
+
+# Local user runtime cache & extracted icons (protect personal machine software list)
+data/
+
+# Compiled standalone binary in workspace root (publish via GitHub Releases instead)
+ToolShelf.exe
+
+# OS / Editor files
+.DS_Store
+Thumbs.db
+*.log
