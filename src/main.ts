@@ -1,6 +1,11 @@
 import "./styles/main.css";
 import { api } from "./api";
 import { renderAtlasView } from "./components/AtlasView";
+import {
+  type BuiltinToolModalState,
+  createInitialBuiltinState,
+  renderBuiltinToolModal,
+} from "./components/BuiltinToolModal";
 import { type DrawerTarget, renderDetailDrawer } from "./components/DetailDrawer";
 import { renderHeaderBar } from "./components/HeaderBar";
 import {
@@ -25,6 +30,7 @@ import type {
   AtlasItem,
   AtlasSortMode,
   AtlasStatusFilter,
+  BuiltinToolId,
   PortableRemoveMode,
   ScanReport,
   SourceFilter,
@@ -62,6 +68,8 @@ interface UIState {
   uninstallModal: UninstallModalState | null;
   missingFileModal: MissingFileModalState | null;
   settingsDraft: SettingsDraft | null;
+  builtinModal: BuiltinToolModalState;
+  draggingCardId: string | null;
 
   toasts: Array<{ id: number; message: string }>;
 }
@@ -77,6 +85,9 @@ const state: UIState = {
     hide_runtimes: true,
     exe_blacklist: [...DEFAULT_BLACKLIST_PATTERNS],
     theme: "light",
+    builtin_pinned_state: "expanded",
+    atlas_custom_order: [],
+    atlas_only_owned: false,
   },
   storage: {
     data_dir: "./data",
@@ -107,6 +118,8 @@ const state: UIState = {
   uninstallModal: null,
   missingFileModal: null,
   settingsDraft: null,
+  builtinModal: createInitialBuiltinState(),
+  draggingCardId: null,
 
   toasts: [],
 };
@@ -134,6 +147,9 @@ function applyPayload(payload: {
   state.apps = payload.apps;
   state.atlas = payload.atlas;
   state.config = payload.config;
+  if (state.config.atlas_custom_order && state.config.atlas_custom_order.length > 0 && state.atlasSortMode === "grouped") {
+    state.atlasSortMode = "custom";
+  }
   state.storage = payload.storage;
   state.categories = payload.categories;
   if (payload.scan_report) {
@@ -185,11 +201,14 @@ function renderApp(): void {
   const root = document.getElementById("app");
   if (!root) return;
 
-  // Preserve search input cursor & focus across reactive re-renders
-  const activeEl = document.activeElement as HTMLInputElement | null;
-  const wasSearchFocused = activeEl?.id === "global-search-input";
-  const selectionStart = wasSearchFocused ? activeEl.selectionStart : null;
-  const selectionEnd = wasSearchFocused ? activeEl.selectionEnd : null;
+  // Preserve input cursor & focus across reactive re-renders
+  const activeEl = document.activeElement as HTMLInputElement | HTMLTextAreaElement | null;
+  const focusedId = activeEl?.id || "";
+  const focusedVarKey = activeEl?.getAttribute("data-var-key") || "";
+  const selectionStart =
+    activeEl && "selectionStart" in activeEl ? activeEl.selectionStart : null;
+  const selectionEnd =
+    activeEl && "selectionEnd" in activeEl ? activeEl.selectionEnd : null;
 
   // Preserve scroll positions
   const prevTableScroll =
@@ -260,9 +279,12 @@ function renderApp(): void {
                   categories: state.categories,
                   selectedCategory: state.selectedAtlasCategory,
                   statusFilter: state.atlasStatusFilter,
+                  onlyOwned: state.config.atlas_only_owned,
                   onlyOpenSource: state.atlasOnlyOpenSource,
                   onlyPortable: state.atlasOnlyPortable,
                   sortMode: state.atlasSortMode,
+                  customOrder: state.config.atlas_custom_order,
+                  builtinPinnedState: state.config.builtin_pinned_state || "expanded",
                   searchQuery: state.atlasSearchQuery,
                 })
           }
@@ -279,6 +301,7 @@ function renderApp(): void {
       ${renderUninstallModal(state.uninstallModal, state.apps)}
       ${renderMissingFileModal(state.missingFileModal)}
       ${renderSettingsModal(state.settingsDraft, state.storage)}
+      ${renderBuiltinToolModal(state.builtinModal)}
 
       ${
         state.dragHovering
@@ -311,10 +334,29 @@ function renderApp(): void {
       setCurrentSearchQuery(searchInput.value);
       renderApp();
     });
-    if (wasSearchFocused) {
-      searchInput.focus();
+  }
+
+  // Restore focus & caret for search input or live built-in tool inputs
+  if (focusedId) {
+    const el = document.getElementById(focusedId) as HTMLInputElement | HTMLTextAreaElement | null;
+    if (el) {
+      el.focus();
+      if (selectionStart !== null && selectionEnd !== null && "setSelectionRange" in el) {
+        try {
+          el.setSelectionRange(selectionStart, selectionEnd);
+        } catch {}
+      }
+    }
+  } else if (focusedVarKey) {
+    const el = root.querySelector(
+      `.bt-cmd-var-input[data-var-key="${CSS.escape(focusedVarKey)}"]`
+    ) as HTMLInputElement | null;
+    if (el) {
+      el.focus();
       if (selectionStart !== null && selectionEnd !== null) {
-        searchInput.setSelectionRange(selectionStart, selectionEnd);
+        try {
+          el.setSelectionRange(selectionStart, selectionEnd);
+        } catch {}
       }
     }
   }
@@ -441,12 +483,12 @@ async function saveSettingsInternal(triggerScan: boolean): Promise<void> {
     .filter((s) => s.length > 0);
 
   const nextCfg: AppConfig = {
+    ...state.config,
     scan_dirs: draft.scan_dirs,
     max_scan_depth: draft.max_scan_depth,
     max_exes_per_dir: draft.max_exes_per_dir,
     hide_runtimes: draft.hide_runtimes,
     exe_blacklist: blacklist,
-    theme: state.config.theme,
   };
 
   try {
@@ -614,7 +656,43 @@ document.addEventListener("click", async (ev) => {
     case "filter-atlas-status": {
       const st = actionEl.getAttribute("data-status") as AtlasStatusFilter;
       state.atlasStatusFilter = st;
+      if (state.config.atlas_only_owned) {
+        const nextCfg = { ...state.config, atlas_only_owned: false };
+        state.config = nextCfg;
+        void api.saveSettings(nextCfg);
+      }
       renderApp();
+      break;
+    }
+
+    case "toggle-atlas-only-owned": {
+      const nextOwned = !state.config.atlas_only_owned;
+      const nextCfg = { ...state.config, atlas_only_owned: nextOwned };
+      state.config = nextCfg;
+      if (nextOwned) {
+        state.atlasStatusFilter = "all";
+      }
+      renderApp();
+      void api.saveSettings(nextCfg);
+      break;
+    }
+
+    case "set-builtin-pinned": {
+      const nextSt = actionEl.getAttribute("data-state") || "expanded";
+      const nextCfg = { ...state.config, builtin_pinned_state: nextSt };
+      state.config = nextCfg;
+      renderApp();
+      void api.saveSettings(nextCfg);
+      break;
+    }
+
+    case "reset-atlas-order": {
+      const nextCfg = { ...state.config, atlas_custom_order: [] };
+      state.config = nextCfg;
+      state.atlasSortMode = "grouped";
+      renderApp();
+      void api.saveSettings(nextCfg);
+      showToast("已恢复图鉴默认排序");
       break;
     }
 
@@ -638,8 +716,16 @@ document.addEventListener("click", async (ev) => {
     }
 
     case "toggle-atlas-sort": {
-      state.atlasSortMode =
-        state.atlasSortMode === "grouped" ? "lit_first" : "grouped";
+      if (state.atlasSortMode === "grouped") {
+        state.atlasSortMode = "lit_first";
+      } else if (
+        state.atlasSortMode === "lit_first" &&
+        state.config.atlas_custom_order.length > 0
+      ) {
+        state.atlasSortMode = "custom";
+      } else {
+        state.atlasSortMode = "grouped";
+      }
       renderApp();
       break;
     }
@@ -650,7 +736,499 @@ document.addEventListener("click", async (ev) => {
       state.atlasOnlyOpenSource = false;
       state.atlasOnlyPortable = false;
       state.atlasSearchQuery = "";
+      if (state.config.atlas_only_owned) {
+        state.config = { ...state.config, atlas_only_owned: false };
+        void api.saveSettings(state.config);
+      }
       renderApp();
+      break;
+    }
+
+    // =========================================================================
+    // Built-in Offline Tools Modal Actions
+    // =========================================================================
+    case "open-builtin-tool": {
+      const bid = actionEl.getAttribute("data-builtin-id") as BuiltinToolId | null;
+      if (!bid) break;
+      state.builtinModal.activeTool = bid;
+      state.drawerTarget = null;
+      renderApp();
+      // Lazy-load backend data for selected built-in tool
+      try {
+        if (bid === "builtin:file_tidy") {
+          state.builtinModal.tidyUndoCount = await api.btTidyUndoCount();
+        } else if (bid === "builtin:qr_rmb" && state.builtinModal.qrText) {
+          state.builtinModal.qrSvg = await api.btQrSvg(state.builtinModal.qrText);
+        } else if (bid === "builtin:cmd_shelf") {
+          state.builtinModal.cmdList = await api.btCmdList();
+        } else if (bid === "builtin:save_shelf") {
+          state.builtinModal.saveTargets = await api.btSaveList();
+        } else if (bid === "builtin:path_guard") {
+          state.builtinModal.pathReport = await api.btDiagPath();
+          state.builtinModal.ports = await api.btDiagPorts();
+          state.builtinModal.hostsProfiles = await api.btDiagHostsProfiles();
+          try {
+            state.builtinModal.hostsContent = await api.btDiagHostsRead();
+          } catch {}
+        }
+        renderApp();
+      } catch (err) {
+        showToast(String(err));
+      }
+      break;
+    }
+
+    case "close-builtin-tool": {
+      state.builtinModal.activeTool = null;
+      renderApp();
+      break;
+    }
+
+    // 1. PDF
+    case "bt-pdf-pick": {
+      try {
+        const picked = await api.btPickPdfs();
+        if (picked.length > 0) {
+          state.builtinModal.pdfFiles.push(...picked);
+          renderApp();
+        }
+      } catch (err) {
+        showToast(String(err));
+      }
+      break;
+    }
+    case "bt-pdf-clear": {
+      state.builtinModal.pdfFiles = [];
+      renderApp();
+      break;
+    }
+    case "bt-pdf-remove": {
+      const idx = Number(actionEl.getAttribute("data-idx"));
+      state.builtinModal.pdfFiles.splice(idx, 1);
+      renderApp();
+      break;
+    }
+    case "bt-pdf-move": {
+      const idx = Number(actionEl.getAttribute("data-idx"));
+      const dir = Number(actionEl.getAttribute("data-dir"));
+      const arr = state.builtinModal.pdfFiles;
+      const targetIdx = idx + dir;
+      if (targetIdx >= 0 && targetIdx < arr.length) {
+        [arr[idx], arr[targetIdx]] = [arr[targetIdx], arr[idx]];
+        renderApp();
+      }
+      break;
+    }
+    case "bt-pdf-merge": {
+      state.builtinModal.busy = true;
+      renderApp();
+      try {
+        const msg = await api.btMergePdfs(state.builtinModal.pdfFiles.map((f) => f.path));
+        if (msg) showToast(msg);
+      } catch (err) {
+        showToast(String(err));
+      } finally {
+        state.builtinModal.busy = false;
+        renderApp();
+      }
+      break;
+    }
+    case "bt-pdf-split": {
+      const first = state.builtinModal.pdfFiles[0];
+      if (!first) break;
+      state.builtinModal.busy = true;
+      renderApp();
+      try {
+        const msg = await api.btSplitPdf(first.path);
+        if (msg) showToast(msg);
+      } catch (err) {
+        showToast(String(err));
+      } finally {
+        state.builtinModal.busy = false;
+        renderApp();
+      }
+      break;
+    }
+    case "bt-pdf-edit": {
+      const first = state.builtinModal.pdfFiles[0];
+      if (!first) break;
+      const delInput = (document.getElementById("bt-pdf-del-input") as HTMLInputElement | null)?.value ?? "";
+      const rotVal = Number((document.getElementById("bt-pdf-rot-select") as HTMLSelectElement | null)?.value ?? "0");
+      state.builtinModal.pdfDeletePages = delInput;
+      state.builtinModal.pdfRotateDeg = rotVal;
+      const deletePages = delInput
+        .split(/[,，\s]+/)
+        .map((s) => Number(s.trim()))
+        .filter((n) => Number.isInteger(n) && n >= 1);
+      state.builtinModal.busy = true;
+      renderApp();
+      try {
+        const msg = await api.btEditPdf(first.path, deletePages, rotVal);
+        if (msg) showToast(msg);
+      } catch (err) {
+        showToast(String(err));
+      } finally {
+        state.builtinModal.busy = false;
+        renderApp();
+      }
+      break;
+    }
+
+    // 2. Image
+    case "bt-img-tab": {
+      state.builtinModal.imgSubTab =
+        actionEl.getAttribute("data-tab") === "stitch" ? "stitch" : "compress";
+      renderApp();
+      break;
+    }
+    case "bt-img-pick": {
+      try {
+        const picked = await api.btPickImages();
+        if (picked.length > 0) {
+          state.builtinModal.imgFiles.push(...picked);
+          renderApp();
+        }
+      } catch (err) {
+        showToast(String(err));
+      }
+      break;
+    }
+    case "bt-img-remove": {
+      const idx = Number(actionEl.getAttribute("data-idx"));
+      state.builtinModal.imgFiles.splice(idx, 1);
+      renderApp();
+      break;
+    }
+    case "bt-img-compress": {
+      const fmt = ((document.getElementById("bt-img-fmt") as HTMLSelectElement | null)?.value ?? "jpg") as "jpg" | "webp" | "png";
+      const q = Number((document.getElementById("bt-img-quality") as HTMLInputElement | null)?.value ?? "82");
+      const maxWStr = (document.getElementById("bt-img-maxw") as HTMLInputElement | null)?.value ?? "";
+      state.builtinModal.imgFormat = fmt;
+      state.builtinModal.imgQuality = q;
+      state.builtinModal.imgMaxWidth = maxWStr;
+      const maxW = maxWStr.trim() ? Number(maxWStr.trim()) : null;
+      state.builtinModal.busy = true;
+      renderApp();
+      try {
+        const rep = await api.btCompressImages(state.builtinModal.imgFiles, fmt, q, maxW);
+        if (rep) {
+          state.builtinModal.imgReport = rep;
+          showToast(`批量压缩完成：节省 ${rep.saved_percent}% 空间`);
+        }
+      } catch (err) {
+        showToast(String(err));
+      } finally {
+        state.builtinModal.busy = false;
+        renderApp();
+      }
+      break;
+    }
+    case "bt-img-stitch": {
+      const dir = ((document.getElementById("bt-img-stitch-dir") as HTMLSelectElement | null)?.value ?? "vertical") as "vertical" | "horizontal";
+      const gap = Number((document.getElementById("bt-img-stitch-gap") as HTMLInputElement | null)?.value ?? "0");
+      state.builtinModal.imgStitchDir = dir;
+      state.builtinModal.imgStitchGap = gap;
+      state.builtinModal.busy = true;
+      renderApp();
+      try {
+        const msg = await api.btStitchImages(state.builtinModal.imgFiles, dir, gap);
+        if (msg) showToast(msg);
+      } catch (err) {
+        showToast(String(err));
+      } finally {
+        state.builtinModal.busy = false;
+        renderApp();
+      }
+      break;
+    }
+
+    // 3. FileTidy
+    case "bt-tidy-pick-dir": {
+      const dir = await api.pickScanFolder();
+      if (dir) {
+        state.builtinModal.tidyDir = dir;
+        state.builtinModal.tidyOps = [];
+        renderApp();
+      }
+      break;
+    }
+    case "bt-tidy-mode": {
+      const m = actionEl.getAttribute("data-mode") as "by_type" | "by_month" | "batch_rename";
+      state.builtinModal.tidyOpts.mode = m;
+      state.builtinModal.tidyOps = [];
+      renderApp();
+      break;
+    }
+    case "bt-tidy-preview": {
+      if (state.builtinModal.tidyOpts.mode === "batch_rename") {
+        state.builtinModal.tidyOpts.prefix = (document.getElementById("bt-tidy-prefix") as HTMLInputElement | null)?.value ?? "";
+        state.builtinModal.tidyOpts.suffix = (document.getElementById("bt-tidy-suffix") as HTMLInputElement | null)?.value ?? "";
+        state.builtinModal.tidyOpts.find_text = (document.getElementById("bt-tidy-find") as HTMLInputElement | null)?.value ?? "";
+        state.builtinModal.tidyOpts.replace_text = (document.getElementById("bt-tidy-replace") as HTMLInputElement | null)?.value ?? "";
+        state.builtinModal.tidyOpts.add_seq = (document.getElementById("bt-tidy-seq") as HTMLInputElement | null)?.checked ?? false;
+      }
+      try {
+        state.builtinModal.tidyOps = await api.btTidyPreview(
+          state.builtinModal.tidyDir,
+          state.builtinModal.tidyOpts
+        );
+        renderApp();
+      } catch (err) {
+        showToast(String(err));
+      }
+      break;
+    }
+    case "bt-tidy-exec": {
+      state.builtinModal.busy = true;
+      renderApp();
+      try {
+        const [done, skipped, undoCnt] = await api.btTidyExecute(state.builtinModal.tidyOps);
+        state.builtinModal.tidyOps = [];
+        state.builtinModal.tidyUndoCount = undoCnt;
+        showToast(`整理完成：成功处理 ${done} 个文件${skipped ? `，跳过冲突 ${skipped} 个` : ""}（支持一键撤销）`);
+      } catch (err) {
+        showToast(String(err));
+      } finally {
+        state.builtinModal.busy = false;
+        renderApp();
+      }
+      break;
+    }
+    case "bt-tidy-undo": {
+      try {
+        const [msg, undoCnt] = await api.btTidyUndo();
+        state.builtinModal.tidyUndoCount = undoCnt;
+        renderApp();
+        showToast(msg);
+      } catch (err) {
+        showToast(String(err));
+      }
+      break;
+    }
+
+    // 5. QR & Timestamp
+    case "bt-qr-render": {
+      const txt = (document.getElementById("bt-qr-input") as HTMLTextAreaElement | null)?.value ?? "";
+      state.builtinModal.qrText = txt;
+      try {
+        state.builtinModal.qrSvg = await api.btQrSvg(txt);
+        renderApp();
+      } catch (err) {
+        showToast(String(err));
+      }
+      break;
+    }
+    case "bt-qr-save": {
+      const txt = (document.getElementById("bt-qr-input") as HTMLTextAreaElement | null)?.value ?? state.builtinModal.qrText;
+      state.builtinModal.qrText = txt;
+      try {
+        const saved = await api.btQrSavePng(txt);
+        if (saved) showToast(`二维码已保存：${saved}`);
+      } catch (err) {
+        showToast(String(err));
+      }
+      break;
+    }
+    case "bt-ts-now": {
+      state.builtinModal.tsInput = String(Math.floor(Date.now() / 1000));
+      renderApp();
+      break;
+    }
+
+    // 6. CmdShelf
+    case "bt-cmd-group": {
+      state.builtinModal.cmdGroup = actionEl.getAttribute("data-group") || "全部";
+      state.builtinModal.cmdVars = {};
+      renderApp();
+      break;
+    }
+    case "bt-cmd-select": {
+      state.builtinModal.cmdSelectedId = actionEl.getAttribute("data-id") || "";
+      state.builtinModal.cmdVars = {};
+      renderApp();
+      break;
+    }
+    case "bt-cmd-toggle-add": {
+      state.builtinModal.cmdAddOpen = !state.builtinModal.cmdAddOpen;
+      renderApp();
+      break;
+    }
+    case "bt-cmd-save-new": {
+      const title = (document.getElementById("bt-cmd-new-title") as HTMLInputElement | null)?.value ?? "";
+      const group = (document.getElementById("bt-cmd-new-group") as HTMLSelectElement | null)?.value ?? "自定义模板";
+      const template = (document.getElementById("bt-cmd-new-body") as HTMLTextAreaElement | null)?.value ?? "";
+      try {
+        state.builtinModal.cmdList = await api.btCmdSave({
+          id: "",
+          title,
+          group,
+          description: "用户自定义本地模板",
+          template,
+          is_custom: true,
+        });
+        state.builtinModal.cmdAddOpen = false;
+        state.builtinModal.cmdGroup = group;
+        renderApp();
+        showToast("已保存自定义模板");
+      } catch (err) {
+        showToast(String(err));
+      }
+      break;
+    }
+    case "bt-cmd-del": {
+      ev.stopPropagation();
+      const id = actionEl.getAttribute("data-id") || "";
+      state.builtinModal.cmdList = await api.btCmdDelete(id);
+      renderApp();
+      showToast("已删除自定义模板");
+      break;
+    }
+
+    // 7. SaveShelf
+    case "bt-save-add-custom": {
+      const dir = await api.pickScanFolder();
+      if (!dir) break;
+      const folderName = dir.split(/[\\/]/).filter(Boolean).pop() || "自定义备份目录";
+      try {
+        state.builtinModal.saveTargets = await api.btSaveAddCustom(folderName, "自定义目录", dir);
+        renderApp();
+        showToast(`已添加备份目标：${folderName}`);
+      } catch (err) {
+        showToast(String(err));
+      }
+      break;
+    }
+    case "bt-save-snap": {
+      const id = actionEl.getAttribute("data-id") || "";
+      state.builtinModal.busy = true;
+      renderApp();
+      try {
+        const msg = await api.btSaveCreateSnapshot(id);
+        state.builtinModal.saveTargets = await api.btSaveList();
+        if (state.builtinModal.saveExpandedId === id) {
+          state.builtinModal.saveSnapshots = await api.btSaveListSnapshots(id);
+        }
+        showToast(msg);
+      } catch (err) {
+        showToast(String(err));
+      } finally {
+        state.builtinModal.busy = false;
+        renderApp();
+      }
+      break;
+    }
+    case "bt-save-toggle-history": {
+      const id = actionEl.getAttribute("data-id") || "";
+      if (state.builtinModal.saveExpandedId === id) {
+        state.builtinModal.saveExpandedId = null;
+        renderApp();
+      } else {
+        state.builtinModal.saveExpandedId = id;
+        state.builtinModal.saveSnapshots = await api.btSaveListSnapshots(id);
+        renderApp();
+      }
+      break;
+    }
+    case "bt-save-restore": {
+      const zipPath = actionEl.getAttribute("data-zip") || "";
+      const targetDir = actionEl.getAttribute("data-target") || "";
+      state.builtinModal.busy = true;
+      renderApp();
+      try {
+        const msg = await api.btSaveRestoreSnapshot(zipPath, targetDir);
+        showToast(msg);
+      } catch (err) {
+        showToast(String(err));
+      } finally {
+        state.builtinModal.busy = false;
+        renderApp();
+      }
+      break;
+    }
+
+    // 8. PathGuard
+    case "bt-diag-tab": {
+      const tab = actionEl.getAttribute("data-tab") as "path" | "ports" | "hosts";
+      state.builtinModal.diagTab = tab;
+      renderApp();
+      break;
+    }
+    case "bt-diag-refresh-path": {
+      state.builtinModal.pathReport = await api.btDiagPath();
+      renderApp();
+      showToast("已重新扫描 PATH 环境变量");
+      break;
+    }
+    case "bt-diag-clean-path": {
+      try {
+        const msg = await api.btDiagCleanUserPath();
+        state.builtinModal.pathReport = await api.btDiagPath();
+        renderApp();
+        showToast(msg);
+      } catch (err) {
+        showToast(String(err));
+      }
+      break;
+    }
+    case "bt-diag-refresh-ports": {
+      state.builtinModal.ports = await api.btDiagPorts();
+      renderApp();
+      showToast(`已刷新：检测到 ${state.builtinModal.ports.length} 个监听端口`);
+      break;
+    }
+    case "bt-diag-kill-pid": {
+      const pid = Number(actionEl.getAttribute("data-pid"));
+      try {
+        const msg = await api.btDiagKillPid(pid);
+        state.builtinModal.ports = await api.btDiagPorts();
+        renderApp();
+        showToast(msg);
+      } catch (err) {
+        showToast(String(err));
+      }
+      break;
+    }
+    case "bt-hosts-reload": {
+      try {
+        state.builtinModal.hostsContent = await api.btDiagHostsRead();
+        renderApp();
+        showToast("已读取系统当前 hosts");
+      } catch (err) {
+        showToast(String(err));
+      }
+      break;
+    }
+    case "bt-hosts-load-profile": {
+      const id = actionEl.getAttribute("data-id");
+      const found = state.builtinModal.hostsProfiles.find((p) => p.id === id);
+      if (found) {
+        state.builtinModal.hostsContent = found.content;
+        renderApp();
+      }
+      break;
+    }
+    case "bt-hosts-save-profile": {
+      const content = (document.getElementById("bt-hosts-textarea") as HTMLTextAreaElement | null)?.value ?? state.builtinModal.hostsContent;
+      state.builtinModal.hostsContent = content;
+      const name = `方案_${new Date().toLocaleTimeString("zh-CN", { hour12: false })}`;
+      try {
+        state.builtinModal.hostsProfiles = await api.btDiagHostsSaveProfile(name, content);
+        renderApp();
+        showToast(`已保存为本地 Hosts 方案：${name}`);
+      } catch (err) {
+        showToast(String(err));
+      }
+      break;
+    }
+    case "bt-hosts-apply": {
+      const content = (document.getElementById("bt-hosts-textarea") as HTMLTextAreaElement | null)?.value ?? state.builtinModal.hostsContent;
+      state.builtinModal.hostsContent = content;
+      try {
+        const msg = await api.btDiagHostsApply(content);
+        showToast(msg);
+      } catch (err) {
+        showToast(String(err));
+      }
       break;
     }
 
@@ -1066,6 +1644,9 @@ document.addEventListener("keydown", (ev) => {
     } else if (state.missingFileModal) {
       state.missingFileModal = null;
       renderApp();
+    } else if (state.builtinModal.activeTool) {
+      state.builtinModal.activeTool = null;
+      renderApp();
     } else if (state.settingsDraft) {
       state.settingsDraft = null;
       renderApp();
@@ -1077,6 +1658,100 @@ document.addEventListener("keydown", (ev) => {
       renderApp();
     }
   }
+});
+
+// Live reactive input bindings for built-in offline tools (Diff / RMB / Timestamp / CmdVars / PortFilter)
+document.addEventListener("input", (ev) => {
+  const el = ev.target as HTMLInputElement | HTMLTextAreaElement | null;
+  if (!el) return;
+  if (el.id === "bt-diff-left") {
+    state.builtinModal.diffLeft = el.value;
+    renderApp();
+  } else if (el.id === "bt-diff-right") {
+    state.builtinModal.diffRight = el.value;
+    renderApp();
+  } else if (el.id === "bt-rmb-input") {
+    state.builtinModal.rmbInput = el.value;
+    renderApp();
+  } else if (el.id === "bt-ts-input") {
+    state.builtinModal.tsInput = el.value;
+    renderApp();
+  } else if (el.id === "bt-port-filter") {
+    state.builtinModal.portFilter = el.value;
+    renderApp();
+  } else if (el.classList.contains("bt-cmd-var-input")) {
+    const k = el.getAttribute("data-var-key");
+    if (k) {
+      state.builtinModal.cmdVars[k] = el.value;
+      renderApp();
+    }
+  }
+});
+
+// HTML5 Drag & Drop Reordering for Tool Atlas cards
+document.addEventListener("dragstart", (ev) => {
+  const card = (ev.target as HTMLElement | null)?.closest("[data-drag-card-id]") as HTMLElement | null;
+  if (!card) return;
+  const id = card.getAttribute("data-drag-card-id");
+  if (!id) return;
+  state.draggingCardId = id;
+  card.classList.add("is-dragging");
+  ev.dataTransfer?.setData("text/plain", id);
+});
+
+document.addEventListener("dragover", (ev) => {
+  if (!state.draggingCardId) return;
+  const card = (ev.target as HTMLElement | null)?.closest("[data-drag-card-id]") as HTMLElement | null;
+  if (!card) return;
+  const targetId = card.getAttribute("data-drag-card-id");
+  if (targetId && targetId !== state.draggingCardId) {
+    ev.preventDefault();
+    card.classList.add("drag-over");
+  }
+});
+
+document.addEventListener("dragleave", (ev) => {
+  const card = (ev.target as HTMLElement | null)?.closest("[data-drag-card-id]") as HTMLElement | null;
+  card?.classList.remove("drag-over");
+});
+
+document.addEventListener("drop", (ev) => {
+  if (!state.draggingCardId) return;
+  const card = (ev.target as HTMLElement | null)?.closest("[data-drag-card-id]") as HTMLElement | null;
+  card?.classList.remove("drag-over");
+  if (!card) return;
+  const targetId = card.getAttribute("data-drag-card-id");
+  const sourceId = state.draggingCardId;
+  state.draggingCardId = null;
+  if (!targetId || targetId === sourceId) return;
+  ev.preventDefault();
+
+  // Build complete ID order array, move sourceId before targetId, and persist to config.json
+  const currentIds =
+    state.config.atlas_custom_order.length > 0
+      ? [...state.config.atlas_custom_order]
+      : state.atlas.map((a) => a.entry.id);
+  for (const a of state.atlas) {
+    if (!currentIds.includes(a.entry.id)) currentIds.push(a.entry.id);
+  }
+  const fromIdx = currentIds.indexOf(sourceId);
+  const toIdx = currentIds.indexOf(targetId);
+  if (fromIdx !== -1 && toIdx !== -1) {
+    currentIds.splice(fromIdx, 1);
+    currentIds.splice(toIdx, 0, sourceId);
+    state.config = { ...state.config, atlas_custom_order: currentIds };
+    state.atlasSortMode = "custom";
+    renderApp();
+    void api.saveSettings(state.config);
+    showToast("已保存图鉴自定义拖拽顺序");
+  }
+});
+
+document.addEventListener("dragend", () => {
+  state.draggingCardId = null;
+  document.querySelectorAll(".is-dragging,.drag-over").forEach((el) => {
+    el.classList.remove("is-dragging", "drag-over");
+  });
 });
 
 // Bootstrap application & register native file drag-and-drop

@@ -202,6 +202,19 @@ pub struct AppConfig {
     pub hide_runtimes: bool,
     pub exe_blacklist: Vec<String>,
     pub theme: String,
+    /// Built-in pinned strip state in Tool Atlas: "expanded" | "collapsed" | "hidden"
+    #[serde(default = "default_pinned_state")]
+    pub builtin_pinned_state: String,
+    /// User custom drag-and-drop order of Atlas card IDs (built-in + dictionary entries)
+    #[serde(default)]
+    pub atlas_custom_order: Vec<String>,
+    /// Quick toggle in Tool Atlas: show only owned/lit tools (+ built-in tools)
+    #[serde(default)]
+    pub atlas_only_owned: bool,
+}
+
+fn default_pinned_state() -> String {
+    "expanded".to_string()
 }
 
 impl Default for AppConfig {
@@ -213,6 +226,9 @@ impl Default for AppConfig {
             hide_runtimes: true,
             exe_blacklist: default_blacklist(),
             theme: "light".to_string(),
+            builtin_pinned_state: "expanded".to_string(),
+            atlas_custom_order: Vec::new(),
+            atlas_only_owned: false,
         }
     }
 }

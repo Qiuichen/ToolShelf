@@ -1,3 +1,4 @@
+import { BUILTIN_CATEGORIES, BUILTIN_TOOLS } from "../builtinTools";
 import { escapeHtml, getCategorySvg } from "../icons";
 import type {
   ActiveView,
@@ -159,7 +160,28 @@ function renderAtlasSidebar(props: SidebarProps): string {
         <span class="nav-badge">${unlit}</span>
       </button>
 
-      <div class="sidebar-group-title" style="margin-top:10px;">${props.categories.length} 大分类收集进度</div>
+      <div class="sidebar-group-title" style="margin-top:10px;">内置免装分类 (${BUILTIN_CATEGORIES.length})</div>
+      ${BUILTIN_CATEGORIES.map((bcat) => {
+        const cnt = BUILTIN_TOOLS.filter((t) => t.category === bcat).length;
+        return `
+          <button
+            class="nav-item ${props.selectedAtlasCategory === bcat ? "active" : ""}"
+            data-action="filter-atlas-category"
+            data-category="${escapeHtml(bcat)}"
+          >
+            <span class="nav-label">${getCategorySvg(
+              bcat.includes("办公")
+                ? "文档与文本编辑"
+                : bcat.includes("资产")
+                ? "安全加密与备份同步"
+                : "进程诊断与网络工具"
+            )}<span>${escapeHtml(bcat)}</span></span>
+            <span class="nav-badge has-lit">${cnt}/${cnt}</span>
+          </button>
+        `;
+      }).join("")}
+
+      <div class="sidebar-group-title" style="margin-top:10px;">${props.categories.length} 大软件图鉴分类</div>
       <button
         class="nav-item ${props.selectedAtlasCategory === "all" ? "active" : ""}"
         data-action="filter-atlas-category"

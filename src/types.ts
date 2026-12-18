@@ -93,6 +93,9 @@ export interface AppConfig {
   hide_runtimes: boolean;
   exe_blacklist: string[];
   theme: string;
+  builtin_pinned_state: "expanded" | "collapsed" | "hidden" | string;
+  atlas_custom_order: string[];
+  atlas_only_owned: boolean;
 }
 
 export interface FloodDirNotice {
@@ -155,4 +158,100 @@ export interface UpdateOverridesInput {
 export type ActiveView = "my_tools" | "atlas";
 export type SourceFilter = "all" | "installed" | "portable" | "favorites" | "hidden";
 export type AtlasStatusFilter = "all" | "downloaded" | "undownloaded";
-export type AtlasSortMode = "grouped" | "lit_first";
+export type AtlasSortMode = "grouped" | "lit_first" | "custom";
+
+export type BuiltinToolId =
+  | "builtin:pdf"
+  | "builtin:image"
+  | "builtin:file_tidy"
+  | "builtin:diff"
+  | "builtin:qr_rmb"
+  | "builtin:cmd_shelf"
+  | "builtin:save_shelf"
+  | "builtin:path_guard";
+
+export interface PdfFileInfo {
+  path: string;
+  name: string;
+  page_count: number;
+  formatted_size: string;
+}
+
+export interface ImageCompressReport {
+  processed: number;
+  total_before_bytes: number;
+  total_after_bytes: number;
+  saved_percent: number;
+  formatted_before: string;
+  formatted_after: string;
+  output_dir: string;
+}
+
+export interface TidyOp {
+  from: string;
+  to: string;
+  from_name: string;
+  to_rel: string;
+}
+
+export interface TidyOptions {
+  mode: "by_type" | "by_month" | "batch_rename";
+  prefix: string;
+  suffix: string;
+  find_text: string;
+  replace_text: string;
+  add_seq: boolean;
+}
+
+export interface CmdTemplate {
+  id: string;
+  title: string;
+  group: string;
+  description: string;
+  template: string;
+  is_custom: boolean;
+}
+
+export interface SaveTarget {
+  id: string;
+  name: string;
+  kind: string;
+  path: string;
+  exists: boolean;
+  snapshot_count: number;
+  last_snapshot: string | null;
+  is_custom: boolean;
+}
+
+export interface SnapshotFile {
+  file_name: string;
+  full_path: string;
+  formatted_size: string;
+}
+
+export interface PathEntryInfo {
+  scope: string;
+  raw: string;
+  exists: boolean;
+  is_duplicate: boolean;
+}
+
+export interface PathHealthReport {
+  entries: PathEntryInfo[];
+  dead_count: number;
+  duplicate_count: number;
+}
+
+export interface ListeningPort {
+  protocol: string;
+  local_address: string;
+  port: number;
+  pid: number;
+  process_name: string;
+}
+
+export interface HostsProfile {
+  id: string;
+  name: string;
+  content: string;
+}

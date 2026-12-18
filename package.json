@@ -1,7 +1,7 @@
 {
   "name": "toolshelf",
   "private": true,
-  "version": "2.1.0",
+  "version": "2.2.0",
   "description": "ToolShelf — 跨平台纯离线小工具扫描与整合管理器（Windows / macOS / Linux）",
   "type": "module",
   "scripts": {

@@ -1,6 +1,7 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
 mod actions;
+mod builtin_tools;
 mod dictionary;
 mod exporter;
 mod models;
@@ -728,6 +729,334 @@ async fn restore_json_backup_dialog(
     .map_err(|e| e.to_string())?
 }
 
+#[tauri::command]
+async fn bt_pick_pdfs(app: AppHandle) -> Result<Vec<builtin_tools::pdf_tool::PdfFileInfo>, String> {
+    tauri::async_runtime::spawn_blocking(move || {
+        let paths: Vec<String> =
+            builtin_tools::pick_multiple_files(&app, "选择 PDF 文件（可多选）", "PDF 文档", &["pdf"])
+                .into_iter()
+                .map(|p| p.to_string_lossy().to_string())
+                .collect();
+        Ok(builtin_tools::pdf_tool::inspect_pdfs(&paths))
+    })
+    .await
+    .map_err(|e| e.to_string())?
+}
+
+#[tauri::command]
+async fn bt_merge_pdfs(app: AppHandle, paths: Vec<String>) -> Result<Option<String>, String> {
+    tauri::async_runtime::spawn_blocking(move || {
+        let Some(out) = actions::dialogs::pick_save_file(
+            &app,
+            "保存合并后的 PDF 文件",
+            "ToolShelf-合并文档.pdf",
+            &[("PDF 文档", &["pdf"])],
+        ) else {
+            return Ok(None);
+        };
+        builtin_tools::pdf_tool::merge_pdfs(&paths, &out).map(Some)
+    })
+    .await
+    .map_err(|e| e.to_string())?
+}
+
+#[tauri::command]
+async fn bt_edit_pdf(
+    app: AppHandle,
+    input_path: String,
+    delete_pages: Vec<u32>,
+    rotate_deg: i64,
+) -> Result<Option<String>, String> {
+    tauri::async_runtime::spawn_blocking(move || {
+        let Some(out) = actions::dialogs::pick_save_file(
+            &app,
+            "保存处理后的 PDF 文件",
+            "ToolShelf-已编辑.pdf",
+            &[("PDF 文档", &["pdf"])],
+        ) else {
+            return Ok(None);
+        };
+        builtin_tools::pdf_tool::edit_pdf_pages(
+            std::path::Path::new(&input_path),
+            &delete_pages,
+            rotate_deg,
+            &out,
+        )
+        .map(Some)
+    })
+    .await
+    .map_err(|e| e.to_string())?
+}
+
+#[tauri::command]
+async fn bt_split_pdf(app: AppHandle, input_path: String) -> Result<Option<String>, String> {
+    tauri::async_runtime::spawn_blocking(move || {
+        let Some(dir) = actions::dialogs::pick_directory(&app, "选择拆分单页 PDF 输出目录") else {
+            return Ok(None);
+        };
+        builtin_tools::pdf_tool::split_pdf_to_dir(std::path::Path::new(&input_path), &dir).map(Some)
+    })
+    .await
+    .map_err(|e| e.to_string())?
+}
+
+#[tauri::command]
+async fn bt_pick_images(app: AppHandle) -> Result<Vec<String>, String> {
+    tauri::async_runtime::spawn_blocking(move || {
+        Ok(builtin_tools::pick_multiple_files(
+            &app,
+            "选择图片文件（可多选）",
+            "图片文件",
+            &["png", "jpg", "jpeg", "webp", "bmp"],
+        )
+        .into_iter()
+        .map(|p| p.to_string_lossy().to_string())
+        .collect())
+    })
+    .await
+    .map_err(|e| e.to_string())?
+}
+
+#[tauri::command]
+async fn bt_compress_images(
+    app: AppHandle,
+    paths: Vec<String>,
+    format: String,
+    quality: u8,
+    max_width: Option<u32>,
+) -> Result<Option<builtin_tools::image_tool::ImageCompressReport>, String> {
+    tauri::async_runtime::spawn_blocking(move || {
+        let Some(dir) = actions::dialogs::pick_directory(&app, "选择压缩后图片保存目录") else {
+            return Ok(None);
+        };
+        builtin_tools::image_tool::compress_images_batch(&paths, &format, quality, max_width, &dir)
+            .map(Some)
+    })
+    .await
+    .map_err(|e| e.to_string())?
+}
+
+#[tauri::command]
+async fn bt_stitch_images(
+    app: AppHandle,
+    paths: Vec<String>,
+    direction: String,
+    gap_px: u32,
+) -> Result<Option<String>, String> {
+    tauri::async_runtime::spawn_blocking(move || {
+        let Some(out) = actions::dialogs::pick_save_file(
+            &app,
+            "保存拼接后的长图",
+            "ToolShelf-拼图.png",
+            &[("PNG 图片", &["png"]), ("JPG 图片", &["jpg"])],
+        ) else {
+            return Ok(None);
+        };
+        builtin_tools::image_tool::stitch_images(&paths, &direction, gap_px, &out).map(Some)
+    })
+    .await
+    .map_err(|e| e.to_string())?
+}
+
+#[tauri::command]
+fn bt_tidy_preview(
+    dir: String,
+    opts: builtin_tools::file_tidy::TidyOptions,
+) -> Result<Vec<builtin_tools::file_tidy::TidyOp>, String> {
+    builtin_tools::file_tidy::preview_tidy(std::path::Path::new(&dir), &opts)
+}
+
+#[tauri::command]
+fn bt_tidy_execute(
+    ops: Vec<builtin_tools::file_tidy::TidyOp>,
+    state: State<'_, SharedState>,
+) -> Result<(usize, usize, usize), String> {
+    let data_dir = state
+        .lock()
+        .map_err(|_| "状态锁异常".to_string())?
+        .storage
+        .data_dir
+        .clone();
+    let (done, skipped) = builtin_tools::file_tidy::execute_tidy(&ops, &data_dir)?;
+    let undo_cnt = builtin_tools::file_tidy::undo_batch_count(&data_dir);
+    Ok((done, skipped, undo_cnt))
+}
+
+#[tauri::command]
+fn bt_tidy_undo(state: State<'_, SharedState>) -> Result<(String, usize), String> {
+    let data_dir = state
+        .lock()
+        .map_err(|_| "状态锁异常".to_string())?
+        .storage
+        .data_dir
+        .clone();
+    let msg = builtin_tools::file_tidy::undo_last_tidy(&data_dir)?;
+    let undo_cnt = builtin_tools::file_tidy::undo_batch_count(&data_dir);
+    Ok((msg, undo_cnt))
+}
+
+#[tauri::command]
+fn bt_tidy_undo_count(state: State<'_, SharedState>) -> Result<usize, String> {
+    let data_dir = state
+        .lock()
+        .map_err(|_| "状态锁异常".to_string())?
+        .storage
+        .data_dir
+        .clone();
+    Ok(builtin_tools::file_tidy::undo_batch_count(&data_dir))
+}
+
+#[tauri::command]
+fn bt_qr_svg(content: String) -> Result<String, String> {
+    builtin_tools::qr_tool::generate_qr_svg(&content)
+}
+
+#[tauri::command]
+async fn bt_qr_save_png(app: AppHandle, content: String) -> Result<Option<String>, String> {
+    tauri::async_runtime::spawn_blocking(move || {
+        let Some(out) = actions::dialogs::pick_save_file(
+            &app,
+            "保存高清二维码 PNG",
+            "ToolShelf-QRCode.png",
+            &[("PNG 图片", &["png"])],
+        ) else {
+            return Ok(None);
+        };
+        builtin_tools::qr_tool::save_qr_png(&content, &out).map(Some)
+    })
+    .await
+    .map_err(|e| e.to_string())?
+}
+
+#[tauri::command]
+fn bt_cmd_list(state: State<'_, SharedState>) -> Result<Vec<builtin_tools::assets_tool::CmdTemplate>, String> {
+    let data_dir = state.lock().map_err(|_| "状态锁异常".to_string())?.storage.data_dir.clone();
+    Ok(builtin_tools::assets_tool::load_all_templates(&data_dir))
+}
+
+#[tauri::command]
+fn bt_cmd_save(
+    tpl: builtin_tools::assets_tool::CmdTemplate,
+    state: State<'_, SharedState>,
+) -> Result<Vec<builtin_tools::assets_tool::CmdTemplate>, String> {
+    let data_dir = state.lock().map_err(|_| "状态锁异常".to_string())?.storage.data_dir.clone();
+    builtin_tools::assets_tool::save_custom_template(&data_dir, tpl)
+}
+
+#[tauri::command]
+fn bt_cmd_delete(
+    id: String,
+    state: State<'_, SharedState>,
+) -> Result<Vec<builtin_tools::assets_tool::CmdTemplate>, String> {
+    let data_dir = state.lock().map_err(|_| "状态锁异常".to_string())?.storage.data_dir.clone();
+    builtin_tools::assets_tool::delete_custom_template(&data_dir, &id)
+}
+
+#[tauri::command]
+fn bt_save_list(state: State<'_, SharedState>) -> Result<Vec<builtin_tools::assets_tool::SaveTarget>, String> {
+    let data_dir = state.lock().map_err(|_| "状态锁异常".to_string())?.storage.data_dir.clone();
+    Ok(builtin_tools::assets_tool::list_save_targets(&data_dir))
+}
+
+#[tauri::command]
+fn bt_save_add_custom(
+    name: String,
+    kind: String,
+    path: String,
+    state: State<'_, SharedState>,
+) -> Result<Vec<builtin_tools::assets_tool::SaveTarget>, String> {
+    let data_dir = state.lock().map_err(|_| "状态锁异常".to_string())?.storage.data_dir.clone();
+    builtin_tools::assets_tool::add_custom_save_target(&data_dir, name, kind, path)
+}
+
+#[tauri::command]
+async fn bt_save_create_snapshot(
+    target_id: String,
+    state: State<'_, SharedState>,
+) -> Result<String, String> {
+    let data_dir = state.lock().map_err(|_| "状态锁异常".to_string())?.storage.data_dir.clone();
+    tauri::async_runtime::spawn_blocking(move || {
+        builtin_tools::assets_tool::create_snapshot(&data_dir, &target_id)
+    })
+    .await
+    .map_err(|e| e.to_string())?
+}
+
+#[tauri::command]
+fn bt_save_list_snapshots(
+    target_id: String,
+    state: State<'_, SharedState>,
+) -> Result<Vec<builtin_tools::assets_tool::SnapshotFile>, String> {
+    let data_dir = state.lock().map_err(|_| "状态锁异常".to_string())?.storage.data_dir.clone();
+    Ok(builtin_tools::assets_tool::list_snapshots(&data_dir, &target_id))
+}
+
+#[tauri::command]
+async fn bt_save_restore_snapshot(
+    zip_path: String,
+    target_dir: String,
+) -> Result<String, String> {
+    tauri::async_runtime::spawn_blocking(move || {
+        builtin_tools::assets_tool::restore_snapshot(
+            std::path::Path::new(&zip_path),
+            std::path::Path::new(&target_dir),
+        )
+    })
+    .await
+    .map_err(|e| e.to_string())?
+}
+
+#[tauri::command]
+fn bt_diag_path() -> builtin_tools::sys_diag::PathHealthReport {
+    builtin_tools::sys_diag::inspect_env_path()
+}
+
+#[tauri::command]
+fn bt_diag_clean_user_path(state: State<'_, SharedState>) -> Result<String, String> {
+    let data_dir = state.lock().map_err(|_| "状态锁异常".to_string())?.storage.data_dir.clone();
+    builtin_tools::sys_diag::clean_user_env_path(&data_dir)
+}
+
+#[tauri::command]
+async fn bt_diag_ports() -> Result<Vec<builtin_tools::sys_diag::ListeningPort>, String> {
+    tauri::async_runtime::spawn_blocking(builtin_tools::sys_diag::scan_listening_ports)
+        .await
+        .map_err(|e| e.to_string())?
+}
+
+#[tauri::command]
+fn bt_diag_kill_pid(pid: u32) -> Result<String, String> {
+    builtin_tools::sys_diag::kill_process_by_pid(pid)
+}
+
+#[tauri::command]
+fn bt_diag_hosts_read() -> Result<String, String> {
+    builtin_tools::sys_diag::read_system_hosts()
+}
+
+#[tauri::command]
+fn bt_diag_hosts_profiles(
+    state: State<'_, SharedState>,
+) -> Result<Vec<builtin_tools::sys_diag::HostsProfile>, String> {
+    let data_dir = state.lock().map_err(|_| "状态锁异常".to_string())?.storage.data_dir.clone();
+    Ok(builtin_tools::sys_diag::list_hosts_profiles(&data_dir))
+}
+
+#[tauri::command]
+fn bt_diag_hosts_save_profile(
+    name: String,
+    content: String,
+    state: State<'_, SharedState>,
+) -> Result<Vec<builtin_tools::sys_diag::HostsProfile>, String> {
+    let data_dir = state.lock().map_err(|_| "状态锁异常".to_string())?.storage.data_dir.clone();
+    builtin_tools::sys_diag::save_hosts_profile(&data_dir, name, content)
+}
+
+#[tauri::command]
+fn bt_diag_hosts_apply(content: String) -> Result<String, String> {
+    builtin_tools::sys_diag::apply_system_hosts(&content)
+}
+
 fn main() {
     let storage = StorageManager::init();
     let config = storage.load_config();
@@ -767,6 +1096,35 @@ fn main() {
             import_dict_dialog,
             export_inventory_dialog,
             restore_json_backup_dialog,
+            bt_pick_pdfs,
+            bt_merge_pdfs,
+            bt_edit_pdf,
+            bt_split_pdf,
+            bt_pick_images,
+            bt_compress_images,
+            bt_stitch_images,
+            bt_tidy_preview,
+            bt_tidy_execute,
+            bt_tidy_undo,
+            bt_tidy_undo_count,
+            bt_qr_svg,
+            bt_qr_save_png,
+            bt_cmd_list,
+            bt_cmd_save,
+            bt_cmd_delete,
+            bt_save_list,
+            bt_save_add_custom,
+            bt_save_create_snapshot,
+            bt_save_list_snapshots,
+            bt_save_restore_snapshot,
+            bt_diag_path,
+            bt_diag_clean_user_path,
+            bt_diag_ports,
+            bt_diag_kill_pid,
+            bt_diag_hosts_read,
+            bt_diag_hosts_profiles,
+            bt_diag_hosts_save_profile,
+            bt_diag_hosts_apply,
         ])
         .run(tauri::generate_context!())
         .expect("运行 ToolShelf 桌面程序失败");

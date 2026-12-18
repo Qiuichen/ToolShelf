@@ -3,8 +3,18 @@ import { getCurrentWebview } from "@tauri-apps/api/webview";
 import type {
   AppConfig,
   BootstrapPayload,
+  CmdTemplate,
   FolderDeleteCheck,
+  HostsProfile,
+  ImageCompressReport,
+  ListeningPort,
+  PathHealthReport,
+  PdfFileInfo,
   PortableRemoveMode,
+  SaveTarget,
+  SnapshotFile,
+  TidyOp,
+  TidyOptions,
   UpdateOverridesInput,
 } from "./types";
 
@@ -103,6 +113,105 @@ export const api = {
 
   restoreJsonBackupDialog(): Promise<[BootstrapPayload, number] | null> {
     return invoke<[BootstrapPayload, number] | null>("restore_json_backup_dialog");
+  },
+
+  // Built-in Offline Tools
+  btPickPdfs(): Promise<PdfFileInfo[]> {
+    return invoke<PdfFileInfo[]>("bt_pick_pdfs");
+  },
+  btMergePdfs(paths: string[]): Promise<string | null> {
+    return invoke<string | null>("bt_merge_pdfs", { paths });
+  },
+  btEditPdf(inputPath: string, deletePages: number[], rotateDeg: number): Promise<string | null> {
+    return invoke<string | null>("bt_edit_pdf", { inputPath, deletePages, rotateDeg });
+  },
+  btSplitPdf(inputPath: string): Promise<string | null> {
+    return invoke<string | null>("bt_split_pdf", { inputPath });
+  },
+  btPickImages(): Promise<string[]> {
+    return invoke<string[]>("bt_pick_images");
+  },
+  btCompressImages(
+    paths: string[],
+    format: string,
+    quality: number,
+    maxWidth: number | null
+  ): Promise<ImageCompressReport | null> {
+    return invoke<ImageCompressReport | null>("bt_compress_images", {
+      paths,
+      format,
+      quality,
+      maxWidth,
+    });
+  },
+  btStitchImages(paths: string[], direction: string, gapPx: number): Promise<string | null> {
+    return invoke<string | null>("bt_stitch_images", { paths, direction, gapPx });
+  },
+  btTidyPreview(dir: string, opts: TidyOptions): Promise<TidyOp[]> {
+    return invoke<TidyOp[]>("bt_tidy_preview", { dir, opts });
+  },
+  btTidyExecute(ops: TidyOp[]): Promise<[number, number, number]> {
+    return invoke<[number, number, number]>("bt_tidy_execute", { ops });
+  },
+  btTidyUndo(): Promise<[string, number]> {
+    return invoke<[string, number]>("bt_tidy_undo");
+  },
+  btTidyUndoCount(): Promise<number> {
+    return invoke<number>("bt_tidy_undo_count");
+  },
+  btQrSvg(content: string): Promise<string> {
+    return invoke<string>("bt_qr_svg", { content });
+  },
+  btQrSavePng(content: string): Promise<string | null> {
+    return invoke<string | null>("bt_qr_save_png", { content });
+  },
+  btCmdList(): Promise<CmdTemplate[]> {
+    return invoke<CmdTemplate[]>("bt_cmd_list");
+  },
+  btCmdSave(tpl: CmdTemplate): Promise<CmdTemplate[]> {
+    return invoke<CmdTemplate[]>("bt_cmd_save", { tpl });
+  },
+  btCmdDelete(id: string): Promise<CmdTemplate[]> {
+    return invoke<CmdTemplate[]>("bt_cmd_delete", { id });
+  },
+  btSaveList(): Promise<SaveTarget[]> {
+    return invoke<SaveTarget[]>("bt_save_list");
+  },
+  btSaveAddCustom(name: string, kind: string, path: string): Promise<SaveTarget[]> {
+    return invoke<SaveTarget[]>("bt_save_add_custom", { name, kind, path });
+  },
+  btSaveCreateSnapshot(targetId: string): Promise<string> {
+    return invoke<string>("bt_save_create_snapshot", { targetId });
+  },
+  btSaveListSnapshots(targetId: string): Promise<SnapshotFile[]> {
+    return invoke<SnapshotFile[]>("bt_save_list_snapshots", { targetId });
+  },
+  btSaveRestoreSnapshot(zipPath: string, targetDir: string): Promise<string> {
+    return invoke<string>("bt_save_restore_snapshot", { zipPath, targetDir });
+  },
+  btDiagPath(): Promise<PathHealthReport> {
+    return invoke<PathHealthReport>("bt_diag_path");
+  },
+  btDiagCleanUserPath(): Promise<string> {
+    return invoke<string>("bt_diag_clean_user_path");
+  },
+  btDiagPorts(): Promise<ListeningPort[]> {
+    return invoke<ListeningPort[]>("bt_diag_ports");
+  },
+  btDiagKillPid(pid: number): Promise<string> {
+    return invoke<string>("bt_diag_kill_pid", { pid });
+  },
+  btDiagHostsRead(): Promise<string> {
+    return invoke<string>("bt_diag_hosts_read");
+  },
+  btDiagHostsProfiles(): Promise<HostsProfile[]> {
+    return invoke<HostsProfile[]>("bt_diag_hosts_profiles");
+  },
+  btDiagHostsSaveProfile(name: string, content: string): Promise<HostsProfile[]> {
+    return invoke<HostsProfile[]>("bt_diag_hosts_save_profile", { name, content });
+  },
+  btDiagHostsApply(content: string): Promise<string> {
+    return invoke<string>("bt_diag_hosts_apply", { content });
   },
 
   async listenFileDrop(
