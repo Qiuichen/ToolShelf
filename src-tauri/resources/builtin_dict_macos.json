@@ -1,0 +1,4800 @@
+{
+ "schema_version": "1.1",
+ "platform": "macos",
+ "dict_version": "2026.12.3",
+ "updated_at": "2026-12-18",
+ "entries": [
+  {
+   "id": "7-zip",
+   "name": "7-Zip",
+   "aliases": [
+    "7z",
+    "7zip",
+    "7zFM"
+   ],
+   "category": "压缩解压",
+   "summary": "7-Zip 官方 macOS 命令行版（7zz）与 p7zip，支持 7z/ZIP/TAR 等格式高压缩率打包与解压，通常通过 Homebrew 安装",
+   "tags": [
+    "压缩",
+    "解压",
+    "加密压缩",
+    "分卷压缩",
+    "右键解压"
+   ],
+   "license_type": "开源免费",
+   "portable_available": false,
+   "homepage": "https://www.7-zip.org/",
+   "download_url": "https://www.7-zip.org/download.html",
+   "match": {
+    "exe_names": [
+     "7zz",
+     "7z"
+    ],
+    "original_filenames": [],
+    "product_names": [
+     "7-Zip"
+    ],
+    "publisher_keywords": [],
+    "bundle_ids": []
+   }
+  },
+  {
+   "id": "peazip",
+   "name": "PeaZip",
+   "aliases": [
+    "跨平台压缩",
+    "Zstd解压"
+   ],
+   "category": "压缩解压",
+   "summary": "基于 7-Zip 与多种开源引擎的图形化压缩工具，支持 200+ 种归档格式与双因素加密",
+   "tags": [
+    "压缩",
+    "解压",
+    "多格式归档",
+    "文件校验",
+    "安全粉碎"
+   ],
+   "license_type": "开源免费",
+   "portable_available": false,
+   "homepage": "https://peazip.github.io/",
+   "download_url": "https://peazip.github.io/peazip-64bit.html",
+   "match": {
+    "exe_names": [],
+    "original_filenames": [],
+    "product_names": [
+     "PeaZip"
+    ],
+    "publisher_keywords": [],
+    "bundle_ids": [
+     "io.github.peazip.PeaZip"
+    ]
+   }
+  },
+  {
+   "id": "qbittorrent",
+   "name": "qBittorrent",
+   "aliases": [
+    "qB",
+    "BT做种下载",
+    "qBittorrent Enhanced"
+   ],
+   "category": "下载传输",
+   "summary": "轻量纯净的开源 BitTorrent 客户端，零广告弹窗，支持 Tracker 订阅、RSS 与远程控制",
+   "tags": [
+    "BT下载",
+    "磁力链",
+    "PT做种",
+    "种子下载",
+    "无广告"
+   ],
+   "license_type": "开源免费",
+   "portable_available": false,
+   "homepage": "https://www.qbittorrent.org/",
+   "download_url": "https://www.qbittorrent.org/download",
+   "match": {
+    "exe_names": [],
+    "original_filenames": [],
+    "product_names": [
+     "qBittorrent"
+    ],
+    "publisher_keywords": [],
+    "bundle_ids": [
+     "org.qbittorrent.qBittorrent"
+    ]
+   }
+  },
+  {
+   "id": "transmission",
+   "name": "Transmission",
+   "aliases": [
+    "Transmission-Qt",
+    "轻量BT客户端"
+   ],
+   "category": "下载传输",
+   "summary": "以极低内存与 CPU 占用闻名的经典跨平台开源 BitTorrent 客户端，界面极简无任何商业打扰",
+   "tags": [
+    "BT种子下载",
+    "极低内存BT",
+    "PT挂机做种",
+    "磁力下载",
+    "极简无广告"
+   ],
+   "license_type": "开源免费",
+   "portable_available": false,
+   "homepage": "https://transmissionbt.com/",
+   "download_url": "https://transmissionbt.com/download",
+   "match": {
+    "exe_names": [],
+    "bundle_ids": [
+     "org.m0k.transmission"
+    ],
+    "original_filenames": [],
+    "product_names": [
+     "Transmission"
+    ],
+    "publisher_keywords": []
+   }
+  },
+  {
+   "id": "motrix",
+   "name": "Motrix",
+   "aliases": [
+    "Aria2桌面版",
+    "开源下载器"
+   ],
+   "category": "下载传输",
+   "summary": "基于 Aria2 内核的高颜值开源全能下载工具，支持 HTTP、FTP、BT 与磁力链任务",
+   "tags": [
+    "Aria2下载",
+    "磁力链接",
+    "BT种子",
+    "多线程下载",
+    "无广告"
+   ],
+   "license_type": "开源免费",
+   "portable_available": false,
+   "homepage": "https://motrix.app/",
+   "download_url": "https://motrix.app/",
+   "match": {
+    "exe_names": [],
+    "original_filenames": [],
+    "product_names": [
+     "Motrix"
+    ],
+    "publisher_keywords": [],
+    "bundle_ids": [
+     "app.motrix.native"
+    ]
+   }
+  },
+  {
+   "id": "localsend",
+   "name": "LocalSend",
+   "aliases": [
+    "局域网传文件",
+    "跨平台隔空投送"
+   ],
+   "category": "下载传输",
+   "summary": "无需互联网与第三方服务器，通过局域网在 Mac、iPhone、安卓与 Windows/Linux 电脑间极速互传文件与文本",
+   "tags": [
+    "局域网互传",
+    "手机传电脑",
+    "内网传输",
+    "隔空投送",
+    "跨平台"
+   ],
+   "license_type": "开源免费",
+   "portable_available": false,
+   "homepage": "https://localsend.org/",
+   "download_url": "https://localsend.org/download",
+   "match": {
+    "exe_names": [],
+    "original_filenames": [],
+    "product_names": [
+     "LocalSend"
+    ],
+    "publisher_keywords": [],
+    "bundle_ids": [
+     "org.localsend.localsend_app"
+    ]
+   }
+  },
+  {
+   "id": "filezilla",
+   "name": "FileZilla",
+   "aliases": [
+    "FTP客户端",
+    "SFTP上传"
+   ],
+   "category": "下载传输",
+   "summary": "开源稳定的 FTP / FTPS / SFTP 图形化文件传输客户端，支持站点管理与大目录队列同步",
+   "tags": [
+    "FTP传输",
+    "SFTP传输",
+    "服务器上传",
+    "远程文件",
+    "站点管理"
+   ],
+   "license_type": "开源免费",
+   "portable_available": false,
+   "homepage": "https://filezilla-project.org/",
+   "download_url": "https://filezilla-project.org/download.php?type=client",
+   "match": {
+    "exe_names": [],
+    "original_filenames": [],
+    "product_names": [
+     "FileZilla"
+    ],
+    "publisher_keywords": [],
+    "bundle_ids": [
+     "org.filezilla-project.filezilla"
+    ]
+   }
+  },
+  {
+   "id": "cyberduck",
+   "name": "Cyberduck",
+   "aliases": [
+    "小黄鸭FTP",
+    "云存储客户端"
+   ],
+   "category": "下载传输",
+   "summary": "支持 FTP、SFTP、WebDAV、Amazon S3、阿里云/腾讯云对象存储与 OneDrive 的开源可视化云传输客户端",
+   "tags": [
+    "对象存储管理",
+    "S3桶客户端",
+    "WebDAV连接",
+    "SFTP传输",
+    "云盘挂载传输"
+   ],
+   "license_type": "开源免费",
+   "portable_available": false,
+   "homepage": "https://cyberduck.io/",
+   "download_url": "https://cyberduck.io/download/",
+   "match": {
+    "exe_names": [],
+    "bundle_ids": [
+     "ch.sudo.cyberduck"
+    ],
+    "original_filenames": [],
+    "product_names": [
+     "Cyberduck"
+    ],
+    "publisher_keywords": []
+   }
+  },
+  {
+   "id": "fdm",
+   "name": "Free Download Manager",
+   "aliases": [
+    "FDM",
+    "免费下载器"
+   ],
+   "category": "下载传输",
+   "summary": "清爽无广告的多功能免费下载管理器，同时支持 HTTP 多线程加速与 BT 种子下载",
+   "tags": [
+    "多线程下载",
+    "BT下载",
+    "免费无广告",
+    "断点续传",
+    "浏览器接管"
+   ],
+   "license_type": "个人免费",
+   "portable_available": false,
+   "homepage": "https://www.freedownloadmanager.org/",
+   "download_url": "https://www.freedownloadmanager.org/zh/download.htm",
+   "match": {
+    "exe_names": [],
+    "original_filenames": [],
+    "product_names": [
+     "Free Download Manager"
+    ],
+    "publisher_keywords": [],
+    "bundle_ids": [
+     "org.freedownloadmanager.fdm6"
+    ]
+   }
+  },
+  {
+   "id": "ab-download-manager",
+   "name": "AB Download Manager",
+   "aliases": [
+    "ABDM",
+    "开源IDM替代"
+   ],
+   "category": "下载传输",
+   "summary": "界面现代化的开源桌面多线程下载加速器，支持定时队列、限速与主流浏览器插件接管",
+   "tags": [
+    "多线程下载",
+    "开源下载",
+    "IDM平替",
+    "断点续传",
+    "下载队列"
+   ],
+   "license_type": "开源免费",
+   "portable_available": false,
+   "homepage": "https://abdownloadmanager.com/",
+   "download_url": "https://abdownloadmanager.com/#download",
+   "match": {
+    "exe_names": [],
+    "original_filenames": [],
+    "product_names": [
+     "AB Download Manager"
+    ],
+    "publisher_keywords": [],
+    "bundle_ids": []
+   }
+  },
+  {
+   "id": "yt-dlp",
+   "name": "yt-dlp",
+   "aliases": [
+    "youtube-dl增强版",
+    "视频流下载"
+   ],
+   "category": "下载传输",
+   "summary": "全球开源社区维护最活跃的音视频流媒体命令行下载工具，支持上千家视频站最高画质与字幕合并下载",
+   "tags": [
+    "在线视频下载",
+    "4K视频流保存",
+    "直播回放下载",
+    "字幕自动下载",
+    "命令行神器"
+   ],
+   "license_type": "开源免费",
+   "portable_available": false,
+   "homepage": "https://github.com/yt-dlp/yt-dlp",
+   "download_url": "https://github.com/yt-dlp/yt-dlp/releases",
+   "match": {
+    "exe_names": [
+     "yt-dlp"
+    ],
+    "bundle_ids": [],
+    "original_filenames": [],
+    "product_names": [
+     "yt-dlp"
+    ],
+    "publisher_keywords": []
+   }
+  },
+  {
+   "id": "kde-connect",
+   "name": "KDE Connect",
+   "aliases": [
+    "手机互联中心"
+   ],
+   "category": "下载传输",
+   "summary": "打破电脑与手机壁垒的开源局域网互联中心，支持文件秒传、剪贴板共享、手机通知同步与多媒体遥控",
+   "tags": [
+    "手机电脑互联",
+    "剪贴板跨端同步",
+    "局域网传文件",
+    "手机遥控电脑",
+    "通知同步"
+   ],
+   "license_type": "开源免费",
+   "portable_available": false,
+   "homepage": "https://kdeconnect.kde.org/",
+   "download_url": "https://kdeconnect.kde.org/download.html",
+   "match": {
+    "exe_names": [],
+    "bundle_ids": [
+     "org.kde.kdeconnect"
+    ],
+    "original_filenames": [],
+    "product_names": [
+     "KDE Connect"
+    ],
+    "publisher_keywords": []
+   }
+  },
+  {
+   "id": "freefilesync",
+   "name": "FreeFileSync",
+   "aliases": [
+    "文件夹同步",
+    "移动硬盘备份"
+   ],
+   "category": "文件搜索与管理",
+   "summary": "可视化对比两个文件夹差异并执行镜像、双向或增量备份同步的开源目录同步利器",
+   "tags": [
+    "文件夹同步",
+    "数据备份",
+    "差异对比",
+    "移动硬盘备份",
+    "镜像备份"
+   ],
+   "license_type": "开源免费",
+   "portable_available": false,
+   "homepage": "https://freefilesync.org/",
+   "download_url": "https://freefilesync.org/download.php",
+   "match": {
+    "exe_names": [],
+    "original_filenames": [],
+    "product_names": [
+     "FreeFileSync"
+    ],
+    "publisher_keywords": [],
+    "bundle_ids": [
+     "org.freefilesync.FreeFileSync"
+    ]
+   }
+  },
+  {
+   "id": "czkawka",
+   "name": "Czkawka / Krokiet",
+   "aliases": [
+    "Krokiet",
+    "重复文件清理"
+   ],
+   "category": "文件搜索与管理",
+   "summary": "Rust 编写的超高速开源重复文件与相似照片/相似视频/空目录查找清理神器，多线程哈希与感知哈希速度惊人",
+   "tags": [
+    "查找重复文件",
+    "清理相似照片",
+    "释放硬盘空间",
+    "找重复音乐视频",
+    "损坏文件检测"
+   ],
+   "license_type": "开源免费",
+   "portable_available": false,
+   "homepage": "https://github.com/qarmin/czkawka",
+   "download_url": "https://github.com/qarmin/czkawka/releases",
+   "match": {
+    "exe_names": [],
+    "bundle_ids": [],
+    "original_filenames": [],
+    "product_names": [
+     "Czkawka",
+     "Krokiet"
+    ],
+    "publisher_keywords": []
+   }
+  },
+  {
+   "id": "docfetcher",
+   "name": "DocFetcher",
+   "aliases": [
+    "离线文档全文搜索"
+   ],
+   "category": "文件搜索与管理",
+   "summary": "开源纯离线的本地桌面文档全文搜索引擎，建立索引后毫秒级定位 PDF/Word/Excel/EPUB/源码中的段落内容",
+   "tags": [
+    "开源全文检索",
+    "搜文档内部文字",
+    "本地论文搜索",
+    "绿色便携索引",
+    "PDF内容查找"
+   ],
+   "license_type": "开源免费",
+   "portable_available": false,
+   "homepage": "https://docfetcher.sourceforge.io/",
+   "download_url": "https://docfetcher.sourceforge.io/en/download.html",
+   "match": {
+    "exe_names": [],
+    "bundle_ids": [],
+    "original_filenames": [],
+    "product_names": [
+     "DocFetcher"
+    ],
+    "publisher_keywords": []
+   }
+  },
+  {
+   "id": "flameshot",
+   "name": "Flameshot",
+   "aliases": [
+    "火焰截图"
+   ],
+   "category": "截图录屏与剪贴板",
+   "summary": "广受好评的跨平台开源截图与即时标注小工具，框选周围自带环形快捷绘制工具栏，箭头序号模糊一步到位",
+   "tags": [
+    "开源框选标注截图",
+    "马赛克序号标注",
+    "快捷键截屏",
+    "无广告纯本地",
+    "跨平台一致体验"
+   ],
+   "license_type": "开源免费",
+   "portable_available": false,
+   "homepage": "https://flameshot.org/",
+   "download_url": "https://flameshot.org/#download",
+   "match": {
+    "exe_names": [],
+    "bundle_ids": [
+     "org.flameshot"
+    ],
+    "original_filenames": [],
+    "product_names": [
+     "Flameshot"
+    ],
+    "publisher_keywords": []
+   }
+  },
+  {
+   "id": "keyviz",
+   "name": "Keyviz",
+   "aliases": [
+    "按键可视化回显"
+   ],
+   "category": "截图录屏与剪贴板",
+   "summary": "高颜值开源的实时键盘快捷键与鼠标操作屏幕可视化回显工具，录制教程视频或直播演示时让观众看清每一步按键",
+   "tags": [
+    "屏幕实时显示按键",
+    "录教程显示快捷键",
+    "鼠标点击特效",
+    "高颜值按键回显",
+    "轻量开源"
+   ],
+   "license_type": "开源免费",
+   "portable_available": false,
+   "homepage": "https://keyviz.org/",
+   "download_url": "https://github.com/mulaRahul/keyviz/releases",
+   "match": {
+    "exe_names": [],
+    "bundle_ids": [],
+    "original_filenames": [],
+    "product_names": [
+     "keyviz",
+     "Keyviz"
+    ],
+    "publisher_keywords": []
+   }
+  },
+  {
+   "id": "copyq",
+   "name": "CopyQ",
+   "aliases": [
+    "多标签剪贴板",
+    "可编程剪贴板"
+   ],
+   "category": "截图录屏与剪贴板",
+   "summary": "支持多分类标签页、内容直接编辑与自动化命令脚本的跨平台开源高级剪贴板管理器",
+   "tags": [
+    "剪贴板管理",
+    "剪贴板分类",
+    "复制历史",
+    "笔记片段",
+    "自动化脚本"
+   ],
+   "license_type": "开源免费",
+   "portable_available": false,
+   "homepage": "https://hluk.github.io/CopyQ/",
+   "download_url": "https://github.com/hluk/CopyQ/releases",
+   "match": {
+    "exe_names": [],
+    "original_filenames": [],
+    "product_names": [
+     "CopyQ"
+    ],
+    "publisher_keywords": [],
+    "bundle_ids": [
+     "io.github.hluk.CopyQ"
+    ]
+   }
+  },
+  {
+   "id": "obs-studio",
+   "name": "OBS Studio",
+   "aliases": [
+    "OBS",
+    "高清录屏直播"
+   ],
+   "category": "截图录屏与剪贴板",
+   "summary": "业界标准的开源高清视频录制与直播推流软件，支持显卡硬件编码、多音源混音、窗口捕获与虚拟摄像头",
+   "tags": [
+    "高清录屏",
+    "游戏录制",
+    "直播推流",
+    "多轨录音",
+    "虚拟摄像头"
+   ],
+   "license_type": "开源免费",
+   "portable_available": false,
+   "homepage": "https://obsproject.com/",
+   "download_url": "https://obsproject.com/zh-cn/download",
+   "match": {
+    "exe_names": [],
+    "original_filenames": [],
+    "product_names": [
+     "OBS Studio"
+    ],
+    "publisher_keywords": [],
+    "bundle_ids": [
+     "com.obsproject.obs-studio"
+    ]
+   }
+  },
+  {
+   "id": "pixpin",
+   "name": "PixPin",
+   "aliases": [
+    "长截图",
+    "离线OCR截图"
+   ],
+   "category": "截图录屏与剪贴板",
+   "summary": "集普通截图、屏幕贴图、滚动长截图、区域录 GIF 与本地离线文字识别（OCR）于一体的全能截图工具",
+   "tags": [
+    "截图",
+    "长截图",
+    "贴图",
+    "离线OCR文字识别",
+    "动图录制"
+   ],
+   "license_type": "个人免费",
+   "portable_available": false,
+   "homepage": "https://pixpinapp.com/",
+   "download_url": "https://pixpinapp.com/",
+   "match": {
+    "exe_names": [],
+    "original_filenames": [],
+    "product_names": [
+     "PixPin"
+    ],
+    "publisher_keywords": [],
+    "bundle_ids": []
+   }
+  },
+  {
+   "id": "snipaste",
+   "name": "Snipaste",
+   "aliases": [
+    "贴图",
+    "F1截图F3贴图"
+   ],
+   "category": "截图录屏与剪贴板",
+   "summary": "极速截图与屏幕置顶贴图工具，支持像素级放大镜取色、丰富标注与界面元素自动框选",
+   "tags": [
+    "截图",
+    "贴图",
+    "屏幕取色",
+    "标注马赛克",
+    "置顶对照"
+   ],
+   "license_type": "个人免费",
+   "portable_available": false,
+   "homepage": "https://www.snipaste.com/",
+   "download_url": "https://zh.snipaste.com/download.html",
+   "match": {
+    "exe_names": [],
+    "original_filenames": [],
+    "product_names": [
+     "Snipaste"
+    ],
+    "publisher_keywords": [],
+    "bundle_ids": []
+   }
+  },
+  {
+   "id": "vlc",
+   "name": "VLC Media Player",
+   "aliases": [
+    "VLC",
+    "锥桶播放器"
+   ],
+   "category": "影音与图像",
+   "summary": "老牌跨平台开源多媒体播放器，无需额外安装解码包即可播放几乎所有音视频文件及 RTSP/M3U8 网络流",
+   "tags": [
+    "视频播放",
+    "网络串流播放",
+    "RTSP流预览",
+    "开源无广告",
+    "音频播放"
+   ],
+   "license_type": "开源免费",
+   "portable_available": false,
+   "homepage": "https://www.videolan.org/vlc/",
+   "download_url": "https://www.videolan.org/vlc/download-windows.html",
+   "match": {
+    "exe_names": [],
+    "original_filenames": [],
+    "product_names": [
+     "VLC media player"
+    ],
+    "publisher_keywords": [],
+    "bundle_ids": [
+     "org.videolan.vlc"
+    ]
+   }
+  },
+  {
+   "id": "mpv",
+   "name": "mpv",
+   "aliases": [
+    "极简画质播放器",
+    "mpv.net"
+   ],
+   "category": "影音与图像",
+   "summary": "极简无边框的高画质开源媒体播放器，凭借强大的 GPU 着色器缩放算法与脚本生态深受影音发烧友青睐",
+   "tags": [
+    "高画质播放",
+    "极简播放器",
+    "着色器渲染",
+    "动漫补帧",
+    "视频播放"
+   ],
+   "license_type": "开源免费",
+   "portable_available": false,
+   "homepage": "https://mpv.io/",
+   "download_url": "https://mpv.io/installation/",
+   "match": {
+    "exe_names": [
+     "mpv"
+    ],
+    "original_filenames": [],
+    "product_names": [
+     "mpv",
+     "mpv.net"
+    ],
+    "publisher_keywords": [],
+    "bundle_ids": [
+     "io.mpv"
+    ]
+   }
+  },
+  {
+   "id": "foobar2000",
+   "name": "foobar2000",
+   "aliases": [
+    "fb2k",
+    "无损音乐播放器"
+   ],
+   "category": "影音与图像",
+   "summary": "模块化高度可定制的专业本地无损音频播放器，支持 FLAC/APE/WAV/DSD 播放、格式转换与曲库标签整理",
+   "tags": [
+    "无损音乐",
+    "本地音乐播放",
+    "音频格式转换",
+    "FLAC分轨",
+    "音乐标签"
+   ],
+   "license_type": "个人免费",
+   "portable_available": false,
+   "homepage": "https://www.foobar2000.org/",
+   "download_url": "https://www.foobar2000.org/download",
+   "match": {
+    "exe_names": [],
+    "original_filenames": [],
+    "product_names": [
+     "foobar2000"
+    ],
+    "publisher_keywords": [],
+    "bundle_ids": [
+     "com.foobar2000.mac"
+    ]
+   }
+  },
+  {
+   "id": "handbrake",
+   "name": "HandBrake",
+   "aliases": [
+    "开源视频压制",
+    "视频体积压缩转码"
+   ],
+   "category": "影音与图像",
+   "summary": "开源专业的视频转码与体积压制工具，支持 H.264/H.265/AV1 显卡硬件加速编码、批量压缩视频大小与内嵌字幕",
+   "tags": [
+    "视频压缩",
+    "格式转换",
+    "MP4转码",
+    "视频瘦身",
+    "字幕压制"
+   ],
+   "license_type": "开源免费",
+   "portable_available": false,
+   "homepage": "https://handbrake.fr/",
+   "download_url": "https://handbrake.fr/downloads.php",
+   "match": {
+    "exe_names": [],
+    "original_filenames": [],
+    "product_names": [
+     "HandBrake"
+    ],
+    "publisher_keywords": [],
+    "bundle_ids": [
+     "fr.handbrake.HandBrake"
+    ]
+   }
+  },
+  {
+   "id": "ffmpeg",
+   "name": "FFmpeg",
+   "aliases": [
+    "音视频处理引擎",
+    "命令行转码"
+   ],
+   "category": "影音与图像",
+   "summary": "音视频工业界的开源全能处理基石，支持几乎所有音视频格式的转码、抽音轨、合并、流切片与滤镜处理",
+   "tags": [
+    "音视频转码",
+    "提取音频",
+    "视频合并",
+    "无损封装转换",
+    "命令行工具"
+   ],
+   "license_type": "开源免费",
+   "portable_available": false,
+   "homepage": "https://ffmpeg.org/",
+   "download_url": "https://ffmpeg.org/download.html",
+   "match": {
+    "exe_names": [
+     "ffmpeg"
+    ],
+    "original_filenames": [],
+    "product_names": [
+     "FFmpeg"
+    ],
+    "publisher_keywords": [],
+    "bundle_ids": []
+   }
+  },
+  {
+   "id": "losslesscut",
+   "name": "LosslessCut",
+   "aliases": [
+    "无损裁剪视频",
+    "秒切视频不重编码"
+   ],
+   "category": "影音与图像",
+   "summary": "无需重新编码即可在数秒内完成超大视频掐头去尾、多段剪切拼接与音轨提取的开源无损剪辑神器",
+   "tags": [
+    "无损剪辑",
+    "秒切视频",
+    "视频裁剪",
+    "录屏去头尾",
+    "提取音轨"
+   ],
+   "license_type": "开源免费",
+   "portable_available": false,
+   "homepage": "https://github.com/mifi/lossless-cut",
+   "download_url": "https://github.com/mifi/lossless-cut/releases",
+   "match": {
+    "exe_names": [],
+    "original_filenames": [],
+    "product_names": [
+     "LosslessCut"
+    ],
+    "publisher_keywords": [],
+    "bundle_ids": [
+     "no.mifi.losslesscut-mac",
+     "no.mifi.losslesscut"
+    ]
+   }
+  },
+  {
+   "id": "gimp",
+   "name": "GIMP",
+   "aliases": [
+    "开源PS替代",
+    "图像修图合成"
+   ],
+   "category": "影音与图像",
+   "summary": "功能完备的跨平台开源图像编辑与合成软件，支持多图层蒙版、色彩曲线调整、修图抠图与 PSD 文件读写",
+   "tags": [
+    "图片编辑",
+    "抠图修图",
+    "图层合成",
+    "开源Photoshop",
+    "图像处理"
+   ],
+   "license_type": "开源免费",
+   "portable_available": false,
+   "homepage": "https://www.gimp.org/",
+   "download_url": "https://www.gimp.org/downloads/",
+   "match": {
+    "exe_names": [],
+    "original_filenames": [],
+    "product_names": [
+     "GIMP",
+     "GNU Image Manipulation Program"
+    ],
+    "publisher_keywords": [],
+    "bundle_ids": [
+     "org.gimp.gimp-2.10",
+     "org.gimp.gimp-3.0",
+     "org.gimp.GIMP"
+    ]
+   }
+  },
+  {
+   "id": "krita",
+   "name": "Krita",
+   "aliases": [
+    "开源绘画软件"
+   ],
+   "category": "影音与图像",
+   "summary": "专业级开源数字绘画、插画创作与帧动画设计软件，内置海量压感笔刷引擎、防抖线条、环绕模式纹理与 PSD 兼容",
+   "tags": [
+    "开源数位板绘画",
+    "插画厚涂笔刷",
+    "逐帧手绘动画",
+    "免费PS绘画替代",
+    "无缝贴图绘制"
+   ],
+   "license_type": "开源免费",
+   "portable_available": false,
+   "homepage": "https://krita.org/zh-cn/",
+   "download_url": "https://krita.org/zh-cn/download/",
+   "match": {
+    "exe_names": [],
+    "bundle_ids": [
+     "org.krita"
+    ],
+    "original_filenames": [],
+    "product_names": [
+     "Krita"
+    ],
+    "publisher_keywords": []
+   }
+  },
+  {
+   "id": "inkscape",
+   "name": "Inkscape",
+   "aliases": [
+    "开源矢量绘图"
+   ],
+   "category": "影音与图像",
+   "summary": "业界标准的开源 SVG 矢量图形设计软件，适用于绘制高清缩放不失真的图标、Logo、科研论文矢量插图与排版转换",
+   "tags": [
+    "SVG矢量图编辑",
+    "Logo图标绘制",
+    "论文矢量插图修改",
+    "位图转矢量轮廓",
+    "开源AI替代"
+   ],
+   "license_type": "开源免费",
+   "portable_available": false,
+   "homepage": "https://inkscape.org/",
+   "download_url": "https://inkscape.org/release/",
+   "match": {
+    "exe_names": [],
+    "bundle_ids": [
+     "org.inkscape.Inkscape"
+    ],
+    "original_filenames": [],
+    "product_names": [
+     "Inkscape"
+    ],
+    "publisher_keywords": []
+   }
+  },
+  {
+   "id": "audacity",
+   "name": "Audacity",
+   "aliases": [
+    "开源音频剪辑"
+   ],
+   "category": "影音与图像",
+   "summary": "经典跨平台开源多轨音频录制与波形剪辑工具，支持环境底噪一键采样降噪、人声变速不变调、剪辑铃声与格式导出",
+   "tags": [
+    "录音剪辑降噪",
+    "音频波形裁剪",
+    "去掉录音背景噪音",
+    "歌曲伴奏提取剪切",
+    "开源音频编辑"
+   ],
+   "license_type": "开源免费",
+   "portable_available": false,
+   "homepage": "https://www.audacityteam.org/",
+   "download_url": "https://www.audacityteam.org/download/windows/",
+   "match": {
+    "exe_names": [],
+    "bundle_ids": [
+     "org.audacityteam.audacity"
+    ],
+    "original_filenames": [],
+    "product_names": [
+     "Audacity"
+    ],
+    "publisher_keywords": []
+   }
+  },
+  {
+   "id": "upscayl",
+   "name": "Upscayl",
+   "aliases": [
+    "开源AI图片放大"
+   ],
+   "category": "影音与图像",
+   "summary": "利用本机显卡 Vulkan 算力纯离线运行的开源 AI 图像超分辨率放大工具，可将模糊老照片、网图或动漫插画清晰放大 4 倍",
+   "tags": [
+    "离线AI图片无损放大",
+    "模糊图片变清晰",
+    "老照片动漫超分",
+    "本地显卡运算零上传",
+    "批量放大图片"
+   ],
+   "license_type": "开源免费",
+   "portable_available": false,
+   "homepage": "https://upscayl.org/",
+   "download_url": "https://upscayl.org/download",
+   "match": {
+    "exe_names": [],
+    "bundle_ids": [
+     "org.upscayl.Upscayl"
+    ],
+    "original_filenames": [],
+    "product_names": [
+     "Upscayl"
+    ],
+    "publisher_keywords": []
+   }
+  },
+  {
+   "id": "xnview-mp",
+   "name": "XnView MP",
+   "aliases": [
+    "XnView增强版"
+   ],
+   "category": "影音与图像",
+   "summary": "支持 500+ 种图像格式的专业照片浏览器与批量管理中心，内置强大的批量格式转换、触点印样与元数据编辑功能",
+   "tags": [
+    "全能照片管理器",
+    "500种图片格式查看",
+    "图片批量加水印缩放",
+    "相机照片筛选评级",
+    "跨平台看图"
+   ],
+   "license_type": "个人免费",
+   "portable_available": false,
+   "homepage": "https://www.xnview.com/en/xnviewmp/",
+   "download_url": "https://www.xnview.com/en/xnviewmp/#downloads",
+   "match": {
+    "exe_names": [],
+    "bundle_ids": [
+     "com.xnview.XnViewMP"
+    ],
+    "original_filenames": [],
+    "product_names": [
+     "XnView MP"
+    ],
+    "publisher_keywords": []
+   }
+  },
+  {
+   "id": "caesium",
+   "name": "Caesium Image Compressor",
+   "aliases": [
+    "凯撒图片压缩"
+   ],
+   "category": "影音与图像",
+   "summary": "纯本地离线运行的开源高压缩率图片批量瘦身神器，肉眼几乎无损画质即可将 JPG/PNG/WebP 照片体积缩小 60%–80%",
+   "tags": [
+    "图片批量压缩体积",
+    "网页照片无损瘦身",
+    "JPG转WebP",
+    "纯离线不传云端防泄密",
+    "前后画质对比"
+   ],
+   "license_type": "开源免费",
+   "portable_available": false,
+   "homepage": "https://saerasoft.com/caesium",
+   "download_url": "https://github.com/Lymphatus/caesium-image-compressor/releases",
+   "match": {
+    "exe_names": [],
+    "bundle_ids": [],
+    "original_filenames": [],
+    "product_names": [
+     "Caesium Image Compressor"
+    ],
+    "publisher_keywords": []
+   }
+  },
+  {
+   "id": "mediainfo",
+   "name": "MediaInfo",
+   "aliases": [
+    "视频参数编码查看器"
+   ],
+   "category": "影音与图像",
+   "summary": "一眼透视任意音视频文件真实编码规格的开源检测小工具，精准展示分辨率、帧率、HDR、真实码率、音轨与封装轨道信息",
+   "tags": [
+    "查看视频真实码率帧率",
+    "检验假4K视频参数",
+    "查看音频采样率位深",
+    "右键查看媒体编码",
+    "开源影音检测"
+   ],
+   "license_type": "开源免费",
+   "portable_available": false,
+   "homepage": "https://mediaarea.net/zh-CN/MediaInfo",
+   "download_url": "https://mediaarea.net/zh-CN/MediaInfo/Download/Windows",
+   "match": {
+    "exe_names": [],
+    "bundle_ids": [
+     "net.mediaarea.mediainfo.mac",
+     "net.mediaarea.mediainfo"
+    ],
+    "original_filenames": [],
+    "product_names": [
+     "MediaInfo"
+    ],
+    "publisher_keywords": []
+   }
+  },
+  {
+   "id": "mkvtoolnix",
+   "name": "MKVToolNix",
+   "aliases": [
+    "MKV无损混流封装"
+   ],
+   "category": "影音与图像",
+   "summary": "不重新编码、数秒内无损混流封装/增删 MKV 视频中多国音轨、外挂字幕、章节与封面的开源影视整理标准套件",
+   "tags": [
+    "视频无损内封字幕音轨",
+    "删除多余配音音轨",
+    "MP4无损转MKV",
+    "按章节无损分割视频",
+    "开源混流工具"
+   ],
+   "license_type": "开源免费",
+   "portable_available": false,
+   "homepage": "https://mkvtoolnix.download/",
+   "download_url": "https://mkvtoolnix.download/downloads.html#windows",
+   "match": {
+    "exe_names": [],
+    "bundle_ids": [],
+    "original_filenames": [],
+    "product_names": [
+     "MKVToolNix"
+    ],
+    "publisher_keywords": []
+   }
+  },
+  {
+   "id": "vscode",
+   "name": "Visual Studio Code",
+   "aliases": [
+    "VS Code",
+    "VSCode",
+    "代码编辑器"
+   ],
+   "category": "文档与文本编辑",
+   "summary": "生态极其丰富的现代化轻量代码与文档编辑器，内置 Git 版本控制、终端与海量语言/Markdown 扩展",
+   "tags": [
+    "代码编辑",
+    "编程开发",
+    "Markdown编写",
+    "JSON对比",
+    "远程开发"
+   ],
+   "license_type": "个人免费",
+   "portable_available": false,
+   "homepage": "https://code.visualstudio.com/",
+   "download_url": "https://code.visualstudio.com/Download",
+   "match": {
+    "exe_names": [
+     "code"
+    ],
+    "original_filenames": [],
+    "product_names": [
+     "Microsoft Visual Studio Code",
+     "Visual Studio Code"
+    ],
+    "publisher_keywords": [],
+    "bundle_ids": [
+     "com.microsoft.VSCode"
+    ]
+   }
+  },
+  {
+   "id": "sublime-text",
+   "name": "Sublime Text",
+   "aliases": [
+    "Sublime",
+    "超大日志文件秒开"
+   ],
+   "category": "文档与文本编辑",
+   "summary": "以极致丝滑响应与多光标编辑闻名的跨平台文本代码编辑器，打开百兆级日志与 CSV 文件依然流畅",
+   "tags": [
+    "高速文本编辑",
+    "大日志查看",
+    "多光标编辑",
+    "代码高亮",
+    "轻量编辑器"
+   ],
+   "license_type": "商业试用",
+   "portable_available": false,
+   "homepage": "https://www.sublimetext.com/",
+   "download_url": "https://www.sublimetext.com/download",
+   "match": {
+    "exe_names": [],
+    "original_filenames": [],
+    "product_names": [
+     "Sublime Text"
+    ],
+    "publisher_keywords": [],
+    "bundle_ids": [
+     "com.sublimetext.4",
+     "com.sublimetext.3"
+    ]
+   }
+  },
+  {
+   "id": "typora",
+   "name": "Typora",
+   "aliases": [
+    "所见即所得Markdown",
+    "MD写作"
+   ],
+   "category": "文档与文本编辑",
+   "summary": "将源码与预览融为一体的沉浸式所见即所得 Markdown 写作编辑器，支持表格图形调整、流程图与一键导出 PDF",
+   "tags": [
+    "Markdown编辑",
+    "沉浸写作",
+    "文档转PDF",
+    "技术笔记",
+    "流程图排版"
+   ],
+   "license_type": "商业试用",
+   "portable_available": false,
+   "homepage": "https://typora.io/",
+   "download_url": "https://typora.io/#windows",
+   "match": {
+    "exe_names": [],
+    "original_filenames": [],
+    "product_names": [
+     "Typora"
+    ],
+    "publisher_keywords": [],
+    "bundle_ids": [
+     "abnerworks.Typora"
+    ]
+   }
+  },
+  {
+   "id": "obsidian",
+   "name": "Obsidian",
+   "aliases": [
+    "双链笔记",
+    "本地Markdown知识库"
+   ],
+   "category": "文档与文本编辑",
+   "summary": "数据完全保存在本地纯文本 Markdown 文件夹中的双链个人知识库，支持关系图谱、白板与离线插件生态",
+   "tags": [
+    "本地知识库",
+    "双链笔记",
+    "Markdown管理",
+    "离线笔记",
+    "个人维基"
+   ],
+   "license_type": "个人免费",
+   "portable_available": false,
+   "homepage": "https://obsidian.md/",
+   "download_url": "https://obsidian.md/download",
+   "match": {
+    "exe_names": [],
+    "original_filenames": [],
+    "product_names": [
+     "Obsidian"
+    ],
+    "publisher_keywords": [],
+    "bundle_ids": [
+     "md.obsidian"
+    ]
+   }
+  },
+  {
+   "id": "marktext",
+   "name": "MarkText",
+   "aliases": [
+    "开源Typora替代"
+   ],
+   "category": "文档与文本编辑",
+   "summary": "完全免费开源的实时预览所见即所得 Markdown 编辑器，界面清爽专注，支持数学公式 KaTeX、Mermaid 图表与源码模式切换",
+   "tags": [
+    "免费Typora开源平替",
+    "所见即所得Markdown",
+    "公式流程图笔记",
+    "极简沉浸写作",
+    "便携绿色版"
+   ],
+   "license_type": "开源免费",
+   "portable_available": false,
+   "homepage": "https://github.com/marktext/marktext",
+   "download_url": "https://github.com/marktext/marktext/releases",
+   "match": {
+    "exe_names": [],
+    "bundle_ids": [
+     "com.github.marktext"
+    ],
+    "original_filenames": [],
+    "product_names": [
+     "MarkText"
+    ],
+    "publisher_keywords": []
+   }
+  },
+  {
+   "id": "logseq",
+   "name": "Logseq",
+   "aliases": [
+    "大纲双链知识库"
+   ],
+   "category": "文档与文本编辑",
+   "summary": "本地 Markdown 文件优先的开源大纲式双链笔记与个人任务日志系统，特别适合每日闪念记录、学术 PDF 摘录批注与知识回溯",
+   "tags": [
+    "本地大纲双链笔记",
+    "每日工作日志管理",
+    "PDF阅读摘录双向跳转",
+    "纯本地MD文件存储",
+    "开源知识管理"
+   ],
+   "license_type": "开源免费",
+   "portable_available": false,
+   "homepage": "https://logseq.com/",
+   "download_url": "https://github.com/logseq/logseq/releases",
+   "match": {
+    "exe_names": [],
+    "bundle_ids": [
+     "com.electron.logseq"
+    ],
+    "original_filenames": [],
+    "product_names": [
+     "Logseq"
+    ],
+    "publisher_keywords": []
+   }
+  },
+  {
+   "id": "siyuan",
+   "name": "思源笔记 (SiYuan)",
+   "aliases": [
+    "SiYuan Note"
+   ],
+   "category": "文档与文本编辑",
+   "summary": "隐私优先、100% 离线可用的开源块级双链个人知识管理系统，兼顾精细排版、SQL 聚合查询与本地完整数据掌控权",
+   "tags": [
+    "国产开源离线双链笔记",
+    "块级引用排版",
+    "本地知识库完全离线",
+    "网页剪藏整理",
+    "便携解压即用"
+   ],
+   "license_type": "开源免费",
+   "portable_available": false,
+   "homepage": "https://b3log.org/siyuan/",
+   "download_url": "https://b3log.org/siyuan/download.html",
+   "match": {
+    "exe_names": [],
+    "bundle_ids": [
+     "org.b3log.siyuan"
+    ],
+    "original_filenames": [],
+    "product_names": [
+     "SiYuan",
+     "思源笔记"
+    ],
+    "publisher_keywords": []
+   }
+  },
+  {
+   "id": "joplin",
+   "name": "Joplin",
+   "aliases": [
+    "Joplin Portable"
+   ],
+   "category": "文档与文本编辑",
+   "summary": "老牌成熟的开源跨平台 Markdown 笔记本与待办清单应用，支持完全离线使用或通过 WebDAV/本地目录端到端加密同步",
+   "tags": [
+    "开源印象笔记替代",
+    "WebDAV加密同步笔记",
+    "网页一键剪藏",
+    "多层级笔记本管理",
+    "支持单文件便携版"
+   ],
+   "license_type": "开源免费",
+   "portable_available": false,
+   "homepage": "https://joplinapp.org/",
+   "download_url": "https://joplinapp.org/help/install/",
+   "match": {
+    "exe_names": [],
+    "bundle_ids": [
+     "net.cozic.joplin-desktop"
+    ],
+    "original_filenames": [],
+    "product_names": [
+     "Joplin"
+    ],
+    "publisher_keywords": []
+   }
+  },
+  {
+   "id": "calibre",
+   "name": "Calibre",
+   "aliases": [
+    "电子书管理转换",
+    "EPUB/MOBI互转"
+   ],
+   "category": "文档与文本编辑",
+   "summary": "全功能的开源电子书图书馆管理、阅读与格式转换中心，支持 EPUB/MOBI/AZW3/PDF 互转及元数据封面整理",
+   "tags": [
+    "电子书管理",
+    "EPUB转换",
+    "Kindle格式转换",
+    "电子书阅读",
+    "书库整理"
+   ],
+   "license_type": "开源免费",
+   "portable_available": false,
+   "homepage": "https://calibre-ebook.com/",
+   "download_url": "https://calibre-ebook.com/download_windows",
+   "match": {
+    "exe_names": [],
+    "original_filenames": [],
+    "product_names": [
+     "calibre"
+    ],
+    "publisher_keywords": [],
+    "bundle_ids": [
+     "net.kovidgoyal.calibre"
+    ]
+   }
+  },
+  {
+   "id": "pandoc",
+   "name": "Pandoc",
+   "aliases": [
+    "文档格式瑞士军刀",
+    "MD与Word互转"
+   ],
+   "category": "文档与文本编辑",
+   "summary": "文档标记语言转换领域的开源瑞士军刀，可在 Markdown、Word(.docx)、HTML、LaTeX、EPUB 等数十种格式间精准互转",
+   "tags": [
+    "文档格式转换",
+    "Markdown转Word",
+    "Word转MD",
+    "学术排版转换",
+    "命令行批量转换"
+   ],
+   "license_type": "开源免费",
+   "portable_available": false,
+   "homepage": "https://pandoc.org/",
+   "download_url": "https://pandoc.org/installing.html",
+   "match": {
+    "exe_names": [
+     "pandoc"
+    ],
+    "original_filenames": [],
+    "product_names": [
+     "pandoc"
+    ],
+    "publisher_keywords": [],
+    "bundle_ids": []
+   }
+  },
+  {
+   "id": "pdfgear",
+   "name": "PDFgear",
+   "aliases": [
+    "免费全功能PDF编辑"
+   ],
+   "category": "文档与文本编辑",
+   "summary": "完全免费无水印无页数限制的全功能本地 PDF 编辑器与格式转换器，直接修改 PDF 原生段落文字、填表签名及转 Word/Excel",
+   "tags": [
+    "直接编辑PDF内部文字",
+    "免费无水印PDF转Word",
+    "PDF合并压缩签名",
+    "无广告全免费",
+    "办公装机工具"
+   ],
+   "license_type": "免费软件",
+   "portable_available": false,
+   "homepage": "https://www.pdfgear.com/zh/",
+   "download_url": "https://www.pdfgear.com/zh/download/",
+   "match": {
+    "exe_names": [],
+    "bundle_ids": [],
+    "original_filenames": [],
+    "product_names": [
+     "PDFgear"
+    ],
+    "publisher_keywords": []
+   }
+  },
+  {
+   "id": "goldendict-ng",
+   "name": "GoldenDict-ng",
+   "aliases": [
+    "开源离线MDX词典"
+   ],
+   "category": "文档与文本编辑",
+   "summary": "新一代开源纯离线词典聚合查询与屏幕取词神器，兼容 MDX/MDICT、StarDict、DSL 等海量本地权威词库，断网秒查外文献",
+   "tags": [
+    "纯离线本地权威词典",
+    "兼容MDX海量词库",
+    "PDF阅读划词翻译",
+    "断网查单词专业术语",
+    "便携绿色词库"
+   ],
+   "license_type": "开源免费",
+   "portable_available": false,
+   "homepage": "https://xiaoyifang.github.io/goldendict-ng/",
+   "download_url": "https://github.com/xiaoyifang/goldendict-ng/releases",
+   "match": {
+    "exe_names": [],
+    "bundle_ids": [],
+    "original_filenames": [],
+    "product_names": [
+     "GoldenDict-ng",
+     "GoldenDict"
+    ],
+    "publisher_keywords": []
+   }
+  },
+  {
+   "id": "keepassxc",
+   "name": "KeePassXC",
+   "aliases": [
+    "纯离线密码管理器",
+    "本地加密密码库"
+   ],
+   "category": "系统增强与桌面效率",
+   "summary": "100% 纯本地加密存储密码数据库的开源跨平台密码保险箱，支持强密码生成、TOTP 二步验证码与自动填充",
+   "tags": [
+    "离线密码管理",
+    "密码保险箱",
+    "TOTP验证码",
+    "高强度密码生成",
+    "零云端泄漏风险"
+   ],
+   "license_type": "开源免费",
+   "portable_available": false,
+   "homepage": "https://keepassxc.org/",
+   "download_url": "https://keepassxc.org/download/#windows",
+   "match": {
+    "exe_names": [],
+    "original_filenames": [],
+    "product_names": [
+     "KeePassXC"
+    ],
+    "publisher_keywords": [],
+    "bundle_ids": [
+     "org.keepassxc.keepassxc"
+    ]
+   }
+  },
+  {
+   "id": "bitwarden",
+   "name": "Bitwarden",
+   "aliases": [
+    "开源多端密码同步",
+    "自建密码库"
+   ],
+   "category": "系统增强与桌面效率",
+   "summary": "通过端到端加密实现电脑与手机跨设备安全同步的开源密码管理器，支持官方服务或自托管 Vaultwarden",
+   "tags": [
+    "密码管理器",
+    "跨端密码同步",
+    "自动填表",
+    "开源安全",
+    "通行密钥"
+   ],
+   "license_type": "开源免费",
+   "portable_available": false,
+   "homepage": "https://bitwarden.com/",
+   "download_url": "https://bitwarden.com/download/",
+   "match": {
+    "exe_names": [],
+    "original_filenames": [],
+    "product_names": [
+     "Bitwarden"
+    ],
+    "publisher_keywords": [],
+    "bundle_ids": [
+     "com.bitwarden.desktop"
+    ]
+   }
+  },
+  {
+   "id": "espanso",
+   "name": "Espanso",
+   "aliases": [
+    "开源TextExpander平替"
+   ],
+   "category": "系统增强与桌面效率",
+   "summary": "纯本地配置驱动的跨平台开源文本片段自动展开器，输入简短触发词（如 `:mail`、`:date`）在任意软件中瞬间自动替换为完整模板或动态日期",
+   "tags": [
+    "快捷短语自动展开输入",
+    "常用邮箱地址客服话术秒输",
+    "动态插入当前日期时间",
+    "纯离线YAML文本配置",
+    "跨平台效率"
+   ],
+   "license_type": "开源免费",
+   "portable_available": false,
+   "homepage": "https://espanso.org/",
+   "download_url": "https://espanso.org/install/",
+   "match": {
+    "exe_names": [],
+    "bundle_ids": [
+     "com.federicoterzi.espanso"
+    ],
+    "original_filenames": [],
+    "product_names": [
+     "Espanso"
+    ],
+    "publisher_keywords": []
+   }
+  },
+  {
+   "id": "balena-etcher",
+   "name": "balenaEtcher",
+   "aliases": [
+    "Etcher镜像烧录"
+   ],
+   "category": "硬件检测与启动盘",
+   "summary": "傻瓜式三步带自动写入校验的开源跨平台 Linux / 树莓派 SD 卡与 USB 系统镜像烧录工具，自动屏蔽本机系统硬盘防止误格式化",
+   "tags": [
+    "树莓派SD卡写系统镜像",
+    "Linux启动U盘烧录",
+    "写盘自动校验防损坏",
+    "防误格本机硬盘保护",
+    "开源写盘工具"
+   ],
+   "license_type": "开源免费",
+   "portable_available": false,
+   "homepage": "https://etcher.balena.io/",
+   "download_url": "https://etcher.balena.io/#download-etcher",
+   "match": {
+    "exe_names": [],
+    "bundle_ids": [
+     "io.balena.etcher"
+    ],
+    "original_filenames": [],
+    "product_names": [
+     "balenaEtcher"
+    ],
+    "publisher_keywords": []
+   }
+  },
+  {
+   "id": "wireshark",
+   "name": "Wireshark",
+   "aliases": [
+    "网卡协议抓包分析",
+    "pcap网络诊断"
+   ],
+   "category": "进程诊断与网络工具",
+   "summary": "全球网络工程师标配的开源底层网络数据包捕获与协议解析平台，深入拆解 TCP/UDP/DNS/TLS 每一帧通信细节",
+   "tags": [
+    "网络抓包",
+    "协议分析",
+    "排查网络故障",
+    "数据包过滤",
+    "流量审计"
+   ],
+   "license_type": "开源免费",
+   "portable_available": false,
+   "homepage": "https://www.wireshark.org/",
+   "download_url": "https://www.wireshark.org/download.html",
+   "match": {
+    "exe_names": [],
+    "original_filenames": [],
+    "product_names": [
+     "Wireshark"
+    ],
+    "publisher_keywords": [],
+    "bundle_ids": [
+     "org.wireshark.Wireshark"
+    ]
+   }
+  },
+  {
+   "id": "nmap",
+   "name": "Nmap / Zenmap",
+   "aliases": [
+    "局域网主机端口扫描",
+    "Zenmap"
+   ],
+   "category": "进程诊断与网络工具",
+   "summary": "经典开源的网络拓扑发现、局域网存活设备探测与开放端口服务安全审计工具（附带官方图形界面 Zenmap）",
+   "tags": [
+    "局域网IP扫描",
+    "端口开放检测",
+    "内网设备排查",
+    "服务指纹识别",
+    "网络安全自检"
+   ],
+   "license_type": "开源免费",
+   "portable_available": false,
+   "homepage": "https://nmap.org/",
+   "download_url": "https://nmap.org/download.html#windows",
+   "match": {
+    "exe_names": [
+     "nmap"
+    ],
+    "original_filenames": [],
+    "product_names": [
+     "Nmap",
+     "Zenmap"
+    ],
+    "publisher_keywords": [],
+    "bundle_ids": []
+   }
+  },
+  {
+   "id": "clash-verge",
+   "name": "Clash Verge Rev",
+   "aliases": [
+    "Clash Verge",
+    "网络规则分流代理面板"
+   ],
+   "category": "进程诊断与网络工具",
+   "summary": "基于 Tauri 构建的轻量现代网络代理与分流规则图形客户端，支持 TUN 虚拟网卡、延迟测速与订阅规则链管理",
+   "tags": [
+    "规则分流",
+    "网络代理管理",
+    "TUN模式",
+    "轻量Tauri桌面端",
+    "连接日志查看"
+   ],
+   "license_type": "开源免费",
+   "portable_available": false,
+   "homepage": "https://github.com/clash-verge-rev/clash-verge-rev",
+   "download_url": "https://github.com/clash-verge-rev/clash-verge-rev/releases",
+   "match": {
+    "exe_names": [],
+    "original_filenames": [],
+    "product_names": [
+     "Clash Verge"
+    ],
+    "publisher_keywords": [],
+    "bundle_ids": [
+     "io.github.clash-verge-rev.clash-verge-rev"
+    ]
+   }
+  },
+  {
+   "id": "sniffnet",
+   "name": "Sniffnet",
+   "aliases": [
+    "Rust可视化流量监控"
+   ],
+   "category": "进程诊断与网络工具",
+   "summary": "Rust 编写的界面直观优雅的跨平台开源实时网络流量仪表盘，无需深奥抓包知识即可一眼看清本机正在和哪些国家 IP、域名及应用产生流量",
+   "tags": [
+    "可视化实时联网流量监控",
+    "查看电脑后台连了哪些IP国家",
+    "异常偷跑流量一眼发现",
+    "Rust极低资源占用",
+    "高颜值网络仪表盘"
+   ],
+   "license_type": "开源免费",
+   "portable_available": false,
+   "homepage": "https://sniffnet.net/",
+   "download_url": "https://sniffnet.net/#download",
+   "match": {
+    "exe_names": [],
+    "bundle_ids": [],
+    "original_filenames": [],
+    "product_names": [
+     "Sniffnet"
+    ],
+    "publisher_keywords": []
+   }
+  },
+  {
+   "id": "tabby",
+   "name": "Tabby",
+   "aliases": [
+    "Terminus开源SSH终端"
+   ],
+   "category": "进程诊断与网络工具",
+   "summary": "界面高度现代化的开源跨平台终端与 SSH / Telnet / 串口连接客户端，内置直觉式 SFTP 文件传输面板、分屏标签与命令历史记忆",
+   "tags": [
+    "高颜值SSH远程服务器终端",
+    "内置SFTP拖拽上传下载",
+    "COM串口硬件调试终端",
+    "PowerShell多标签美化终端",
+    "支持便携版"
+   ],
+   "license_type": "开源免费",
+   "portable_available": false,
+   "homepage": "https://tabby.sh/",
+   "download_url": "https://github.com/Eugeny/tabby/releases",
+   "match": {
+    "exe_names": [],
+    "bundle_ids": [
+     "org.tabby"
+    ],
+    "original_filenames": [],
+    "product_names": [
+     "Tabby"
+    ],
+    "publisher_keywords": []
+   }
+  },
+  {
+   "id": "rustdesk",
+   "name": "RustDesk",
+   "aliases": [
+    "开源单文件远程协助"
+   ],
+   "category": "进程诊断与网络工具",
+   "summary": "开箱即用、支持单文件免安装直接运行且可完全自建私有中继服务器的开源远程桌面协助神器，不限速无商业强制登录套路",
+   "tags": [
+    "开源免费远程桌面控制",
+    "单文件免安装发给家人远程帮修",
+    "支持自建私有内网中继服务器",
+    "远程文件高速互传",
+    "ToDesk向日葵开源替代"
+   ],
+   "license_type": "开源免费",
+   "portable_available": false,
+   "homepage": "https://rustdesk.com/zh/",
+   "download_url": "https://github.com/rustdesk/rustdesk/releases",
+   "match": {
+    "exe_names": [],
+    "bundle_ids": [
+     "com.carriez.rustdesk"
+    ],
+    "original_filenames": [],
+    "product_names": [
+     "RustDesk"
+    ],
+    "publisher_keywords": []
+   }
+  },
+  {
+   "id": "windterm",
+   "name": "WindTerm",
+   "aliases": [
+    "高性能开源SSH/SFTP终端",
+    "低内存串口SSH"
+   ],
+   "category": "进程诊断与网络工具",
+   "summary": "纯 C/C++ 编写的超高速低内存 SSH/Telnet/Serial/Shell 终端，内置命令自动补全、分屏会话与高速 SFTP 面板",
+   "tags": [
+    "高速SSH终端",
+    "命令自动补全",
+    "串口调试",
+    "远程服务器运维",
+    "便携绿色版"
+   ],
+   "license_type": "个人免费",
+   "portable_available": false,
+   "homepage": "https://github.com/kingToolbox/WindTerm",
+   "download_url": "https://github.com/kingToolbox/WindTerm/releases",
+   "match": {
+    "exe_names": [],
+    "original_filenames": [],
+    "product_names": [
+     "WindTerm"
+    ],
+    "publisher_keywords": [],
+    "bundle_ids": []
+   }
+  },
+  {
+   "id": "devtoys",
+   "name": "DevToys",
+   "aliases": [
+    "开发者离线瑞士军刀"
+   ],
+   "category": "开发与数据调试",
+   "summary": "号称“开发者的离线瑞士军刀”：纯本地一站式集合 JSON 格式化、JWT 解码、时间戳转换、Base64/URL 编解码、正则测试与哈希比对，杜绝把敏感配置粘到在线网站泄密",
+   "tags": [
+    "离线JSON格式化校验",
+    "Base64与时间戳本地转换",
+    "JWT令牌离线解码防泄密",
+    "正则表达式实时高亮测试",
+    "开发日常离线百宝箱"
+   ],
+   "license_type": "开源免费",
+   "portable_available": false,
+   "homepage": "https://devtoys.app/",
+   "download_url": "https://devtoys.app/download",
+   "match": {
+    "exe_names": [],
+    "bundle_ids": [],
+    "original_filenames": [],
+    "product_names": [
+     "DevToys"
+    ],
+    "publisher_keywords": []
+   }
+  },
+  {
+   "id": "dbeaver",
+   "name": "DBeaver Community",
+   "aliases": [
+    "开源全能数据库管理"
+   ],
+   "category": "开发与数据调试",
+   "summary": "全球最受欢迎的开源通用数据库图形化管理客户端，一套工具通吃 MySQL、PostgreSQL、SQLite、Oracle、SQL Server、ClickHouse 与 DuckDB",
+   "tags": [
+    "全能数据库可视化客户端",
+    "连接MySQL与PostgreSQL",
+    "生成ER表关系图与导数据",
+    "SQL智能补全查询",
+    "支持免安装ZIP便携包"
+   ],
+   "license_type": "开源免费",
+   "portable_available": false,
+   "homepage": "https://dbeaver.io/",
+   "download_url": "https://dbeaver.io/download/",
+   "match": {
+    "exe_names": [],
+    "bundle_ids": [
+     "org.jkiss.dbeaver.core.product"
+    ],
+    "original_filenames": [],
+    "product_names": [
+     "DBeaver"
+    ],
+    "publisher_keywords": []
+   }
+  },
+  {
+   "id": "sqlitebrowser",
+   "name": "DB Browser for SQLite",
+   "aliases": [
+    "SQLiteBrowser",
+    "查看本地db数据库文件"
+   ],
+   "category": "开发与数据调试",
+   "summary": "轻量零配置的开源 SQLite 本地数据库文件（.db / .sqlite / .sqlite3）可视化浏览器与表格编辑器，像看 Excel 一样直接查看修改软件本地数据库",
+   "tags": [
+    "直接打开查看.db与.sqlite文件",
+    "可视化编辑本地SQLite表格",
+    "免搭服务双击即查数据",
+    "导出SQL与CSV数据",
+    "支持绿色便携版"
+   ],
+   "license_type": "开源免费",
+   "portable_available": false,
+   "homepage": "https://sqlitebrowser.org/",
+   "download_url": "https://sqlitebrowser.org/dl/",
+   "match": {
+    "exe_names": [],
+    "bundle_ids": [
+     "net.sourceforge.sqlitebrowser"
+    ],
+    "original_filenames": [],
+    "product_names": [
+     "DB Browser for SQLite"
+    ],
+    "publisher_keywords": []
+   }
+  },
+  {
+   "id": "bruno",
+   "name": "Bruno",
+   "aliases": [
+    "纯本地开源API调试器"
+   ],
+   "category": "开发与数据调试",
+   "summary": "颠覆云端绑架潮流的纯离线本地文件优先开源 API 接口调试客户端，接口集合直接以纯文本保存在本地文件夹并用 Git 协同，绝不强制注册登录",
+   "tags": [
+    "纯离线开源Postman平替",
+    "不强制登录不上传接口密钥",
+    "API接口集合直接Git版本管理",
+    "REST与GraphQL接口调试",
+    "轻量便携版"
+   ],
+   "license_type": "开源免费",
+   "portable_available": false,
+   "homepage": "https://www.usebruno.com/",
+   "download_url": "https://www.usebruno.com/downloads",
+   "match": {
+    "exe_names": [],
+    "bundle_ids": [
+     "com.usebruno.app"
+    ],
+    "original_filenames": [],
+    "product_names": [
+     "Bruno"
+    ],
+    "publisher_keywords": []
+   }
+  },
+  {
+   "id": "imhex",
+   "name": "ImHex",
+   "aliases": [
+    "现代逆向十六进制分析器"
+   ],
+   "category": "开发与数据调试",
+   "summary": "面向逆向工程与二进制协议分析的现代开源十六进制编辑器，支持用类 C 模式语言彩色高亮解析文件结构体、计算信息熵分布与内置反汇编视图",
+   "tags": [
+    "二进制结构体彩色解析查看",
+    "逆向工程固件二进制分析",
+    "内置文件格式模板解析",
+    "计算文件加密压缩熵图",
+    "官方免安装便携版"
+   ],
+   "license_type": "开源免费",
+   "portable_available": false,
+   "homepage": "https://imhex.werwolv.net/",
+   "download_url": "https://github.com/WerWolv/ImHex/releases",
+   "match": {
+    "exe_names": [],
+    "bundle_ids": [
+     "net.WerWolv.ImHex"
+    ],
+    "original_filenames": [],
+    "product_names": [
+     "ImHex"
+    ],
+    "publisher_keywords": []
+   }
+  },
+  {
+   "id": "veracrypt",
+   "name": "VeraCrypt",
+   "aliases": [
+    "TrueCrypt继任磁盘加密"
+   ],
+   "category": "安全加密与备份同步",
+   "summary": "全球公认安全审计最严格的开源磁盘加密标准工具（TrueCrypt 正统继任者），可创建加密虚拟磁盘文件（挂载成盘符使用，卸载即彻底锁死）或加密整个移动硬盘",
+   "tags": [
+    "创建高强度加密虚拟保险盘",
+    "加密整个U盘与移动硬盘",
+    "敏感证件合同纯本地军工级加密",
+    "支持隐藏加密卷防胁迫",
+    "支持便携旅行模式"
+   ],
+   "license_type": "开源免费",
+   "portable_available": false,
+   "homepage": "https://www.veracrypt.fr/",
+   "download_url": "https://www.veracrypt.fr/en/Downloads.html",
+   "match": {
+    "exe_names": [],
+    "bundle_ids": [
+     "org.idrix.VeraCrypt"
+    ],
+    "original_filenames": [],
+    "product_names": [
+     "VeraCrypt"
+    ],
+    "publisher_keywords": []
+   }
+  },
+  {
+   "id": "cryptomator",
+   "name": "Cryptomator",
+   "aliases": [
+    "网盘本地加密保险箱"
+   ],
+   "category": "安全加密与备份同步",
+   "summary": "专为百度网盘/OneDrive/阿里云盘等云存储设计的开源本地透明加密保险库：文件在您本机逐个完成 AES 加密后再同步上网盘，网盘服务商永远无法窥探内容",
+   "tags": [
+    "网盘同步前本地透明加密",
+    "防止网盘扫描和谐或隐私泄露",
+    "挂载为本地虚拟盘无感读写",
+    "开源经独立密码学审计",
+    "支持便携版"
+   ],
+   "license_type": "开源免费",
+   "portable_available": false,
+   "homepage": "https://cryptomator.org/",
+   "download_url": "https://cryptomator.org/downloads/",
+   "match": {
+    "exe_names": [],
+    "bundle_ids": [
+     "org.cryptomator"
+    ],
+    "original_filenames": [],
+    "product_names": [
+     "Cryptomator"
+    ],
+    "publisher_keywords": []
+   }
+  },
+  {
+   "id": "picocrypt",
+   "name": "Picocrypt",
+   "aliases": [
+    "单文件拖拽文件加密器"
+   ],
+   "category": "安全加密与备份同步",
+   "summary": "体积极小、采用现代 XChaCha20 + Argon2id 顶级密码学算法的开源单文件拖拽加密小工具，无需建复杂容器，把任意文件拖进去设密码秒变加密包",
+   "tags": [
+    "单文件极简拖拽加密解密",
+    "重要压缩包备份加高强度密码",
+    "自带Reed-Solomon抗磁盘损坏恢复",
+    "几MB单文件免安装随身带",
+    "开源现代密码学"
+   ],
+   "license_type": "开源免费",
+   "portable_available": false,
+   "homepage": "https://github.com/Picocrypt/Picocrypt",
+   "download_url": "https://github.com/Picocrypt/Picocrypt/releases",
+   "match": {
+    "exe_names": [],
+    "bundle_ids": [],
+    "original_filenames": [],
+    "product_names": [
+     "Picocrypt"
+    ],
+    "publisher_keywords": []
+   }
+  },
+  {
+   "id": "syncthing",
+   "name": "Syncthing / SyncTrayzor",
+   "aliases": [
+    "SyncTrayzor",
+    "P2P多设备文件夹同步"
+   ],
+   "category": "安全加密与备份同步",
+   "summary": "去中心化点对点开源文件夹实时双向/单向同步神器，无需购买任何公网云盘，在家中台式机、公司笔记本、NAS 与安卓手机间通过加密直连自动实时同步目录",
+   "tags": [
+    "多台电脑手机去中心化实时同步",
+    "不经过第三方云盘无限容量同步",
+    "Obsidian本地笔记多端免费同步",
+    "局域网满速直连增量传输",
+    "单文件开源无服务端"
+   ],
+   "license_type": "开源免费",
+   "portable_available": false,
+   "homepage": "https://syncthing.net/",
+   "download_url": "https://syncthing.net/downloads/",
+   "match": {
+    "exe_names": [
+     "syncthing"
+    ],
+    "bundle_ids": [
+     "com.github.xor-gate.syncthing-macosx"
+    ],
+    "original_filenames": [],
+    "product_names": [
+     "Syncthing"
+    ],
+    "publisher_keywords": []
+   }
+  },
+  {
+   "id": "duplicati",
+   "name": "Duplicati",
+   "aliases": [
+    "开源定时增量加密备份"
+   ],
+   "category": "安全加密与备份同步",
+   "summary": "支持块级增量去重与客户端 AES-256 加密的开源自动化定时备份系统，可将重要工作目录按计划增量加密备份到移动硬盘、NAS (SFTP/SMB) 或对象存储",
+   "tags": [
+    "重要工作资料定时自动增量备份",
+    "块级去重节省数倍备份空间",
+    "备份前本地加密上传NAS或云桶",
+    "随时按历史时间点还原旧版本",
+    "开源数据防丢"
+   ],
+   "license_type": "开源免费",
+   "portable_available": false,
+   "homepage": "https://duplicati.com/",
+   "download_url": "https://duplicati.com/download",
+   "match": {
+    "exe_names": [],
+    "bundle_ids": [],
+    "original_filenames": [],
+    "product_names": [
+     "Duplicati"
+    ],
+    "publisher_keywords": []
+   }
+  },
+  {
+   "id": "ente-auth",
+   "name": "Ente Auth",
+   "aliases": [
+    "桌面开源2FA二步验证器"
+   ],
+   "category": "安全加密与备份同步",
+   "summary": "颜值与安全性兼备的开源两步验证码（2FA / TOTP）桌面与跨端管理器，支持 100% 纯离线不注册账号本地使用及随时明文/加密导出全部验证码种子备份",
+   "tags": [
+    "电脑桌面直接查看复制2FA验证码",
+    "支持纯离线免账号使用TOTP",
+    "随时无锁定导出备份二步验证密钥",
+    "Google Authenticator开源替代",
+    "防手机丢失锁死账号"
+   ],
+   "license_type": "开源免费",
+   "portable_available": false,
+   "homepage": "https://ente.io/auth/",
+   "download_url": "https://github.com/ente-io/ente/releases",
+   "match": {
+    "exe_names": [],
+    "bundle_ids": [],
+    "original_filenames": [],
+    "product_names": [
+     "Ente Auth"
+    ],
+    "publisher_keywords": []
+   }
+  },
+  {
+   "id": "the-unarchiver",
+   "name": "The Unarchiver",
+   "aliases": [],
+   "category": "压缩解压",
+   "summary": "Mac 上最经典的免费解压工具，能正确识别中文/日文压缩包文件名编码，支持 RAR、7z、ZIP、ISO、TAR 等几十种格式",
+   "tags": [
+    "免费解压",
+    "中文文件名不乱码",
+    "RAR解压",
+    "7z解压",
+    "Mac装机必备"
+   ],
+   "license_type": "免费软件",
+   "portable_available": false,
+   "homepage": "https://theunarchiver.com/",
+   "download_url": "https://theunarchiver.com/",
+   "match": {
+    "exe_names": [],
+    "bundle_ids": [
+     "cx.c3.theunarchiver",
+     "com.macpaw.site.theunarchiver"
+    ],
+    "original_filenames": [],
+    "product_names": [
+     "The Unarchiver"
+    ],
+    "publisher_keywords": []
+   }
+  },
+  {
+   "id": "keka",
+   "name": "Keka",
+   "aliases": [],
+   "category": "压缩解压",
+   "summary": "开源免费的 macOS 压缩与解压工具，支持 7z/ZIP/TAR/ZSTD 压缩、分卷与 AES-256 加密，拖到程序坞图标即可打包",
+   "tags": [
+    "开源压缩工具",
+    "7z压缩",
+    "加密压缩",
+    "分卷压缩",
+    "拖拽打包"
+   ],
+   "license_type": "开源免费",
+   "portable_available": false,
+   "homepage": "https://www.keka.io/zh-cn/",
+   "download_url": "https://www.keka.io/zh-cn/",
+   "match": {
+    "exe_names": [],
+    "bundle_ids": [
+     "com.aone.keka"
+    ],
+    "original_filenames": [],
+    "product_names": [
+     "Keka"
+    ],
+    "publisher_keywords": []
+   }
+  },
+  {
+   "id": "betterzip",
+   "name": "BetterZip 5",
+   "aliases": [],
+   "category": "压缩解压",
+   "summary": "专业的 Mac 压缩包管理工具，无需解压即可预览和编辑压缩包内文件，并支持 Quick Look 空格预览压缩包内容",
+   "tags": [
+    "压缩包预览",
+    "不解压编辑文件",
+    "加密压缩",
+    "QuickLook预览",
+    "RAR解压"
+   ],
+   "license_type": "商业试用",
+   "portable_available": false,
+   "homepage": "https://macitbetter.com/",
+   "download_url": "https://macitbetter.com/",
+   "match": {
+    "exe_names": [],
+    "bundle_ids": [
+     "com.macitbetter.betterzip5",
+     "com.macitbetter.betterzip"
+    ],
+    "original_filenames": [],
+    "product_names": [
+     "BetterZip 5"
+    ],
+    "publisher_keywords": []
+   }
+  },
+  {
+   "id": "downie",
+   "name": "Downie",
+   "aliases": [],
+   "category": "下载传输",
+   "summary": "Mac 上口碑极佳的在线视频下载工具，支持上千个视频网站，复制链接即可下载最高画质并可仅提取音频",
+   "tags": [
+    "在线视频下载",
+    "4K视频保存",
+    "提取音频",
+    "浏览器扩展",
+    "批量下载"
+   ],
+   "license_type": "商业试用",
+   "portable_available": false,
+   "homepage": "https://software.charliemonroe.net/downie/",
+   "download_url": "https://software.charliemonroe.net/downie/",
+   "match": {
+    "exe_names": [],
+    "bundle_ids": [
+     "com.charliemonroe.Downie-4",
+     "com.charliemonroe.Downie-5"
+    ],
+    "original_filenames": [],
+    "product_names": [
+     "Downie"
+    ],
+    "publisher_keywords": []
+   }
+  },
+  {
+   "id": "transmit",
+   "name": "Transmit 5",
+   "aliases": [],
+   "category": "下载传输",
+   "summary": "Panic 出品的经典 Mac FTP/SFTP/S3/WebDAV 文件传输客户端，双栏界面与文件夹同步功能精致高效",
+   "tags": [
+    "FTP传输",
+    "SFTP上传",
+    "S3对象存储",
+    "WebDAV",
+    "文件夹同步"
+   ],
+   "license_type": "商业试用",
+   "portable_available": false,
+   "homepage": "https://panic.com/transmit/",
+   "download_url": "https://panic.com/transmit/",
+   "match": {
+    "exe_names": [],
+    "bundle_ids": [
+     "com.panic.Transmit"
+    ],
+    "original_filenames": [],
+    "product_names": [
+     "Transmit 5"
+    ],
+    "publisher_keywords": []
+   }
+  },
+  {
+   "id": "forklift",
+   "name": "ForkLift",
+   "aliases": [],
+   "category": "文件搜索与管理",
+   "summary": "Mac 双栏文件管理器与远程连接工具，可直接挂载浏览 SFTP/S3/WebDAV，并支持批量重命名与文件夹同步",
+   "tags": [
+    "双栏文件管理",
+    "访达替代",
+    "远程服务器文件",
+    "批量重命名",
+    "文件夹同步"
+   ],
+   "license_type": "商业试用",
+   "portable_available": false,
+   "homepage": "https://binarynights.com/",
+   "download_url": "https://binarynights.com/",
+   "match": {
+    "exe_names": [],
+    "bundle_ids": [
+     "com.binarynights.ForkLift-3",
+     "com.binarynights.ForkLift"
+    ],
+    "original_filenames": [],
+    "product_names": [
+     "ForkLift"
+    ],
+    "publisher_keywords": []
+   }
+  },
+  {
+   "id": "commander-one",
+   "name": "Commander One",
+   "aliases": [],
+   "category": "文件搜索与管理",
+   "summary": "仿 Total Commander 风格的 Mac 双栏文件管理器，支持快捷键操作、显示隐藏文件与压缩包直接浏览",
+   "tags": [
+    "双栏文件管理",
+    "键盘快捷操作",
+    "显示隐藏文件",
+    "压缩包浏览",
+    "访达增强"
+   ],
+   "license_type": "免费增值",
+   "portable_available": false,
+   "homepage": "https://commander-one.com/",
+   "download_url": "https://commander-one.com/",
+   "match": {
+    "exe_names": [],
+    "bundle_ids": [
+     "com.eltima.cmd1"
+    ],
+    "original_filenames": [],
+    "product_names": [
+     "Commander One"
+    ],
+    "publisher_keywords": []
+   }
+  },
+  {
+   "id": "houdahspot",
+   "name": "HoudahSpot",
+   "aliases": [],
+   "category": "文件搜索与管理",
+   "summary": "基于 Spotlight 索引的高级文件搜索工具，可按类型、日期、内容、标签等多条件组合精确查找文件",
+   "tags": [
+    "高级文件搜索",
+    "多条件查找",
+    "Spotlight增强",
+    "全文内容搜索",
+    "文件筛选"
+   ],
+   "license_type": "商业试用",
+   "portable_available": false,
+   "homepage": "https://www.houdah.com/houdahSpot/",
+   "download_url": "https://www.houdah.com/houdahSpot/",
+   "match": {
+    "exe_names": [],
+    "bundle_ids": [
+     "com.houdah.HoudahSpot4",
+     "com.houdah.HoudahSpot"
+    ],
+    "original_filenames": [],
+    "product_names": [
+     "HoudahSpot"
+    ],
+    "publisher_keywords": []
+   }
+  },
+  {
+   "id": "easyfind",
+   "name": "EasyFind",
+   "aliases": [],
+   "category": "文件搜索与管理",
+   "summary": "不依赖 Spotlight 索引的免费文件搜索工具，可搜索隐藏文件、系统目录与文件内容，Spotlight 搜不到时的补充利器",
+   "tags": [
+    "免费文件搜索",
+    "搜索隐藏文件",
+    "无需索引",
+    "文件内容搜索",
+    "Spotlight补充"
+   ],
+   "license_type": "免费软件",
+   "portable_available": false,
+   "homepage": "https://www.devontechnologies.com/apps/freeware",
+   "download_url": "https://www.devontechnologies.com/apps/freeware",
+   "match": {
+    "exe_names": [],
+    "bundle_ids": [
+     "com.devon-technologies.easyfind"
+    ],
+    "original_filenames": [],
+    "product_names": [
+     "EasyFind"
+    ],
+    "publisher_keywords": []
+   }
+  },
+  {
+   "id": "transnomino",
+   "name": "Transnomino",
+   "aliases": [],
+   "category": "文件搜索与管理",
+   "summary": "免费的 Mac 批量文件重命名工具，支持正则替换、序号、日期与大小写转换，并实时预览改名结果",
+   "tags": [
+    "批量重命名",
+    "正则改名",
+    "序号重命名",
+    "改名预览",
+    "免费工具"
+   ],
+   "license_type": "免费软件",
+   "portable_available": false,
+   "homepage": "https://transnomino.bastiaanverreijt.com/",
+   "download_url": "https://transnomino.bastiaanverreijt.com/",
+   "match": {
+    "exe_names": [],
+    "bundle_ids": [],
+    "original_filenames": [],
+    "product_names": [
+     "Transnomino"
+    ],
+    "publisher_keywords": []
+   }
+  },
+  {
+   "id": "hazel",
+   "name": "Hazel",
+   "aliases": [],
+   "category": "文件搜索与管理",
+   "summary": "按规则自动整理文件夹的 Mac 自动化工具，可自动分类下载文件、重命名、移动、清理旧文件与清空废纸篓",
+   "tags": [
+    "自动整理文件",
+    "下载文件夹分类",
+    "规则自动化",
+    "自动清理旧文件",
+    "文件重命名"
+   ],
+   "license_type": "商业试用",
+   "portable_available": false,
+   "homepage": "https://www.noodlesoft.com/",
+   "download_url": "https://www.noodlesoft.com/",
+   "match": {
+    "exe_names": [],
+    "bundle_ids": [
+     "com.noodlesoft.Hazel"
+    ],
+    "original_filenames": [],
+    "product_names": [
+     "Hazel"
+    ],
+    "publisher_keywords": []
+   }
+  },
+  {
+   "id": "appcleaner",
+   "name": "AppCleaner",
+   "aliases": [],
+   "category": "磁盘清理与卸载",
+   "summary": "免费轻量的 Mac 应用卸载工具，把应用拖进窗口即可找出并删除其散落在资源库中的偏好设置、缓存与支持文件",
+   "tags": [
+    "Mac卸载软件",
+    "清理残留文件",
+    "拖拽卸载",
+    "免费工具",
+    "资源库清理"
+   ],
+   "license_type": "免费软件",
+   "portable_available": false,
+   "homepage": "https://freemacsoft.net/appcleaner/",
+   "download_url": "https://freemacsoft.net/appcleaner/",
+   "match": {
+    "exe_names": [],
+    "bundle_ids": [
+     "net.freemacsoft.AppCleaner"
+    ],
+    "original_filenames": [],
+    "product_names": [
+     "AppCleaner"
+    ],
+    "publisher_keywords": []
+   }
+  },
+  {
+   "id": "pearcleaner",
+   "name": "Pearcleaner",
+   "aliases": [],
+   "category": "磁盘清理与卸载",
+   "summary": "开源免费的 Mac 应用卸载与残留清理工具，可查找孤立文件与开发环境缓存，并支持在访达中右键直接卸载",
+   "tags": [
+    "开源卸载工具",
+    "清理残留文件",
+    "孤立文件查找",
+    "访达右键卸载",
+    "Xcode缓存清理"
+   ],
+   "license_type": "开源免费",
+   "portable_available": false,
+   "homepage": "https://github.com/alienator88/Pearcleaner",
+   "download_url": "https://github.com/alienator88/Pearcleaner/releases",
+   "match": {
+    "exe_names": [],
+    "bundle_ids": [
+     "com.alienator88.Pearcleaner"
+    ],
+    "original_filenames": [],
+    "product_names": [
+     "Pearcleaner"
+    ],
+    "publisher_keywords": []
+   }
+  },
+  {
+   "id": "daisydisk",
+   "name": "DaisyDisk",
+   "aliases": [],
+   "category": "磁盘清理与卸载",
+   "summary": "以彩色环形图直观展示磁盘占用的 Mac 空间分析工具，可层层钻取找出大文件与大文件夹",
+   "tags": [
+    "磁盘空间分析",
+    "查大文件",
+    "环形占用图",
+    "清理Mac空间",
+    "可视化磁盘"
+   ],
+   "license_type": "商业试用",
+   "portable_available": false,
+   "homepage": "https://daisydiskapp.com/",
+   "download_url": "https://daisydiskapp.com/",
+   "match": {
+    "exe_names": [],
+    "bundle_ids": [
+     "com.daisydiskapp.DaisyDiskStandAlone"
+    ],
+    "original_filenames": [],
+    "product_names": [
+     "DaisyDisk"
+    ],
+    "publisher_keywords": []
+   }
+  },
+  {
+   "id": "grandperspective",
+   "name": "GrandPerspective",
+   "aliases": [],
+   "category": "磁盘清理与卸载",
+   "summary": "开源免费的 Mac 磁盘空间矩形树图分析工具，用方块面积直观展示每个文件的占用大小",
+   "tags": [
+    "开源磁盘分析",
+    "矩形树图",
+    "查大文件",
+    "Mac空间清理",
+    "免费工具"
+   ],
+   "license_type": "开源免费",
+   "portable_available": false,
+   "homepage": "https://grandperspectiv.sourceforge.net/",
+   "download_url": "https://grandperspectiv.sourceforge.net/",
+   "match": {
+    "exe_names": [],
+    "bundle_ids": [
+     "net.sourceforge.grandperspectiv"
+    ],
+    "original_filenames": [],
+    "product_names": [
+     "GrandPerspective"
+    ],
+    "publisher_keywords": []
+   }
+  },
+  {
+   "id": "omnidisksweeper",
+   "name": "OmniDiskSweeper",
+   "aliases": [],
+   "category": "磁盘清理与卸载",
+   "summary": "Omni Group 出品的免费磁盘清理工具，按体积从大到小列出所有文件夹与文件，便于快速定位大文件",
+   "tags": [
+    "免费磁盘清理",
+    "按大小排序",
+    "查大文件夹",
+    "空间统计",
+    "老牌工具"
+   ],
+   "license_type": "免费软件",
+   "portable_available": false,
+   "homepage": "https://www.omnigroup.com/more",
+   "download_url": "https://www.omnigroup.com/more",
+   "match": {
+    "exe_names": [],
+    "bundle_ids": [
+     "com.omnigroup.OmniDiskSweeper"
+    ],
+    "original_filenames": [],
+    "product_names": [
+     "OmniDiskSweeper"
+    ],
+    "publisher_keywords": []
+   }
+  },
+  {
+   "id": "onyx",
+   "name": "OnyX",
+   "aliases": [],
+   "category": "磁盘清理与卸载",
+   "summary": "老牌免费 Mac 系统维护工具，可校验启动磁盘、重建 Spotlight 索引、清理系统缓存日志并调整隐藏系统参数",
+   "tags": [
+    "Mac系统维护",
+    "清理系统缓存",
+    "重建索引",
+    "隐藏参数设置",
+    "免费工具"
+   ],
+   "license_type": "免费软件",
+   "portable_available": false,
+   "homepage": "https://www.titanium-software.fr/en/onyx.html",
+   "download_url": "https://www.titanium-software.fr/en/onyx.html",
+   "match": {
+    "exe_names": [],
+    "bundle_ids": [
+     "com.titanium.OnyX"
+    ],
+    "original_filenames": [],
+    "product_names": [
+     "OnyX"
+    ],
+    "publisher_keywords": []
+   }
+  },
+  {
+   "id": "cleanmymac",
+   "name": "CleanMyMac",
+   "aliases": [],
+   "category": "磁盘清理与卸载",
+   "summary": "MacPaw 出品的一站式 Mac 清理与维护工具，集成系统垃圾清理、大文件查找、应用卸载与恶意软件扫描",
+   "tags": [
+    "Mac垃圾清理",
+    "应用卸载",
+    "大文件查找",
+    "恶意软件扫描",
+    "系统优化"
+   ],
+   "license_type": "商业试用",
+   "portable_available": false,
+   "homepage": "https://macpaw.com/cleanmymac",
+   "download_url": "https://macpaw.com/cleanmymac",
+   "match": {
+    "exe_names": [],
+    "bundle_ids": [
+     "com.macpaw.CleanMyMac4",
+     "com.macpaw.CleanMyMac5",
+     "com.macpaw.CleanMyMac-setapp"
+    ],
+    "original_filenames": [],
+    "product_names": [
+     "CleanMyMac"
+    ],
+    "publisher_keywords": []
+   }
+  },
+  {
+   "id": "shottr",
+   "name": "Shottr",
+   "aliases": [],
+   "category": "截图录屏与剪贴板",
+   "summary": "体积小巧、速度极快的 Mac 截图工具，支持滚动长截图、OCR 文字识别、像素尺子、取色与贴图置顶",
+   "tags": [
+    "Mac截图",
+    "滚动长截图",
+    "OCR识字",
+    "像素测量",
+    "贴图置顶"
+   ],
+   "license_type": "免费增值",
+   "portable_available": false,
+   "homepage": "https://shottr.cc/",
+   "download_url": "https://shottr.cc/",
+   "match": {
+    "exe_names": [],
+    "bundle_ids": [
+     "cc.ffitch.shottr"
+    ],
+    "original_filenames": [],
+    "product_names": [
+     "Shottr"
+    ],
+    "publisher_keywords": []
+   }
+  },
+  {
+   "id": "cleanshot-x",
+   "name": "CleanShot X",
+   "aliases": [],
+   "category": "截图录屏与剪贴板",
+   "summary": "Mac 上功能最全面的截图录屏工具之一，支持滚动截图、录屏转 GIF、隐藏桌面图标与丰富标注",
+   "tags": [
+    "专业截图录屏",
+    "录屏转GIF",
+    "滚动截图",
+    "截图标注",
+    "隐藏桌面图标"
+   ],
+   "license_type": "商业付费",
+   "portable_available": false,
+   "homepage": "https://cleanshot.com/",
+   "download_url": "https://cleanshot.com/",
+   "match": {
+    "exe_names": [],
+    "bundle_ids": [
+     "pl.maketheweb.cleanshotx"
+    ],
+    "original_filenames": [],
+    "product_names": [
+     "CleanShot X"
+    ],
+    "publisher_keywords": []
+   }
+  },
+  {
+   "id": "ishot",
+   "name": "iShot",
+   "aliases": [],
+   "category": "截图录屏与剪贴板",
+   "summary": "国产免费的 Mac 截图与录屏工具，支持长截图、窗口阴影截图、贴图、标注、OCR 与录制 GIF",
+   "tags": [
+    "免费截图",
+    "长截图",
+    "贴图",
+    "OCR识别",
+    "录屏GIF"
+   ],
+   "license_type": "免费增值",
+   "portable_available": false,
+   "homepage": "https://www.better365.cn/ishot.html",
+   "download_url": "https://www.better365.cn/ishot.html",
+   "match": {
+    "exe_names": [],
+    "bundle_ids": [
+     "cn.better365.ishot",
+     "cn.better365.ishotpro"
+    ],
+    "original_filenames": [],
+    "product_names": [
+     "iShot"
+    ],
+    "publisher_keywords": []
+   }
+  },
+  {
+   "id": "kap",
+   "name": "Kap",
+   "aliases": [],
+   "category": "截图录屏与剪贴板",
+   "summary": "开源免费的 Mac 屏幕录制工具，界面极简，可导出 GIF、MP4、WebM、APNG 并调整帧率与尺寸",
+   "tags": [
+    "开源录屏",
+    "录制GIF",
+    "录屏导出MP4",
+    "极简界面",
+    "免费工具"
+   ],
+   "license_type": "开源免费",
+   "portable_available": false,
+   "homepage": "https://getkap.co/",
+   "download_url": "https://getkap.co/",
+   "match": {
+    "exe_names": [],
+    "bundle_ids": [
+     "com.wulkano.kap"
+    ],
+    "original_filenames": [],
+    "product_names": [
+     "Kap"
+    ],
+    "publisher_keywords": []
+   }
+  },
+  {
+   "id": "gifski",
+   "name": "Gifski",
+   "aliases": [],
+   "category": "截图录屏与剪贴板",
+   "summary": "将视频转换为高质量 GIF 动图的开源工具，基于 pngquant 算法生成色彩细腻、体积可控的动图",
+   "tags": [
+    "视频转GIF",
+    "高质量动图",
+    "开源免费",
+    "GIF压缩",
+    "录屏转动图"
+   ],
+   "license_type": "开源免费",
+   "portable_available": false,
+   "homepage": "https://sindresorhus.com/gifski",
+   "download_url": "https://sindresorhus.com/gifski",
+   "match": {
+    "exe_names": [],
+    "bundle_ids": [
+     "com.sindresorhus.Gifski"
+    ],
+    "original_filenames": [],
+    "product_names": [
+     "Gifski"
+    ],
+    "publisher_keywords": []
+   }
+  },
+  {
+   "id": "maccy",
+   "name": "Maccy",
+   "aliases": [],
+   "category": "截图录屏与剪贴板",
+   "summary": "开源轻量的 Mac 剪贴板历史管理器，快捷键呼出即可搜索并粘贴历史复制内容，可忽略密码类应用",
+   "tags": [
+    "剪贴板历史",
+    "开源轻量",
+    "快捷键粘贴",
+    "复制记录搜索",
+    "隐私保护"
+   ],
+   "license_type": "开源免费",
+   "portable_available": false,
+   "homepage": "https://maccy.app/",
+   "download_url": "https://maccy.app/",
+   "match": {
+    "exe_names": [],
+    "bundle_ids": [
+     "org.p0deje.Maccy"
+    ],
+    "original_filenames": [],
+    "product_names": [
+     "Maccy"
+    ],
+    "publisher_keywords": []
+   }
+  },
+  {
+   "id": "paste",
+   "name": "Paste",
+   "aliases": [],
+   "category": "截图录屏与剪贴板",
+   "summary": "高颜值的 Mac/iOS 剪贴板管理工具，以卡片形式展示复制历史，支持固定常用片段与 iCloud 多端同步",
+   "tags": [
+    "剪贴板管理",
+    "复制历史卡片",
+    "常用片段",
+    "多端同步",
+    "效率工具"
+   ],
+   "license_type": "商业付费",
+   "portable_available": false,
+   "homepage": "https://pasteapp.io/",
+   "download_url": "https://pasteapp.io/",
+   "match": {
+    "exe_names": [],
+    "bundle_ids": [
+     "com.wiheads.paste"
+    ],
+    "original_filenames": [],
+    "product_names": [
+     "Paste"
+    ],
+    "publisher_keywords": []
+   }
+  },
+  {
+   "id": "keycastr",
+   "name": "KeyCastr",
+   "aliases": [],
+   "category": "截图录屏与剪贴板",
+   "summary": "开源的 Mac 屏幕按键显示工具，录制教程或演示时实时显示键盘按键与快捷键",
+   "tags": [
+    "屏幕显示按键",
+    "录屏教程",
+    "快捷键展示",
+    "开源免费",
+    "演示工具"
+   ],
+   "license_type": "开源免费",
+   "portable_available": false,
+   "homepage": "https://github.com/keycastr/keycastr",
+   "download_url": "https://github.com/keycastr/keycastr",
+   "match": {
+    "exe_names": [],
+    "bundle_ids": [
+     "io.github.keycastr"
+    ],
+    "original_filenames": [],
+    "product_names": [
+     "KeyCastr"
+    ],
+    "publisher_keywords": []
+   }
+  },
+  {
+   "id": "iina",
+   "name": "IINA",
+   "aliases": [],
+   "category": "影音与图像",
+   "summary": "专为 macOS 打造的现代开源视频播放器，基于 mpv 内核，支持画中画、在线字幕、触控板手势与原生深色界面",
+   "tags": [
+    "Mac视频播放器",
+    "开源免费",
+    "画中画",
+    "字幕支持",
+    "mpv内核"
+   ],
+   "license_type": "开源免费",
+   "portable_available": false,
+   "homepage": "https://iina.io/",
+   "download_url": "https://iina.io/",
+   "match": {
+    "exe_names": [],
+    "bundle_ids": [
+     "com.colliderli.iina"
+    ],
+    "original_filenames": [],
+    "product_names": [
+     "IINA"
+    ],
+    "publisher_keywords": []
+   }
+  },
+  {
+   "id": "infuse",
+   "name": "Infuse",
+   "aliases": [],
+   "category": "影音与图像",
+   "summary": "高颜值的视频播放与媒体库管理工具，可直接播放 NAS/SMB/WebDAV 中的影片并自动匹配海报与字幕",
+   "tags": [
+    "影音媒体库",
+    "NAS播放",
+    "海报墙",
+    "杜比视界",
+    "字幕匹配"
+   ],
+   "license_type": "免费增值",
+   "portable_available": false,
+   "homepage": "https://firecore.com/infuse",
+   "download_url": "https://firecore.com/infuse",
+   "match": {
+    "exe_names": [],
+    "bundle_ids": [
+     "com.firecore.infuse"
+    ],
+    "original_filenames": [],
+    "product_names": [
+     "Infuse"
+    ],
+    "publisher_keywords": []
+   }
+  },
+  {
+   "id": "pixelmator-pro",
+   "name": "Pixelmator Pro",
+   "aliases": [],
+   "category": "影音与图像",
+   "summary": "Mac 原生专业图像编辑软件，支持图层、矢量、RAW 冲印与机器学习智能抠图/超分，深度适配 Apple 芯片",
+   "tags": [
+    "Mac修图",
+    "智能抠图",
+    "RAW照片编辑",
+    "图像超分",
+    "PS替代"
+   ],
+   "license_type": "商业付费",
+   "portable_available": false,
+   "homepage": "https://www.pixelmator.com/pro/",
+   "download_url": "https://www.pixelmator.com/pro/",
+   "match": {
+    "exe_names": [],
+    "bundle_ids": [
+     "com.pixelmatorteam.pixelmator.x"
+    ],
+    "original_filenames": [],
+    "product_names": [
+     "Pixelmator Pro"
+    ],
+    "publisher_keywords": []
+   }
+  },
+  {
+   "id": "affinity-photo",
+   "name": "Affinity Photo 2",
+   "aliases": [],
+   "category": "影音与图像",
+   "summary": "专业级位图编辑与照片后期软件，一次买断无订阅，支持图层蒙版、RAW 冲印、HDR 合成与 PSD 文件",
+   "tags": [
+    "专业修图",
+    "买断制PS替代",
+    "RAW冲印",
+    "HDR合成",
+    "PSD兼容"
+   ],
+   "license_type": "商业付费",
+   "portable_available": false,
+   "homepage": "https://affinity.serif.com/photo/",
+   "download_url": "https://affinity.serif.com/photo/",
+   "match": {
+    "exe_names": [],
+    "bundle_ids": [
+     "com.seriflabs.affinityphoto2",
+     "com.seriflabs.affinityphoto"
+    ],
+    "original_filenames": [],
+    "product_names": [
+     "Affinity Photo 2"
+    ],
+    "publisher_keywords": []
+   }
+  },
+  {
+   "id": "imageoptim",
+   "name": "ImageOptim",
+   "aliases": [],
+   "category": "影音与图像",
+   "summary": "开源免费的 Mac 图片无损压缩工具，拖入即可批量压缩 PNG/JPEG/GIF 体积并移除隐私元数据",
+   "tags": [
+    "图片无损压缩",
+    "批量压缩",
+    "移除EXIF隐私",
+    "网页图片优化",
+    "开源免费"
+   ],
+   "license_type": "开源免费",
+   "portable_available": false,
+   "homepage": "https://imageoptim.com/mac",
+   "download_url": "https://imageoptim.com/mac",
+   "match": {
+    "exe_names": [],
+    "bundle_ids": [
+     "net.pornel.ImageOptim"
+    ],
+    "original_filenames": [],
+    "product_names": [
+     "ImageOptim"
+    ],
+    "publisher_keywords": []
+   }
+  },
+  {
+   "id": "permute",
+   "name": "Permute 3",
+   "aliases": [],
+   "category": "影音与图像",
+   "summary": "简单易用的 Mac 音视频与图片格式转换工具，拖入文件选择格式即可利用硬件加速批量转换",
+   "tags": [
+    "视频格式转换",
+    "音频转换",
+    "图片格式转换",
+    "硬件加速",
+    "批量转换"
+   ],
+   "license_type": "商业试用",
+   "portable_available": false,
+   "homepage": "https://software.charliemonroe.net/permute/",
+   "download_url": "https://software.charliemonroe.net/permute/",
+   "match": {
+    "exe_names": [],
+    "bundle_ids": [
+     "com.charliemonroe.Permute-3"
+    ],
+    "original_filenames": [],
+    "product_names": [
+     "Permute 3"
+    ],
+    "publisher_keywords": []
+   }
+  },
+  {
+   "id": "coteditor",
+   "name": "CotEditor",
+   "aliases": [],
+   "category": "文档与文本编辑",
+   "summary": "开源轻量的 macOS 原生纯文本编辑器，启动迅速，支持语法高亮、正则查找替换与多种文本编码",
+   "tags": [
+    "Mac文本编辑器",
+    "开源轻量",
+    "正则替换",
+    "编码转换",
+    "语法高亮"
+   ],
+   "license_type": "开源免费",
+   "portable_available": false,
+   "homepage": "https://coteditor.com/",
+   "download_url": "https://coteditor.com/",
+   "match": {
+    "exe_names": [],
+    "bundle_ids": [
+     "com.coteditor.CotEditor"
+    ],
+    "original_filenames": [],
+    "product_names": [
+     "CotEditor"
+    ],
+    "publisher_keywords": []
+   }
+  },
+  {
+   "id": "bbedit",
+   "name": "BBEdit",
+   "aliases": [],
+   "category": "文档与文本编辑",
+   "summary": "历史悠久的专业 Mac 文本与代码编辑器，擅长大文件处理、多文件搜索替换与 Grep 正则，免费模式即可满足日常使用",
+   "tags": [
+    "专业文本编辑",
+    "大文件处理",
+    "多文件搜索替换",
+    "Grep正则",
+    "代码编辑"
+   ],
+   "license_type": "免费增值",
+   "portable_available": false,
+   "homepage": "https://www.barebones.com/products/bbedit/",
+   "download_url": "https://www.barebones.com/products/bbedit/",
+   "match": {
+    "exe_names": [],
+    "bundle_ids": [
+     "com.barebones.bbedit"
+    ],
+    "original_filenames": [],
+    "product_names": [
+     "BBEdit"
+    ],
+    "publisher_keywords": []
+   }
+  },
+  {
+   "id": "skim",
+   "name": "Skim",
+   "aliases": [],
+   "category": "文档与文本编辑",
+   "summary": "开源免费的 Mac PDF 阅读与批注工具，专为阅读学术论文设计，支持高亮、笔记、全屏演示与 LaTeX 同步",
+   "tags": [
+    "PDF阅读批注",
+    "学术论文阅读",
+    "开源免费",
+    "高亮笔记",
+    "LaTeX同步"
+   ],
+   "license_type": "开源免费",
+   "portable_available": false,
+   "homepage": "https://skim-app.sourceforge.io/",
+   "download_url": "https://skim-app.sourceforge.io/",
+   "match": {
+    "exe_names": [],
+    "bundle_ids": [
+     "net.sourceforge.skim-app.skim"
+    ],
+    "original_filenames": [],
+    "product_names": [
+     "Skim"
+    ],
+    "publisher_keywords": []
+   }
+  },
+  {
+   "id": "pdf-expert",
+   "name": "PDF Expert",
+   "aliases": [],
+   "category": "文档与文本编辑",
+   "summary": "Readdle 出品的 Mac PDF 阅读与编辑工具，支持直接修改 PDF 文字图片、批注、填写表单、签名与合并页面",
+   "tags": [
+    "PDF编辑",
+    "PDF批注",
+    "表单填写签名",
+    "合并PDF",
+    "Mac办公"
+   ],
+   "license_type": "商业试用",
+   "portable_available": false,
+   "homepage": "https://pdfexpert.com/",
+   "download_url": "https://pdfexpert.com/",
+   "match": {
+    "exe_names": [],
+    "bundle_ids": [
+     "com.readdle.PDFExpert-Mac"
+    ],
+    "original_filenames": [],
+    "product_names": [
+     "PDF Expert"
+    ],
+    "publisher_keywords": []
+   }
+  },
+  {
+   "id": "easydict",
+   "name": "Easydict",
+   "aliases": [],
+   "category": "文档与文本编辑",
+   "summary": "开源免费的 Mac 划词翻译与查词工具，支持 OCR 截图翻译，并可调用系统词典与多种翻译服务",
+   "tags": [
+    "划词翻译",
+    "截图OCR翻译",
+    "开源免费",
+    "查单词",
+    "多翻译引擎"
+   ],
+   "license_type": "开源免费",
+   "portable_available": false,
+   "homepage": "https://github.com/tisfeng/Easydict",
+   "download_url": "https://github.com/tisfeng/Easydict",
+   "match": {
+    "exe_names": [],
+    "bundle_ids": [
+     "com.izual.Easydict"
+    ],
+    "original_filenames": [],
+    "product_names": [
+     "Easydict"
+    ],
+    "publisher_keywords": []
+   }
+  },
+  {
+   "id": "bob",
+   "name": "Bob",
+   "aliases": [],
+   "category": "文档与文本编辑",
+   "summary": "Mac 上流行的翻译与 OCR 工具，支持划词翻译、截图翻译、输入翻译与插件扩展",
+   "tags": [
+    "划词翻译",
+    "截图翻译",
+    "OCR识别",
+    "翻译插件",
+    "效率工具"
+   ],
+   "license_type": "免费增值",
+   "portable_available": false,
+   "homepage": "https://bobtranslate.com/",
+   "download_url": "https://bobtranslate.com/",
+   "match": {
+    "exe_names": [],
+    "bundle_ids": [
+     "com.hezongyidev.Bob",
+     "com.ripperhe.Bob"
+    ],
+    "original_filenames": [],
+    "product_names": [
+     "Bob"
+    ],
+    "publisher_keywords": []
+   }
+  },
+  {
+   "id": "raycast",
+   "name": "Raycast",
+   "aliases": [],
+   "category": "系统增强与桌面效率",
+   "summary": "可扩展的 Mac 快速启动器，集成应用搜索、剪贴板历史、窗口管理、计算器、文本片段与上千款社区扩展",
+   "tags": [
+    "快速启动器",
+    "Spotlight替代",
+    "窗口管理",
+    "剪贴板历史",
+    "扩展商店"
+   ],
+   "license_type": "免费增值",
+   "portable_available": false,
+   "homepage": "https://www.raycast.com/",
+   "download_url": "https://www.raycast.com/",
+   "match": {
+    "exe_names": [],
+    "bundle_ids": [
+     "com.raycast.macos"
+    ],
+    "original_filenames": [],
+    "product_names": [
+     "Raycast"
+    ],
+    "publisher_keywords": []
+   }
+  },
+  {
+   "id": "alfred",
+   "name": "Alfred",
+   "aliases": [],
+   "category": "系统增强与桌面效率",
+   "summary": "老牌 Mac 效率启动器，快捷键呼出搜索应用与文件，Powerpack 可解锁工作流、剪贴板历史与文本片段",
+   "tags": [
+    "效率启动器",
+    "快捷搜索",
+    "自动化工作流",
+    "剪贴板历史",
+    "文本片段"
+   ],
+   "license_type": "免费增值",
+   "portable_available": false,
+   "homepage": "https://www.alfredapp.com/",
+   "download_url": "https://www.alfredapp.com/",
+   "match": {
+    "exe_names": [],
+    "bundle_ids": [
+     "com.runningwithcrayons.Alfred"
+    ],
+    "original_filenames": [],
+    "product_names": [
+     "Alfred"
+    ],
+    "publisher_keywords": []
+   }
+  },
+  {
+   "id": "rectangle",
+   "name": "Rectangle",
+   "aliases": [],
+   "category": "系统增强与桌面效率",
+   "summary": "开源免费的 Mac 窗口管理工具，通过快捷键或拖拽到屏幕边缘快速分屏、最大化与居中窗口",
+   "tags": [
+    "窗口分屏",
+    "快捷键管理窗口",
+    "开源免费",
+    "拖拽贴边",
+    "多显示器"
+   ],
+   "license_type": "开源免费",
+   "portable_available": false,
+   "homepage": "https://rectangleapp.com/",
+   "download_url": "https://rectangleapp.com/",
+   "match": {
+    "exe_names": [],
+    "bundle_ids": [
+     "com.knollsoft.Rectangle"
+    ],
+    "original_filenames": [],
+    "product_names": [
+     "Rectangle"
+    ],
+    "publisher_keywords": []
+   }
+  },
+  {
+   "id": "alttab",
+   "name": "AltTab",
+   "aliases": [],
+   "category": "系统增强与桌面效率",
+   "summary": "为 Mac 带来 Windows 风格的窗口切换器，按快捷键即可预览并切换所有打开的窗口而非仅切换应用",
+   "tags": [
+    "Windows式窗口切换",
+    "窗口预览",
+    "开源免费",
+    "多窗口切换",
+    "效率增强"
+   ],
+   "license_type": "开源免费",
+   "portable_available": false,
+   "homepage": "https://alt-tab-macos.netlify.app/",
+   "download_url": "https://alt-tab-macos.netlify.app/",
+   "match": {
+    "exe_names": [],
+    "bundle_ids": [
+     "com.lwouis.alt-tab-macos"
+    ],
+    "original_filenames": [],
+    "product_names": [
+     "AltTab"
+    ],
+    "publisher_keywords": []
+   }
+  },
+  {
+   "id": "hammerspoon",
+   "name": "Hammerspoon",
+   "aliases": [],
+   "category": "系统增强与桌面效率",
+   "summary": "用 Lua 脚本深度自动化 macOS 的开源工具，可编写快捷键、窗口布局、Wi-Fi 切换触发等系统级自动化",
+   "tags": [
+    "Lua自动化脚本",
+    "系统快捷键",
+    "窗口布局",
+    "开源免费",
+    "事件触发"
+   ],
+   "license_type": "开源免费",
+   "portable_available": false,
+   "homepage": "https://www.hammerspoon.org/",
+   "download_url": "https://www.hammerspoon.org/",
+   "match": {
+    "exe_names": [],
+    "bundle_ids": [
+     "org.hammerspoon.Hammerspoon"
+    ],
+    "original_filenames": [],
+    "product_names": [
+     "Hammerspoon"
+    ],
+    "publisher_keywords": []
+   }
+  },
+  {
+   "id": "karabiner",
+   "name": "Karabiner-Elements",
+   "aliases": [],
+   "category": "系统增强与桌面效率",
+   "summary": "强大的开源键盘改键工具，可重映射任意按键、设置复杂组合键规则，例如将 Caps Lock 改为超级键",
+   "tags": [
+    "键盘改键",
+    "CapsLock改键",
+    "组合键映射",
+    "开源免费",
+    "外接键盘适配"
+   ],
+   "license_type": "开源免费",
+   "portable_available": false,
+   "homepage": "https://karabiner-elements.pqrs.org/",
+   "download_url": "https://karabiner-elements.pqrs.org/",
+   "match": {
+    "exe_names": [],
+    "bundle_ids": [
+     "org.pqrs.Karabiner-Elements.Settings",
+     "org.pqrs.Karabiner-Elements.Preferences"
+    ],
+    "original_filenames": [],
+    "product_names": [
+     "Karabiner-Elements"
+    ],
+    "publisher_keywords": []
+   }
+  },
+  {
+   "id": "bettertouchtool",
+   "name": "BetterTouchTool",
+   "aliases": [],
+   "category": "系统增强与桌面效率",
+   "summary": "可自定义触控板手势、鼠标按键、键盘快捷键与触控栏的 Mac 输入增强工具，并内置窗口吸附功能",
+   "tags": [
+    "触控板手势",
+    "鼠标按键自定义",
+    "快捷键自动化",
+    "窗口吸附",
+    "输入增强"
+   ],
+   "license_type": "商业试用",
+   "portable_available": false,
+   "homepage": "https://folivora.ai/",
+   "download_url": "https://folivora.ai/",
+   "match": {
+    "exe_names": [],
+    "bundle_ids": [
+     "com.hegenberg.BetterTouchTool"
+    ],
+    "original_filenames": [],
+    "product_names": [
+     "BetterTouchTool"
+    ],
+    "publisher_keywords": []
+   }
+  },
+  {
+   "id": "ice",
+   "name": "Ice",
+   "aliases": [],
+   "category": "系统增强与桌面效率",
+   "summary": "开源免费的 Mac 菜单栏图标管理工具，可隐藏或折叠拥挤的菜单栏图标，适配刘海屏",
+   "tags": [
+    "菜单栏图标隐藏",
+    "刘海屏适配",
+    "开源免费",
+    "Bartender替代",
+    "桌面整洁"
+   ],
+   "license_type": "开源免费",
+   "portable_available": false,
+   "homepage": "https://icemenubar.app/",
+   "download_url": "https://icemenubar.app/",
+   "match": {
+    "exe_names": [],
+    "bundle_ids": [
+     "com.jordanbaird.Ice"
+    ],
+    "original_filenames": [],
+    "product_names": [
+     "Ice"
+    ],
+    "publisher_keywords": []
+   }
+  },
+  {
+   "id": "bartender",
+   "name": "Bartender",
+   "aliases": [],
+   "category": "系统增强与桌面效率",
+   "summary": "经典的 Mac 菜单栏管理工具，可隐藏、排序菜单栏图标并按条件自动显示",
+   "tags": [
+    "菜单栏管理",
+    "隐藏菜单栏图标",
+    "图标排序",
+    "刘海屏适配",
+    "桌面整洁"
+   ],
+   "license_type": "商业试用",
+   "portable_available": false,
+   "homepage": "https://www.macbartender.com/",
+   "download_url": "https://www.macbartender.com/",
+   "match": {
+    "exe_names": [],
+    "bundle_ids": [
+     "com.surteesstudios.Bartender"
+    ],
+    "original_filenames": [],
+    "product_names": [
+     "Bartender"
+    ],
+    "publisher_keywords": []
+   }
+  },
+  {
+   "id": "mos",
+   "name": "Mos",
+   "aliases": [],
+   "category": "系统增强与桌面效率",
+   "summary": "开源免费的 Mac 鼠标平滑滚动工具，让普通滚轮鼠标获得触控板般的顺滑体验，并可单独设置滚动方向",
+   "tags": [
+    "鼠标平滑滚动",
+    "滚轮方向独立设置",
+    "开源免费",
+    "外接鼠标优化",
+    "国产开源"
+   ],
+   "license_type": "开源免费",
+   "portable_available": false,
+   "homepage": "https://mos.caldis.me/",
+   "download_url": "https://mos.caldis.me/",
+   "match": {
+    "exe_names": [],
+    "bundle_ids": [
+     "com.caldis.Mos"
+    ],
+    "original_filenames": [],
+    "product_names": [
+     "Mos"
+    ],
+    "publisher_keywords": []
+   }
+  },
+  {
+   "id": "linearmouse",
+   "name": "LinearMouse",
+   "aliases": [],
+   "category": "系统增强与桌面效率",
+   "summary": "开源的 Mac 鼠标与触控板定制工具，可关闭鼠标加速、调整滚动速度与方向、自定义侧键功能",
+   "tags": [
+    "关闭鼠标加速",
+    "鼠标侧键自定义",
+    "滚动速度调整",
+    "开源免费",
+    "外接鼠标优化"
+   ],
+   "license_type": "开源免费",
+   "portable_available": false,
+   "homepage": "https://linearmouse.app/",
+   "download_url": "https://linearmouse.app/",
+   "match": {
+    "exe_names": [],
+    "bundle_ids": [
+     "com.lujjjh.LinearMouse"
+    ],
+    "original_filenames": [],
+    "product_names": [
+     "LinearMouse"
+    ],
+    "publisher_keywords": []
+   }
+  },
+  {
+   "id": "monitorcontrol",
+   "name": "MonitorControl",
+   "aliases": [],
+   "category": "系统增强与桌面效率",
+   "summary": "开源免费的外接显示器亮度与音量控制工具，通过 DDC 协议用键盘亮度键直接调节外接屏硬件亮度",
+   "tags": [
+    "外接显示器亮度",
+    "DDC调节",
+    "键盘亮度键",
+    "开源免费",
+    "多显示器"
+   ],
+   "license_type": "开源免费",
+   "portable_available": false,
+   "homepage": "https://github.com/MonitorControl/MonitorControl",
+   "download_url": "https://github.com/MonitorControl/MonitorControl",
+   "match": {
+    "exe_names": [],
+    "bundle_ids": [
+     "me.guillaumeb.MonitorControl"
+    ],
+    "original_filenames": [],
+    "product_names": [
+     "MonitorControl"
+    ],
+    "publisher_keywords": []
+   }
+  },
+  {
+   "id": "betterdisplay",
+   "name": "BetterDisplay",
+   "aliases": [],
+   "category": "系统增强与桌面效率",
+   "summary": "Mac 显示器增强工具，可为外接屏开启 HiDPI 缩放、自定义分辨率、虚拟显示器与 DDC 亮度控制",
+   "tags": [
+    "外接屏HiDPI",
+    "自定义分辨率",
+    "虚拟显示器",
+    "亮度控制",
+    "2K屏优化"
+   ],
+   "license_type": "免费增值",
+   "portable_available": false,
+   "homepage": "https://betterdisplay.pro/",
+   "download_url": "https://betterdisplay.pro/",
+   "match": {
+    "exe_names": [],
+    "bundle_ids": [
+     "pro.betterdisplay.BetterDisplay"
+    ],
+    "original_filenames": [],
+    "product_names": [
+     "BetterDisplay"
+    ],
+    "publisher_keywords": []
+   }
+  },
+  {
+   "id": "amphetamine",
+   "name": "Amphetamine",
+   "aliases": [],
+   "category": "系统增强与桌面效率",
+   "summary": "免费的 Mac 防休眠工具，可按时长、应用运行、下载进行等条件保持电脑不睡眠",
+   "tags": [
+    "防止休眠",
+    "保持唤醒",
+    "定时防睡眠",
+    "下载不中断",
+    "免费工具"
+   ],
+   "license_type": "免费软件",
+   "portable_available": false,
+   "homepage": "https://apps.apple.com/app/amphetamine/id937984704",
+   "download_url": "https://apps.apple.com/app/amphetamine/id937984704",
+   "match": {
+    "exe_names": [],
+    "bundle_ids": [
+     "com.if.Amphetamine"
+    ],
+    "original_filenames": [],
+    "product_names": [
+     "Amphetamine"
+    ],
+    "publisher_keywords": []
+   }
+  },
+  {
+   "id": "input-source-pro",
+   "name": "Input Source Pro",
+   "aliases": [],
+   "category": "系统增强与桌面效率",
+   "summary": "根据当前应用或网站自动切换输入法的 Mac 工具，并在光标处提示当前输入法状态",
+   "tags": [
+    "自动切换输入法",
+    "按应用切换输入法",
+    "输入法提示",
+    "中英文切换",
+    "效率工具"
+   ],
+   "license_type": "免费软件",
+   "portable_available": false,
+   "homepage": "https://inputsource.pro/",
+   "download_url": "https://inputsource.pro/",
+   "match": {
+    "exe_names": [],
+    "bundle_ids": [
+     "com.runjuu.Input-Source-Pro"
+    ],
+    "original_filenames": [],
+    "product_names": [
+     "Input Source Pro"
+    ],
+    "publisher_keywords": []
+   }
+  },
+  {
+   "id": "squirrel",
+   "name": "Rime 鼠须管输入法",
+   "aliases": [],
+   "category": "系统增强与桌面效率",
+   "summary": "Rime 输入法引擎的 macOS 版本，纯本地运行不上传词库，可搭配雾凇拼音、双拼、五笔等开源方案深度定制",
+   "tags": [
+    "纯离线输入法",
+    "雾凇拼音",
+    "双拼五笔定制",
+    "隐私安全",
+    "开源输入法"
+   ],
+   "license_type": "开源免费",
+   "portable_available": false,
+   "homepage": "https://rime.im/",
+   "download_url": "https://rime.im/",
+   "match": {
+    "exe_names": [],
+    "bundle_ids": [
+     "im.rime.inputmethod.Squirrel"
+    ],
+    "original_filenames": [],
+    "product_names": [
+     "Squirrel",
+     "鼠须管"
+    ],
+    "publisher_keywords": []
+   }
+  },
+  {
+   "id": "stats",
+   "name": "Stats",
+   "aliases": [],
+   "category": "硬件检测与启动盘",
+   "summary": "开源免费的 Mac 菜单栏系统监控工具，实时显示 CPU、GPU、内存、磁盘、网络、电池与传感器温度",
+   "tags": [
+    "菜单栏系统监控",
+    "CPU温度",
+    "网速显示",
+    "开源免费",
+    "iStat替代"
+   ],
+   "license_type": "开源免费",
+   "portable_available": false,
+   "homepage": "https://github.com/exelban/stats",
+   "download_url": "https://github.com/exelban/stats",
+   "match": {
+    "exe_names": [],
+    "bundle_ids": [
+     "eu.exelban.Stats"
+    ],
+    "original_filenames": [],
+    "product_names": [
+     "Stats"
+    ],
+    "publisher_keywords": []
+   }
+  },
+  {
+   "id": "istat-menus",
+   "name": "iStat Menus",
+   "aliases": [],
+   "category": "硬件检测与启动盘",
+   "summary": "专业的 Mac 菜单栏硬件监控工具，提供详尽的 CPU/GPU/内存/传感器/风扇/网络与电池信息图表",
+   "tags": [
+    "硬件监控",
+    "菜单栏图表",
+    "风扇转速",
+    "传感器温度",
+    "网络流量"
+   ],
+   "license_type": "商业试用",
+   "portable_available": false,
+   "homepage": "https://bjango.com/mac/istatmenus/",
+   "download_url": "https://bjango.com/mac/istatmenus/",
+   "match": {
+    "exe_names": [],
+    "bundle_ids": [
+     "com.bjango.istatmenus",
+     "com.bjango.istatmenus7"
+    ],
+    "original_filenames": [],
+    "product_names": [
+     "iStat Menus"
+    ],
+    "publisher_keywords": []
+   }
+  },
+  {
+   "id": "coconutbattery",
+   "name": "coconutBattery",
+   "aliases": [],
+   "category": "硬件检测与启动盘",
+   "summary": "查看 MacBook 及 iPhone/iPad 电池健康度、循环次数、设计容量与当前容量的经典工具",
+   "tags": [
+    "电池健康度",
+    "循环次数",
+    "电池容量查询",
+    "二手Mac验机",
+    "iPhone电池"
+   ],
+   "license_type": "免费增值",
+   "portable_available": false,
+   "homepage": "https://www.coconut-flavour.com/coconutbattery/",
+   "download_url": "https://www.coconut-flavour.com/coconutbattery/",
+   "match": {
+    "exe_names": [],
+    "bundle_ids": [
+     "com.coconut-flavour.coconutBattery"
+    ],
+    "original_filenames": [],
+    "product_names": [
+     "coconutBattery"
+    ],
+    "publisher_keywords": []
+   }
+  },
+  {
+   "id": "aldente",
+   "name": "AlDente",
+   "aliases": [],
+   "category": "硬件检测与启动盘",
+   "summary": "Mac 笔记本电池充电上限管理工具，可将充电限制在 80% 等设定值以减缓电池老化",
+   "tags": [
+    "电池充电上限",
+    "延长电池寿命",
+    "充电管理",
+    "MacBook电池",
+    "电池健康"
+   ],
+   "license_type": "免费增值",
+   "portable_available": false,
+   "homepage": "https://apphousekitchen.com/",
+   "download_url": "https://apphousekitchen.com/",
+   "match": {
+    "exe_names": [],
+    "bundle_ids": [
+     "com.apphousekitchen.aldente-pro",
+     "com.apphousekitchen.aldente"
+    ],
+    "original_filenames": [],
+    "product_names": [
+     "AlDente"
+    ],
+    "publisher_keywords": []
+   }
+  },
+  {
+   "id": "drivedx",
+   "name": "DriveDx",
+   "aliases": [],
+   "category": "硬件检测与启动盘",
+   "summary": "专业的 Mac 硬盘与 SSD 健康诊断工具，读取 S.M.A.R.T 数据并预警硬盘故障风险",
+   "tags": [
+    "硬盘健康检测",
+    "SSD寿命",
+    "SMART数据",
+    "故障预警",
+    "外置硬盘检测"
+   ],
+   "license_type": "商业试用",
+   "portable_available": false,
+   "homepage": "https://binaryfruit.com/drivedx",
+   "download_url": "https://binaryfruit.com/drivedx",
+   "match": {
+    "exe_names": [],
+    "bundle_ids": [
+     "com.binaryfruit.DriveDx"
+    ],
+    "original_filenames": [],
+    "product_names": [
+     "DriveDx"
+    ],
+    "publisher_keywords": []
+   }
+  },
+  {
+   "id": "disk-speed-test",
+   "name": "Blackmagic Disk Speed Test",
+   "aliases": [],
+   "category": "硬件检测与启动盘",
+   "summary": "Blackmagic 出品的免费硬盘读写测速工具，可评估磁盘是否满足各种视频格式的录制与剪辑需求",
+   "tags": [
+    "硬盘测速",
+    "SSD读写速度",
+    "视频剪辑硬盘评估",
+    "免费工具",
+    "外置硬盘测速"
+   ],
+   "license_type": "免费软件",
+   "portable_available": false,
+   "homepage": "https://apps.apple.com/app/blackmagic-disk-speed-test/id425264550",
+   "download_url": "https://apps.apple.com/app/blackmagic-disk-speed-test/id425264550",
+   "match": {
+    "exe_names": [],
+    "bundle_ids": [
+     "com.blackmagic-design.DiskSpeedTest"
+    ],
+    "original_filenames": [],
+    "product_names": [
+     "Blackmagic Disk Speed Test"
+    ],
+    "publisher_keywords": []
+   }
+  },
+  {
+   "id": "amorphousdiskmark",
+   "name": "AmorphousDiskMark",
+   "aliases": [],
+   "category": "硬件检测与启动盘",
+   "summary": "Mac 上的 CrystalDiskMark 风格磁盘基准测试工具，测试顺序读写与 4K 随机读写速度",
+   "tags": [
+    "磁盘跑分",
+    "4K随机读写",
+    "SSD测速",
+    "CrystalDiskMark同款",
+    "免费工具"
+   ],
+   "license_type": "免费软件",
+   "portable_available": false,
+   "homepage": "https://www.katsurashareware.com/amorphousdiskmark/",
+   "download_url": "https://www.katsurashareware.com/amorphousdiskmark/",
+   "match": {
+    "exe_names": [],
+    "bundle_ids": [
+     "jp.katsurashareware.AmorphousDiskMark"
+    ],
+    "original_filenames": [],
+    "product_names": [
+     "AmorphousDiskMark"
+    ],
+    "publisher_keywords": []
+   }
+  },
+  {
+   "id": "macs-fan-control",
+   "name": "Macs Fan Control",
+   "aliases": [],
+   "category": "硬件检测与启动盘",
+   "summary": "监控 Mac 温度传感器并可手动或按温度曲线控制风扇转速的工具",
+   "tags": [
+    "风扇转速控制",
+    "温度监控",
+    "散热调节",
+    "降低噪音",
+    "传感器读数"
+   ],
+   "license_type": "免费增值",
+   "portable_available": false,
+   "homepage": "https://crystalidea.com/macs-fan-control",
+   "download_url": "https://crystalidea.com/macs-fan-control",
+   "match": {
+    "exe_names": [],
+    "bundle_ids": [
+     "com.crystalidea.macsfancontrol"
+    ],
+    "original_filenames": [],
+    "product_names": [
+     "Macs Fan Control"
+    ],
+    "publisher_keywords": []
+   }
+  },
+  {
+   "id": "utm",
+   "name": "UTM",
+   "aliases": [],
+   "category": "硬件检测与启动盘",
+   "summary": "基于 QEMU 的开源 Mac 虚拟机工具，可在 Apple 芯片上运行 Windows、Linux，或模拟 x86 等其他架构系统",
+   "tags": [
+    "Mac虚拟机",
+    "运行Windows",
+    "开源免费",
+    "QEMU虚拟化",
+    "Apple芯片"
+   ],
+   "license_type": "开源免费",
+   "portable_available": false,
+   "homepage": "https://mac.getutm.app/",
+   "download_url": "https://mac.getutm.app/",
+   "match": {
+    "exe_names": [],
+    "bundle_ids": [
+     "com.utmapp.UTM"
+    ],
+    "original_filenames": [],
+    "product_names": [
+     "UTM"
+    ],
+    "publisher_keywords": []
+   }
+  },
+  {
+   "id": "lulu",
+   "name": "LuLu",
+   "aliases": [],
+   "category": "进程诊断与网络工具",
+   "summary": "Objective-See 出品的开源免费 Mac 应用防火墙，拦截未知程序的外连请求，可按应用规则放行或阻止",
+   "tags": [
+    "Mac防火墙",
+    "禁止软件联网",
+    "开源免费",
+    "出站拦截",
+    "隐私保护"
+   ],
+   "license_type": "开源免费",
+   "portable_available": false,
+   "homepage": "https://objective-see.org/products/lulu.html",
+   "download_url": "https://objective-see.org/products/lulu.html",
+   "match": {
+    "exe_names": [],
+    "bundle_ids": [
+     "com.objective-see.lulu.app"
+    ],
+    "original_filenames": [],
+    "product_names": [
+     "LuLu"
+    ],
+    "publisher_keywords": []
+   }
+  },
+  {
+   "id": "little-snitch",
+   "name": "Little Snitch",
+   "aliases": [],
+   "category": "进程诊断与网络工具",
+   "summary": "经典的 Mac 网络监控与应用防火墙，实时显示每个应用的网络连接并可精细设置允许或拒绝规则",
+   "tags": [
+    "应用防火墙",
+    "网络连接监控",
+    "禁止软件联网",
+    "流量地图",
+    "隐私保护"
+   ],
+   "license_type": "商业试用",
+   "portable_available": false,
+   "homepage": "https://www.obdev.at/products/littlesnitch/",
+   "download_url": "https://www.obdev.at/products/littlesnitch/",
+   "match": {
+    "exe_names": [],
+    "bundle_ids": [
+     "at.obdev.littlesnitch"
+    ],
+    "original_filenames": [],
+    "product_names": [
+     "Little Snitch"
+    ],
+    "publisher_keywords": []
+   }
+  },
+  {
+   "id": "knockknock",
+   "name": "KnockKnock",
+   "aliases": [],
+   "category": "进程诊断与网络工具",
+   "summary": "Objective-See 出品的免费持久化项检查工具，列出所有开机自启项、登录项与内核扩展以排查恶意软件",
+   "tags": [
+    "开机自启检查",
+    "恶意软件排查",
+    "登录项管理",
+    "开源免费",
+    "安全检测"
+   ],
+   "license_type": "开源免费",
+   "portable_available": false,
+   "homepage": "https://objective-see.org/products/knockknock.html",
+   "download_url": "https://objective-see.org/products/knockknock.html",
+   "match": {
+    "exe_names": [],
+    "bundle_ids": [
+     "com.objective-see.KnockKnock"
+    ],
+    "original_filenames": [],
+    "product_names": [
+     "KnockKnock"
+    ],
+    "publisher_keywords": []
+   }
+  },
+  {
+   "id": "proxyman",
+   "name": "Proxyman",
+   "aliases": [],
+   "category": "进程诊断与网络工具",
+   "summary": "现代化的 Mac 原生 HTTP/HTTPS 抓包与调试代理工具，支持 iOS 设备与模拟器抓包、断点修改与 Map Local",
+   "tags": [
+    "HTTPS抓包",
+    "接口调试",
+    "iOS抓包",
+    "断点修改请求",
+    "Charles替代"
+   ],
+   "license_type": "免费增值",
+   "portable_available": false,
+   "homepage": "https://proxyman.io/",
+   "download_url": "https://proxyman.io/",
+   "match": {
+    "exe_names": [],
+    "bundle_ids": [
+     "com.proxyman.NSProxy"
+    ],
+    "original_filenames": [],
+    "product_names": [
+     "Proxyman"
+    ],
+    "publisher_keywords": []
+   }
+  },
+  {
+   "id": "charles",
+   "name": "Charles",
+   "aliases": [],
+   "category": "进程诊断与网络工具",
+   "summary": "老牌跨平台 HTTP 代理抓包工具，支持 HTTPS 解密、断点、重写、弱网限速与请求重放",
+   "tags": [
+    "HTTP抓包",
+    "HTTPS解密",
+    "弱网模拟",
+    "请求重放",
+    "接口调试"
+   ],
+   "license_type": "商业试用",
+   "portable_available": false,
+   "homepage": "https://www.charlesproxy.com/",
+   "download_url": "https://www.charlesproxy.com/",
+   "match": {
+    "exe_names": [],
+    "bundle_ids": [
+     "com.xk72.Charles"
+    ],
+    "original_filenames": [],
+    "product_names": [
+     "Charles"
+    ],
+    "publisher_keywords": []
+   }
+  },
+  {
+   "id": "iterm2",
+   "name": "iTerm2",
+   "aliases": [],
+   "category": "进程诊断与网络工具",
+   "summary": "macOS 上最受欢迎的开源终端替代品，支持分屏、搜索、自动补全、Shell 集成与丰富主题",
+   "tags": [
+    "Mac终端",
+    "分屏终端",
+    "开源免费",
+    "Shell集成",
+    "SSH连接"
+   ],
+   "license_type": "开源免费",
+   "portable_available": false,
+   "homepage": "https://iterm2.com/",
+   "download_url": "https://iterm2.com/",
+   "match": {
+    "exe_names": [],
+    "bundle_ids": [
+     "com.googlecode.iterm2"
+    ],
+    "original_filenames": [],
+    "product_names": [
+     "iTerm2"
+    ],
+    "publisher_keywords": []
+   }
+  },
+  {
+   "id": "homebrew",
+   "name": "Homebrew",
+   "aliases": [],
+   "category": "开发与数据调试",
+   "summary": "macOS 上最流行的开源包管理器，一行命令即可安装、升级与卸载命令行工具和图形应用",
+   "tags": [
+    "Mac包管理器",
+    "命令行安装软件",
+    "开源免费",
+    "批量升级软件",
+    "开发环境搭建"
+   ],
+   "license_type": "开源免费",
+   "portable_available": false,
+   "homepage": "https://brew.sh/zh-cn/",
+   "download_url": "https://brew.sh/zh-cn/",
+   "match": {
+    "exe_names": [
+     "brew"
+    ],
+    "bundle_ids": [],
+    "original_filenames": [],
+    "product_names": [
+     "Homebrew"
+    ],
+    "publisher_keywords": []
+   }
+  },
+  {
+   "id": "orbstack",
+   "name": "OrbStack",
+   "aliases": [],
+   "category": "开发与数据调试",
+   "summary": "轻量高速的 Mac Docker 容器与 Linux 虚拟机运行环境，启动快、占用低，可替代 Docker Desktop",
+   "tags": [
+    "Docker容器",
+    "Linux虚拟机",
+    "DockerDesktop替代",
+    "低资源占用",
+    "开发环境"
+   ],
+   "license_type": "免费增值",
+   "portable_available": false,
+   "homepage": "https://orbstack.dev/",
+   "download_url": "https://orbstack.dev/",
+   "match": {
+    "exe_names": [],
+    "bundle_ids": [
+     "dev.kdrag0n.MacVirt"
+    ],
+    "original_filenames": [],
+    "product_names": [
+     "OrbStack"
+    ],
+    "publisher_keywords": []
+   }
+  },
+  {
+   "id": "fork",
+   "name": "Fork",
+   "aliases": [],
+   "category": "开发与数据调试",
+   "summary": "快速流畅的 Git 图形客户端，提交历史图清晰，支持交互式变基、冲突合并与多仓库管理",
+   "tags": [
+    "Git图形客户端",
+    "分支提交图",
+    "交互式变基",
+    "冲突合并",
+    "代码管理"
+   ],
+   "license_type": "商业试用",
+   "portable_available": false,
+   "homepage": "https://git-fork.com/",
+   "download_url": "https://git-fork.com/",
+   "match": {
+    "exe_names": [],
+    "bundle_ids": [
+     "com.DanPristupov.Fork"
+    ],
+    "original_filenames": [],
+    "product_names": [
+     "Fork"
+    ],
+    "publisher_keywords": []
+   }
+  },
+  {
+   "id": "github-desktop",
+   "name": "GitHub Desktop",
+   "aliases": [],
+   "category": "开发与数据调试",
+   "summary": "GitHub 官方开源的 Git 图形客户端，简化克隆、提交、分支与拉取请求流程",
+   "tags": [
+    "GitHub官方客户端",
+    "Git图形界面",
+    "开源免费",
+    "拉取请求",
+    "新手友好"
+   ],
+   "license_type": "开源免费",
+   "portable_available": false,
+   "homepage": "https://desktop.github.com/",
+   "download_url": "https://desktop.github.com/",
+   "match": {
+    "exe_names": [],
+    "bundle_ids": [
+     "com.github.GitHubClient"
+    ],
+    "original_filenames": [],
+    "product_names": [
+     "GitHub Desktop"
+    ],
+    "publisher_keywords": []
+   }
+  },
+  {
+   "id": "tableplus",
+   "name": "TablePlus",
+   "aliases": [],
+   "category": "开发与数据调试",
+   "summary": "原生高速的数据库管理客户端，支持 MySQL、PostgreSQL、SQLite、Redis、MongoDB 等多种数据库",
+   "tags": [
+    "数据库客户端",
+    "MySQL管理",
+    "Redis管理",
+    "原生高速",
+    "多数据库"
+   ],
+   "license_type": "免费增值",
+   "portable_available": false,
+   "homepage": "https://tableplus.com/",
+   "download_url": "https://tableplus.com/",
+   "match": {
+    "exe_names": [],
+    "bundle_ids": [
+     "com.tinyapp.TablePlus"
+    ],
+    "original_filenames": [],
+    "product_names": [
+     "TablePlus"
+    ],
+    "publisher_keywords": []
+   }
+  },
+  {
+   "id": "sequel-ace",
+   "name": "Sequel Ace",
+   "aliases": [],
+   "category": "开发与数据调试",
+   "summary": "开源免费的 Mac 原生 MySQL/MariaDB 数据库管理工具，是 Sequel Pro 的继任者",
+   "tags": [
+    "MySQL管理",
+    "开源免费",
+    "数据库客户端",
+    "SQL查询",
+    "SequelPro继任"
+   ],
+   "license_type": "开源免费",
+   "portable_available": false,
+   "homepage": "https://sequel-ace.com/",
+   "download_url": "https://sequel-ace.com/",
+   "match": {
+    "exe_names": [],
+    "bundle_ids": [
+     "com.sequel-ace.sequel-ace"
+    ],
+    "original_filenames": [],
+    "product_names": [
+     "Sequel Ace"
+    ],
+    "publisher_keywords": []
+   }
+  },
+  {
+   "id": "dash",
+   "name": "Dash",
+   "aliases": [],
+   "category": "开发与数据调试",
+   "summary": "Mac 上经典的离线 API 文档浏览器，可下载 200+ 种语言与框架文档并用全局快捷键秒查",
+   "tags": [
+    "离线API文档",
+    "开发文档查询",
+    "代码片段管理",
+    "快捷键查文档",
+    "开发效率"
+   ],
+   "license_type": "免费增值",
+   "portable_available": false,
+   "homepage": "https://kapeli.com/dash",
+   "download_url": "https://kapeli.com/dash",
+   "match": {
+    "exe_names": [],
+    "bundle_ids": [
+     "com.kapeli.dashdoc"
+    ],
+    "original_filenames": [],
+    "product_names": [
+     "Dash"
+    ],
+    "publisher_keywords": []
+   }
+  },
+  {
+   "id": "hex-fiend",
+   "name": "Hex Fiend",
+   "aliases": [],
+   "category": "开发与数据调试",
+   "summary": "开源免费的 Mac 十六进制编辑器，可秒开超大二进制文件并进行比较、搜索与模板解析",
+   "tags": [
+    "十六进制编辑",
+    "超大文件秒开",
+    "二进制对比",
+    "开源免费",
+    "逆向分析"
+   ],
+   "license_type": "开源免费",
+   "portable_available": false,
+   "homepage": "https://hexfiend.com/",
+   "download_url": "https://hexfiend.com/",
+   "match": {
+    "exe_names": [],
+    "bundle_ids": [
+     "com.ridiculousfish.HexFiend"
+    ],
+    "original_filenames": [],
+    "product_names": [
+     "Hex Fiend"
+    ],
+    "publisher_keywords": []
+   }
+  },
+  {
+   "id": "lazygit",
+   "name": "lazygit",
+   "aliases": [],
+   "category": "开发与数据调试",
+   "summary": "终端下的 Git 图形化界面，键盘操作即可完成暂存、提交、变基与冲突处理",
+   "tags": [
+    "终端Git界面",
+    "键盘操作",
+    "交互式变基",
+    "冲突处理",
+    "开源免费"
+   ],
+   "license_type": "开源免费",
+   "portable_available": false,
+   "homepage": "https://github.com/jesseduffield/lazygit",
+   "download_url": "https://github.com/jesseduffield/lazygit",
+   "match": {
+    "exe_names": [
+     "lazygit"
+    ],
+    "bundle_ids": [],
+    "original_filenames": [],
+    "product_names": [
+     "lazygit"
+    ],
+    "publisher_keywords": []
+   }
+  },
+  {
+   "id": "gpg-suite",
+   "name": "GPG Suite",
+   "aliases": [],
+   "category": "安全加密与备份同步",
+   "summary": "macOS 上的 OpenPGP 加密套件，用于管理 GPG 密钥、加密文件以及校验下载软件的官方签名",
+   "tags": [
+    "GPG密钥管理",
+    "PGP签名校验",
+    "文件加密",
+    "邮件加密",
+    "Git提交签名"
+   ],
+   "license_type": "免费增值",
+   "portable_available": false,
+   "homepage": "https://gpgtools.org/",
+   "download_url": "https://gpgtools.org/",
+   "match": {
+    "exe_names": [],
+    "bundle_ids": [
+     "org.gpgtools.gpgkeychain"
+    ],
+    "original_filenames": [],
+    "product_names": [
+     "GPG Suite"
+    ],
+    "publisher_keywords": []
+   }
+  },
+  {
+   "id": "carbon-copy-cloner",
+   "name": "Carbon Copy Cloner",
+   "aliases": [],
+   "category": "安全加密与备份同步",
+   "summary": "专业的 Mac 磁盘备份与克隆工具，可创建可引导备份、增量快照与定时任务",
+   "tags": [
+    "磁盘克隆",
+    "增量备份",
+    "定时备份",
+    "快照还原",
+    "数据防丢"
+   ],
+   "license_type": "商业试用",
+   "portable_available": false,
+   "homepage": "https://bombich.com/",
+   "download_url": "https://bombich.com/",
+   "match": {
+    "exe_names": [],
+    "bundle_ids": [
+     "com.bombich.ccc"
+    ],
+    "original_filenames": [],
+    "product_names": [
+     "Carbon Copy Cloner"
+    ],
+    "publisher_keywords": []
+   }
+  },
+  {
+   "id": "blender",
+   "name": "Blender",
+   "aliases": [],
+   "category": "影音与图像",
+   "summary": "开源免费的专业级 3D 建模、雕刻、渲染、动画与视频合成全能创作套件，Cycles/EEVEE 双渲染引擎媲美商业软件",
+   "tags": [
+    "3D建模渲染",
+    "开源C4D替代",
+    "角色雕刻动画",
+    "产品渲染出图",
+    "视频合成剪辑"
+   ],
+   "license_type": "开源免费",
+   "portable_available": false,
+   "homepage": "https://www.blender.org/",
+   "download_url": "https://www.blender.org/download/",
+   "match": {
+    "exe_names": [],
+    "bundle_ids": [
+     "org.blenderfoundation.blender"
+    ],
+    "original_filenames": [],
+    "product_names": [
+     "Blender"
+    ],
+    "publisher_keywords": []
+   }
+  },
+  {
+   "id": "kdenlive",
+   "name": "Kdenlive",
+   "aliases": [],
+   "category": "影音与图像",
+   "summary": "KDE 社区出品的开源多轨非线性视频剪辑软件，支持代理剪辑、关键帧特效、语音识别生成字幕与丰富转场，免费无水印",
+   "tags": [
+    "开源视频剪辑",
+    "多轨非线编辑",
+    "免费无水印导出",
+    "关键帧特效转场",
+    "语音自动生成字幕"
+   ],
+   "license_type": "开源免费",
+   "portable_available": false,
+   "homepage": "https://kdenlive.org/",
+   "download_url": "https://kdenlive.org/download/",
+   "match": {
+    "exe_names": [],
+    "bundle_ids": [
+     "org.kde.kdenlive"
+    ],
+    "original_filenames": [],
+    "product_names": [
+     "Kdenlive"
+    ],
+    "publisher_keywords": []
+   }
+  },
+  {
+   "id": "shotcut",
+   "name": "Shotcut",
+   "aliases": [],
+   "category": "影音与图像",
+   "summary": "轻量跨平台开源视频剪辑器，基于 FFmpeg 原生支持数百种音视频格式免转码导入，提供时间线剪辑、滤镜调色与 4K 导出",
+   "tags": [
+    "轻量开源视频剪辑",
+    "免转码直接剪辑",
+    "视频滤镜调色",
+    "4K视频导出",
+    "便携免安装"
+   ],
+   "license_type": "开源免费",
+   "portable_available": false,
+   "homepage": "https://shotcut.org/",
+   "download_url": "https://shotcut.org/download/",
+   "match": {
+    "exe_names": [],
+    "bundle_ids": [
+     "org.shotcut.Shotcut"
+    ],
+    "original_filenames": [],
+    "product_names": [
+     "Shotcut"
+    ],
+    "publisher_keywords": []
+   }
+  },
+  {
+   "id": "davinci-resolve",
+   "name": "DaVinci Resolve",
+   "aliases": [],
+   "category": "影音与图像",
+   "summary": "好莱坞级专业调色、剪辑、Fusion 特效与 Fairlight 音频后期一体化软件，免费版功能已足够绝大多数个人创作者使用",
+   "tags": [
+    "专业视频调色",
+    "影视级剪辑",
+    "免费版功能强大",
+    "特效合成",
+    "音频后期混音"
+   ],
+   "license_type": "免费增值",
+   "portable_available": false,
+   "homepage": "https://www.blackmagicdesign.com/cn/products/davinciresolve",
+   "download_url": "https://www.blackmagicdesign.com/cn/products/davinciresolve",
+   "match": {
+    "exe_names": [],
+    "bundle_ids": [
+     "com.blackmagic-design.DaVinciResolve"
+    ],
+    "original_filenames": [],
+    "product_names": [
+     "DaVinci Resolve"
+    ],
+    "publisher_keywords": []
+   }
+  },
+  {
+   "id": "darktable",
+   "name": "darktable",
+   "aliases": [],
+   "category": "影音与图像",
+   "summary": "开源专业 RAW 照片冲印与非破坏性后期管理软件，提供场景参考色彩管线、局部蒙版与镜头校正，是 Lightroom 的开源替代",
+   "tags": [
+    "RAW照片后期",
+    "开源Lightroom替代",
+    "非破坏性调色",
+    "相机照片管理",
+    "镜头畸变校正"
+   ],
+   "license_type": "开源免费",
+   "portable_available": false,
+   "homepage": "https://www.darktable.org/",
+   "download_url": "https://www.darktable.org/install/",
+   "match": {
+    "exe_names": [],
+    "bundle_ids": [
+     "org.darktable.darktable"
+    ],
+    "original_filenames": [],
+    "product_names": [
+     "darktable"
+    ],
+    "publisher_keywords": []
+   }
+  },
+  {
+   "id": "digikam",
+   "name": "digiKam",
+   "aliases": [],
+   "category": "影音与图像",
+   "summary": "KDE 出品的开源海量照片资产管理系统，支持人脸识别分组、标签评级、地图浏览拍摄地点与重复照片查找",
+   "tags": [
+    "海量照片整理",
+    "人脸识别分类",
+    "照片标签评级",
+    "地图浏览拍摄地点",
+    "开源相册管理"
+   ],
+   "license_type": "开源免费",
+   "portable_available": false,
+   "homepage": "https://www.digikam.org/",
+   "download_url": "https://www.digikam.org/download/",
+   "match": {
+    "exe_names": [],
+    "bundle_ids": [
+     "org.kde.digikam"
+    ],
+    "original_filenames": [],
+    "product_names": [
+     "digiKam"
+    ],
+    "publisher_keywords": []
+   }
+  },
+  {
+   "id": "zotero",
+   "name": "Zotero",
+   "aliases": [],
+   "category": "文档与文本编辑",
+   "summary": "开源免费的学术文献管理与引用工具，一键抓取论文元数据与 PDF，内置阅读批注，并在 Word/LibreOffice 中自动生成参考文献",
+   "tags": [
+    "论文文献管理",
+    "参考文献自动生成",
+    "PDF阅读批注",
+    "学术写作必备",
+    "开源EndNote替代"
+   ],
+   "license_type": "开源免费",
+   "portable_available": false,
+   "homepage": "https://www.zotero.org/",
+   "download_url": "https://www.zotero.org/download/",
+   "match": {
+    "exe_names": [],
+    "bundle_ids": [
+     "org.zotero.zotero"
+    ],
+    "original_filenames": [],
+    "product_names": [
+     "Zotero"
+    ],
+    "publisher_keywords": []
+   }
+  },
+  {
+   "id": "libreoffice",
+   "name": "LibreOffice",
+   "aliases": [],
+   "category": "文档与文本编辑",
+   "summary": "最成熟的开源免费办公套件，包含文字处理、电子表格、演示文稿与绘图，兼容 Word/Excel/PowerPoint 格式并可直接导出 PDF",
+   "tags": [
+    "开源免费办公套件",
+    "兼容Word与Excel",
+    "演示文稿制作",
+    "一键导出PDF",
+    "微软Office替代"
+   ],
+   "license_type": "开源免费",
+   "portable_available": false,
+   "homepage": "https://zh-cn.libreoffice.org/",
+   "download_url": "https://zh-cn.libreoffice.org/download/libreoffice/",
+   "match": {
+    "exe_names": [],
+    "bundle_ids": [
+     "org.libreoffice.script"
+    ],
+    "original_filenames": [],
+    "product_names": [
+     "LibreOffice"
+    ],
+    "publisher_keywords": []
+   }
+  },
+  {
+   "id": "rpi-imager",
+   "name": "Raspberry Pi Imager",
+   "aliases": [],
+   "category": "硬件检测与启动盘",
+   "summary": "树莓派官方系统镜像烧录工具，可预设 Wi-Fi、SSH 与用户名，也能将本地任意 .img 镜像写入 SD 卡或 U 盘",
+   "tags": [
+    "树莓派系统烧录",
+    "SD卡写镜像",
+    "预配置WiFi与SSH",
+    "官方写盘工具",
+    "开源跨平台"
+   ],
+   "license_type": "开源免费",
+   "portable_available": false,
+   "homepage": "https://www.raspberrypi.com/software/",
+   "download_url": "https://www.raspberrypi.com/software/",
+   "match": {
+    "exe_names": [],
+    "bundle_ids": [
+     "org.raspberrypi.imagingutility"
+    ],
+    "original_filenames": [],
+    "product_names": [
+     "Raspberry Pi Imager"
+    ],
+    "publisher_keywords": []
+   }
+  }
+ ]
+}

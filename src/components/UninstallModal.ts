@@ -24,8 +24,75 @@ export function renderUninstallModal(
   const app = apps.find((a) => a.id === state.appId);
   if (!app) return "";
 
-  // Branch A: Installed software with Registry UninstallString
+  // Branch A: Installed software (Windows Registry / macOS .app Trash / Linux & Homebrew command hint)
   if (app.source === "installed" && app.uninstall_string) {
+    const kind = app.uninstall_kind ?? "registry";
+    if (kind === "command_hint") {
+      return `
+        <div class="modal-overlay">
+          <div class="modal-card">
+            <div class="modal-header">
+              <span>卸载已安装软件 — ${escapeHtml(app.name)}</span>
+              <button class="icon-act-btn" data-action="close-uninstall-modal">${ICONS.close}</button>
+            </div>
+            <div class="modal-body">
+              <p style="margin-bottom:10px;color:var(--text-secondary);">
+                该软件由系统包管理器安装。为保障系统包依赖安全，请复制下方官方卸载命令到终端中执行，卸载完成后点击刷新同步状态：
+              </p>
+              <div class="form-label">推荐终端卸载命令</div>
+              <div class="code-block" style="margin-bottom:12px;">${escapeHtml(
+                app.uninstall_string
+              )}</div>
+            </div>
+            <div class="modal-footer">
+              <button class="btn" data-action="close-uninstall-modal">关闭</button>
+              <button class="btn" data-action="rescan-after-uninstall">
+                ${ICONS.refresh}
+                <span>已卸载，刷新列表</span>
+              </button>
+              <button
+                class="btn btn-primary"
+                data-action="copy-url"
+                data-url="${escapeHtml(app.uninstall_string)}"
+              >
+                ${ICONS.copy}
+                <span>复制卸载命令</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    if (kind === "trash_app_bundle") {
+      return `
+        <div class="modal-overlay">
+          <div class="modal-card">
+            <div class="modal-header">
+              <span>移入 macOS 废纸篓 — ${escapeHtml(app.name)}</span>
+              <button class="icon-act-btn" data-action="close-uninstall-modal">${ICONS.close}</button>
+            </div>
+            <div class="modal-body">
+              <p style="margin-bottom:10px;color:var(--text-secondary);">
+                点击确认后将把该应用程序包安全移入 <strong>macOS 废纸篓 (Finder Trash)</strong>，不会永久删除，随时可在废纸篓中“放回原处”：
+              </p>
+              <div class="code-block" style="margin-bottom:12px;">${escapeHtml(
+                app.exe_path ?? app.uninstall_string
+              )}</div>
+            </div>
+            <div class="modal-footer">
+              <button class="btn" data-action="close-uninstall-modal">取消</button>
+              <button class="btn btn-danger" data-action="exec-official-uninstall" ${
+                state.busy ? "disabled" : ""
+              }>
+                <span>移入废纸篓</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
     return `
       <div class="modal-overlay">
         <div class="modal-card">

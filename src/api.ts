@@ -77,8 +77,8 @@ export const api = {
     return invoke<FolderDeleteCheck>("precheck_portable_uninstall", { appId });
   },
 
-  uninstallInstalledApp(appId: string): Promise<void> {
-    return invoke<void>("uninstall_installed_app", { appId });
+  uninstallInstalledApp(appId: string): Promise<[BootstrapPayload, string]> {
+    return invoke<[BootstrapPayload, string]>("uninstall_installed_app", { appId });
   },
 
   removePortableApp(

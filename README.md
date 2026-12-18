@@ -1,63 +1,48 @@
-# ToolShelf — Windows 纯离线小工具扫描与图鉴管理器
+# ToolShelf — 跨平台纯离线小工具扫描与图鉴管理器
 
-> **100% 纯离线 · 零联网依赖 · 单文件 ~3 MB · 绿色便携 · 回收站防误删保护**
+> **Windows / macOS / Linux 三端原生支持 · 100% 纯离线零联网 · 500+ 精选高口碑工具图鉴 · 回收站/废纸篓防误删保护**
 
-**ToolShelf** 是一款面向 Windows 10 / 11 的本地软件整理与实用小工具离线发现管理器。基于 **Tauri v2 + Rust 原生 Win32 API + TypeScript** 构建，不打包 Chromium、无任何网络请求或遥测代码，单 `.exe` 体积仅约 **3.1 MB**。
+**ToolShelf** 是一款面向 Windows、macOS 与 Linux 桌面的纯公益本地软件整理与高口碑小工具离线发现管理器。基于 **Tauri v2 + Rust + TypeScript** 构建，直接复用系统原生 WebView，无任何网络请求、遥测或广告捆绑。
 
 ---
 
 ## 核心特性
 
-### 1. 我的工具（双源离线扫描与整合）
-- **双源自动合并去重**：同时扫描 Windows 注册表三大卸载分支（64 位 / 32 位 `HKLM` + `HKCU`）与用户自定义的绿色便携软件目录（如 `D:\Tools`），支持直接将 `.exe` 或 `.lnk` 快捷方式拖入窗口收录。
-- **纯离线 PE 元数据与高清图标缓存**：
-  - 动态读取 `\VarFileInfo\Translation` 多语言代码页提取中文/英文软件名称、描述、版本号与厂商，杜绝乱码；
-  - 区分 **PE 编译参考时间**（自动过滤伪造哈希时间戳）与 **本地更新时间**；
-  - 提取程序高清图标并本地缓存至 `data/icons/*.png`，毫秒级冷启动。
-- **安全启动与高亮定位**：
-  - 强制通过 Win32 `ShellExecuteW` 启动并将工作目录设为 `.exe` 所在父目录，保障绿色软件正常读写同级 `.ini` 配置；支持右键 **以管理员身份运行 (UAC)**；
-  - 支持 `explorer.exe /select` 打开资源管理器并直接高亮选中目标 `.exe`。
-- **用户覆写保护**：手动编辑的名称、分类、简介、启动参数、备注及图鉴绑定关系在重新扫描时自动受保护，绝不丢失。
+### 1. 三端原生离线扫描与整合（「我的工具」）
+- **Windows**：扫描 64/32 位 `HKLM` & `HKCU` 注册表卸载分支 + 自定义绿色软件目录，离线解析 PE 多语言版本信息、编译时间戳与 `.lnk` 快捷方式，提取高清图标缓存至 `data/icons/`；`ShellExecuteW` 启动（支持右键 UAC 管理员提权）与 `explorer /select` 高亮定位。
+- **macOS**：扫描 `/Applications`、`~/Applications` 的 `.app` 应用包（原生解析二进制/XML `Info.plist` 版本、Bundle ID 与 `.icns` 图标）及 Homebrew CLI 工具，支持自定义便携目录扫描、`open -a` 启动、`open -R` Finder 高亮定位与安全移入废纸篓。
+- **Linux**：扫描 XDG `.desktop` 应用入口、Flatpak、Snap 及本地 `dpkg` / `pacman` 包版本数据库，支持集中管理散落的 **`.AppImage`** 绿色单文件与可执行程序，支持 D-Bus `FileManager1.ShowItems` 文件管理器高亮定位。
+- **用户覆写保护**：手动编辑的名称、分类、备注、自定义启动参数与手动图鉴绑定在重新扫描时绝不被覆盖。
 
-### 2. 小工具图鉴（100 款高口碑工具 · 灰/亮蓝实时点亮）
-- **内置 100 款实用工具离线字典**：覆盖 **压缩解压、下载传输、文件搜索与管理、磁盘清理与卸载、截图录屏与剪贴板、影音与图像、文档与文本编辑、系统增强与桌面效率、硬件检测与启动盘、进程诊断与网络工具** 10 大分类。
-- **需求场景词秒搜**：忘记工具名字时，直接搜中文需求场景（如 `C盘清理`、`贴图`、`批量改名`、`启动U盘`、`查文件被谁占用`）即可定位好工具。
-- **未下载灰 / 已下载亮蓝联动**：
-  - **亮蓝色点亮态**：本机已安装或已收录绿色版，展示本地提取的真实彩色图标与本机版本号，支持一键启动；
-  - **中性灰阶未点亮态**：纯本地内联灰阶分类 SVG 渲染（绝不联网拉取远程图标），支持一键复制官方下载地址或**手动关联本地改名 `.exe` 立即点亮**。
-- 支持导入外部 `.json` 离线特征字典扩展图鉴。
+### 2. 扩充版「小工具图鉴」（三端共 505 款精选工具，零凑数）
+覆盖 **12 大标准分类**（新增「开发与数据调试」与「安全加密与备份同步」），内置三套按平台精心甄选的高口碑工具离线字典（每款均含中文需求场景词，支持按功能需求秒搜，例如 `C盘清理`、`贴图`、`批量改名`、`离线OCR`、`禁止软件联网`、`查缺失DLL`）：
+- **Windows 图鉴**：**195 款**实用工具
+- **macOS 图鉴**：**159 款**实用工具
+- **Linux 图鉴**：**151 款**实用工具
+- **未下载灰 / 已下载亮蓝实时联动**：本机已收录工具自动以亮蓝色点亮并展示真实本地图标与版本号；未下载工具使用纯本地内联灰阶分类 SVG 渲染，支持一键复制官方下载地址或**手动关联本地程序立即点亮**，并支持导入外部 `.json` 字典扩展。
 
 ### 3. 安全卸载与重装清单导出
-- **强隔离安全卸载**：
-  - 已安装软件：展示并调用注册表官方 `UninstallString` 卸载向导，绝不暴力删改注册表；
-  - 绿色便携软件：全库禁用永久删除 API，100% 走 **Windows 系统回收站**，整目录移入回收站前强制执行 **5 重防误删安全校验**（锁死根目录、系统关键目录、公共扫描根目录、含其他已收录软件的目录）+ **红色路径二次确认**。
-- **三格式资产清单导出**：支持导出按分类分组的 **Markdown (`.md`)**、Excel 直接打开无乱码的 **CSV (`UTF-8 with BOM`)** 及可恢复备注的 **JSON 完整备份**。
+- **回收站 / 废纸篓强保护**：全库禁用 `remove_file` / `remove_dir_all`，便携工具与 macOS `.app` 移除强制走系统回收站/废纸篓；整目录移除内置 **5 重防误删安全锁** 与红色路径二次确认。
+- **三格式清单导出**：支持按分类导出 **Markdown (`.md`)**、Excel 无乱码 **CSV (`UTF-8 with BOM`)** 及可恢复备注的 **JSON 备份**。
 
 ---
 
-## 本地构建指南
+## 各平台安装与使用提示
 
-### 环境要求
-- Windows 10 (1803+) / Windows 11（系统内置 WebView2）
-- Rust (`stable-x86_64-pc-windows-msvc`) + Visual Studio C++ Build Tools
-- Node.js 18+
+- **Windows**：下载 Releases 中的 `ToolShelf-Windows-x64-Portable.zip` 解压即用（单文件约 3.1 MB）。若首次遇到 SmartScreen 提示，点「更多信息 → 仍要运行」即可。
+- **macOS (Apple Silicon / Intel 通用版)**：下载 `ToolShelf-macOS-Universal.dmg` 拖入「应用程序」。因个人开源应用未购买苹果商业签名，首次打开若提示无法验证/已损坏，在终端执行一次：
+  ```bash
+  sudo xattr -rd com.apple.quarantine /Applications/ToolShelf.app
+  ```
+- **Linux**：下载 `ToolShelf-Linux-x64.AppImage`（赋予可执行权限 `chmod +x` 即可绿色便携运行，数据自动保存在同级 `ToolShelf-data/`）或安装 `ToolShelf-Linux-x64.deb`。
 
-### 开发与打包命令
-```powershell
-# 1. 安装前端构建依赖
+---
+
+## 本地构建
+
+```bash
 npm install
-
-# 2. 运行后端单元测试
-cd src-tauri
-cargo test
-cd ..
-
-# 3. 编译单文件便携版 Release 主程序（产物位于 src-tauri/target/release/toolshelf.exe）
-npx tauri build --no-bundle
+npm run build
+cd src-tauri && cargo test
+cd .. && npx tauri build
 ```
-
----
-
-## 便携模式说明
-
-默认在 `ToolShelf.exe` 同级目录自动创建 `data/` 文件夹存放 `config.json`、`apps.json`、`user_dict.json` 与 `icons/` 缓存，拷入 U 盘或移动硬盘即可随身携带；若置于无写权限目录（如 `C:\Program Files`），将自动回退至 `%APPDATA%\ToolShelf\data`。

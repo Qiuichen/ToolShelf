@@ -1,7 +1,13 @@
 pub mod icon;
-pub mod lnk;
-pub mod pe_meta;
+pub mod linux;
+pub mod macos;
 pub mod portable;
+
+#[cfg(target_os = "windows")]
+pub mod lnk;
+#[cfg(target_os = "windows")]
+pub mod pe_meta;
+#[cfg(target_os = "windows")]
 pub mod registry;
 
 use crate::dictionary::DictionaryEngine;
@@ -11,8 +17,61 @@ use std::env;
 use std::path::{Path, PathBuf};
 use std::time::Instant;
 
-/// Canonicalize/normalize an `.exe` path into a unified lowercase Windows path key
-/// (absolute, backslash separators, stripped `\\?\` verbatim prefix, lowercase).
+/// Unified per-file metadata across Windows (PE), macOS (Info.plist), and Linux (.desktop / AppImage).
+#[derive(Debug, Clone, Default)]
+pub struct FileMeta {
+    pub product_name: Option<String>,
+    pub file_description: Option<String>,
+    pub version: Option<String>,
+    pub company_name: Option<String>,
+    pub original_filename: Option<String>,
+    pub pe_build_time: Option<String>,
+    pub file_modified_date: Option<String>,
+    pub bundle_id: Option<String>,
+    pub exe_name_hint: Option<String>,
+    pub icon_hint: Option<PathBuf>,
+}
+
+/// Unified installed-software record returned by platform-specific scanners.
+#[derive(Debug, Clone, Default)]
+pub struct RawInstalledApp {
+    pub key_id: String,
+    pub display_name: String,
+    pub display_version: String,
+    pub publisher: String,
+    pub install_location: Option<String>,
+    pub exe_path: Option<PathBuf>,
+    pub bundle_id: Option<String>,
+    pub exe_name_hint: Option<String>,
+    pub summary_hint: Option<String>,
+    pub category_hint: Option<String>,
+    pub icon_hint: Option<PathBuf>,
+    pub uninstall_kind: Option<String>,
+    pub uninstall_string: Option<String>,
+    pub quiet_uninstall_string: Option<String>,
+    pub registry_url: Option<String>,
+    pub install_date: Option<String>,
+    pub is_runtime: bool,
+}
+
+/// True if `path` is an existing executable file (or `.app` bundle directory on macOS).
+pub fn is_existing_app_path(path: &Path) -> bool {
+    if path.is_file() {
+        return true;
+    }
+    #[cfg(target_os = "macos")]
+    if path.is_dir()
+        && path
+            .extension()
+            .and_then(|e| e.to_str())
+            .is_some_and(|e| e.eq_ignore_ascii_case("app"))
+    {
+        return true;
+    }
+    false
+}
+
+/// Canonicalize/normalize an application path into a unified lowercase dedup key.
 pub fn normalize_exe_path(path: &Path) -> String {
     let abs = if path.is_absolute() {
         path.to_path_buf()
@@ -22,9 +81,20 @@ pub fn normalize_exe_path(path: &Path) -> String {
             .unwrap_or_else(|_| path.to_path_buf())
     };
     let resolved = std::fs::canonicalize(&abs).unwrap_or(abs);
-    let raw = resolved.to_string_lossy().replace('/', "\\");
-    let stripped = raw.strip_prefix("\\\\?\\").unwrap_or(&raw);
-    stripped.trim().to_lowercase()
+    #[cfg(target_os = "windows")]
+    {
+        let raw = resolved.to_string_lossy().replace('/', "\\");
+        let stripped = raw.strip_prefix("\\\\?\\").unwrap_or(&raw);
+        stripped.trim().to_lowercase()
+    }
+    #[cfg(not(target_os = "windows"))]
+    {
+        resolved
+            .to_string_lossy()
+            .trim()
+            .trim_end_matches('/')
+            .to_lowercase()
+    }
 }
 
 pub fn clean_display_path(path: &Path) -> String {
@@ -35,12 +105,90 @@ pub fn clean_display_path(path: &Path) -> String {
             .map(|cwd| cwd.join(path))
             .unwrap_or_else(|_| path.to_path_buf())
     };
-    let raw = abs.to_string_lossy().replace('/', "\\");
-    raw.strip_prefix("\\\\?\\").unwrap_or(&raw).trim().to_string()
+    #[cfg(target_os = "windows")]
+    {
+        let raw = abs.to_string_lossy().replace('/', "\\");
+        raw.strip_prefix("\\\\?\\").unwrap_or(&raw).trim().to_string()
+    }
+    #[cfg(not(target_os = "windows"))]
+    {
+        abs.to_string_lossy()
+            .trim()
+            .trim_end_matches('/')
+            .to_string()
+    }
 }
 
-/// Run full dual-source offline scan (Windows Registry + Custom Portable Directories),
-/// deduplicating by normalized `.exe` path, enriching with PE metadata & icon cache,
+fn extract_file_meta(path: &Path) -> FileMeta {
+    #[cfg(target_os = "windows")]
+    {
+        let pe = pe_meta::extract_pe_metadata(path);
+        FileMeta {
+            product_name: pe.product_name.clone(),
+            file_description: pe.file_description.clone(),
+            version: pe.best_version(),
+            company_name: pe.company_name,
+            original_filename: pe.original_filename,
+            pe_build_time: pe.pe_build_time,
+            file_modified_date: pe.file_modified_date,
+            bundle_id: None,
+            exe_name_hint: path
+                .file_name()
+                .and_then(|s| s.to_str())
+                .map(String::from),
+            icon_hint: None,
+        }
+    }
+    #[cfg(target_os = "macos")]
+    {
+        macos::file_meta(path)
+    }
+    #[cfg(not(any(target_os = "windows", target_os = "macos")))]
+    {
+        linux::file_meta(path)
+    }
+}
+
+fn scan_platform_installed(config: &AppConfig, dict: &DictionaryEngine) -> Vec<RawInstalledApp> {
+    #[cfg(target_os = "windows")]
+    {
+        registry::scan_registry_installed(&config.exe_blacklist, dict)
+            .into_iter()
+            .map(|r| RawInstalledApp {
+                key_id: r.reg_key_id,
+                display_name: r.display_name,
+                display_version: r.display_version,
+                publisher: r.publisher,
+                install_location: r.install_location,
+                exe_path: r.inferred_exe,
+                bundle_id: None,
+                exe_name_hint: None,
+                summary_hint: None,
+                category_hint: None,
+                icon_hint: None,
+                uninstall_kind: r.uninstall_string.as_ref().map(|_| "registry".to_string()),
+                uninstall_string: r.uninstall_string,
+                quiet_uninstall_string: r.quiet_uninstall_string,
+                registry_url: r.registry_url,
+                install_date: r.install_date,
+                is_runtime: r.is_runtime,
+            })
+            .collect()
+    }
+    #[cfg(target_os = "macos")]
+    {
+        let _ = config;
+        macos::scan_installed(dict)
+    }
+    #[cfg(not(any(target_os = "windows", target_os = "macos")))]
+    {
+        let _ = config;
+        linux::scan_installed(dict)
+    }
+}
+
+/// Run full dual-source offline scan across Windows, macOS, or Linux,
+/// deduplicating by normalized path, enriching with metadata & icon cache,
 /// linking with Offline Dictionary, and strictly preserving user manual edits/associations.
 pub fn run_full_scan(
     config: &AppConfig,
@@ -50,7 +198,6 @@ pub fn run_full_scan(
 ) -> (Vec<AppItem>, ScanReport) {
     let started = Instant::now();
 
-    // Index previous items by both `id` and `normalized_exe_path` so user overrides are never lost
     let mut prev_by_id: HashMap<String, &AppItem> = HashMap::new();
     let mut prev_by_exe: HashMap<String, &AppItem> = HashMap::new();
     for prev in previous_apps {
@@ -60,36 +207,30 @@ pub fn run_full_scan(
         }
     }
 
-    // Skip scanning ToolShelf's own executable
     let self_exe_norm = env::current_exe()
         .ok()
         .map(|p| normalize_exe_path(&p))
         .unwrap_or_default();
 
-    // 1. Scan Windows Registry Installed Software
-    let reg_items = registry::scan_registry_installed(&config.exe_blacklist, dict);
+    // 1. Platform Installed Software Scan
+    let installed_items = scan_platform_installed(config, dict);
     let mut merged_by_key: HashMap<String, AppItem> = HashMap::new();
-    let mut seen_exe_norms: HashMap<String, String> = HashMap::new(); // exe_norm -> map_key
+    let mut seen_exe_norms: HashMap<String, String> = HashMap::new();
 
-    for reg in reg_items {
-        // Restore manually bound `.exe` if user previously bound one to this unbound registry key
-        let prev_reg = prev_by_id.get(&reg.reg_key_id.to_lowercase()).copied();
-        let effective_exe_path: Option<PathBuf> = reg
-            .inferred_exe
-            .clone()
-            .or_else(|| {
-                prev_reg
-                    .and_then(|p| p.exe_path.as_ref())
-                    .map(PathBuf::from)
-                    .filter(|p| p.is_file())
-            });
+    for raw in installed_items {
+        let prev_reg = prev_by_id.get(&raw.key_id.to_lowercase()).copied();
+        let effective_exe_path: Option<PathBuf> = raw.exe_path.clone().or_else(|| {
+            prev_reg
+                .and_then(|p| p.exe_path.as_ref())
+                .map(PathBuf::from)
+                .filter(|p| is_existing_app_path(p))
+        });
 
         let norm_exe = effective_exe_path.as_ref().map(|p| normalize_exe_path(p));
         if norm_exe.as_deref() == Some(self_exe_norm.as_str()) && !self_exe_norm.is_empty() {
             continue;
         }
 
-        // If another registry entry already claimed the exact same `.exe`, skip duplicate
         if let Some(ref ne) = norm_exe {
             if seen_exe_norms.contains_key(ne) {
                 continue;
@@ -101,22 +242,28 @@ pub fn run_full_scan(
             .and_then(|ne| prev_by_exe.get(ne).copied())
             .or(prev_reg);
 
-        let item_id = norm_exe.clone().unwrap_or_else(|| reg.reg_key_id.clone());
+        let item_id = norm_exe.clone().unwrap_or_else(|| raw.key_id.clone());
 
         let item = build_app_item(
             item_id.clone(),
             AppSource::Installed,
             effective_exe_path.as_deref(),
             norm_exe.clone(),
-            Some(&reg.display_name),
-            Some(&reg.display_version),
-            Some(&reg.publisher),
-            reg.install_location.clone(),
-            reg.uninstall_string.clone(),
-            reg.quiet_uninstall_string.clone(),
-            reg.registry_url.clone(),
-            reg.install_date.clone(),
-            reg.is_runtime,
+            Some(&raw.display_name),
+            Some(&raw.display_version),
+            Some(&raw.publisher),
+            raw.install_location.clone(),
+            raw.bundle_id.clone(),
+            raw.exe_name_hint.clone(),
+            raw.summary_hint.clone(),
+            raw.category_hint.clone(),
+            raw.icon_hint.as_deref(),
+            raw.uninstall_kind.clone(),
+            raw.uninstall_string.clone(),
+            raw.quiet_uninstall_string.clone(),
+            raw.registry_url.clone(),
+            raw.install_date.clone(),
+            raw.is_runtime,
             false,
             prev_match,
             dict,
@@ -129,7 +276,7 @@ pub fn run_full_scan(
         merged_by_key.insert(item_id, item);
     }
 
-    // 2. Scan User Custom Portable Directories
+    // 2. User Custom Portable Directories Scan
     let portable_out = portable::scan_portable_dirs(
         &config.scan_dirs,
         config.max_scan_depth,
@@ -143,7 +290,6 @@ pub fn run_full_scan(
         if norm.is_empty() || norm == self_exe_norm {
             continue;
         }
-        // Deduplication rule (SPEC 3.1.D): if same `.exe` already scanned from Registry, keep Installed record
         if seen_exe_norms.contains_key(&norm) {
             continue;
         }
@@ -166,6 +312,12 @@ pub fn run_full_scan(
             None,
             None,
             None,
+            None,
+            None,
+            None,
+            None,
+            None,
+            None,
             false,
             prev_match.map(|p| p.manual_added).unwrap_or(false),
             prev_match,
@@ -182,7 +334,7 @@ pub fn run_full_scan(
         if prev.source == AppSource::Portable && prev.manual_added {
             if let Some(ref exe_str) = prev.exe_path {
                 let p = Path::new(exe_str);
-                if p.is_file() {
+                if is_existing_app_path(p) {
                     let norm = normalize_exe_path(p);
                     if !seen_exe_norms.contains_key(&norm) && !merged_by_key.contains_key(&norm) {
                         let refreshed = build_app_item(
@@ -194,6 +346,12 @@ pub fn run_full_scan(
                             None,
                             None,
                             p.parent().map(clean_display_path),
+                            None,
+                            None,
+                            None,
+                            None,
+                            None,
+                            None,
                             None,
                             None,
                             None,
@@ -215,7 +373,6 @@ pub fn run_full_scan(
     let mut apps: Vec<AppItem> = merged_by_key.into_values().collect();
     sort_apps(&mut apps);
 
-    // Compute scan summary metrics
     let visible_apps: Vec<&AppItem> = apps
         .iter()
         .filter(|a| !a.hidden && !(config.hide_runtimes && a.is_runtime))
@@ -244,7 +401,7 @@ pub fn run_full_scan(
     (apps, report)
 }
 
-/// Add or update a single local `.exe` or `.lnk` file (via drag-drop, manual add, or Atlas manual binding).
+/// Add or update a single local executable/app (via drag-drop, manual add, or Atlas manual binding).
 pub fn add_or_bind_local_file(
     raw_file_path: &Path,
     explicit_dict_id: Option<String>,
@@ -253,73 +410,52 @@ pub fn add_or_bind_local_file(
     dict: &DictionaryEngine,
     icons_dir: &Path,
 ) -> Result<AppItem, String> {
-    if !raw_file_path.is_file() {
-        return Err(format!("文件不存在: {}", raw_file_path.display()));
+    if !is_existing_app_path(raw_file_path) {
+        return Err(format!("目标路径不存在: {}", raw_file_path.display()));
     }
 
-    let ext = raw_file_path
-        .extension()
-        .and_then(|e| e.to_str())
-        .unwrap_or("")
-        .to_lowercase();
-
-    let (exe_path, shortcut_args) = if ext == "lnk" {
-        let parsed = lnk::parse_lnk_shortcut(raw_file_path)?;
-        let target_ext = parsed
-            .target_path
-            .extension()
-            .and_then(|e| e.to_str())
-            .unwrap_or("")
-            .to_lowercase();
-        if target_ext != "exe" {
-            return Err(format!(
-                "快捷方式指向的目标不是 .exe 程序: {}",
-                parsed.target_path.display()
-            ));
-        }
-        if !parsed.target_path.is_file() {
-            return Err(format!(
-                "快捷方式指向的目标程序不存在: {}",
-                parsed.target_path.display()
-            ));
-        }
-        (parsed.target_path, parsed.arguments)
-    } else if ext == "exe" {
-        (raw_file_path.to_path_buf(), None)
-    } else {
-        return Err("仅支持拖入或选择 .exe 可执行程序或 .lnk 快捷方式".to_string());
-    };
-
+    let (exe_path, shortcut_args) = resolve_local_input_path(raw_file_path)?;
     let norm = normalize_exe_path(&exe_path);
 
-    // Case A: Binding an `.exe` to an existing unbound Installed registry entry
+    // Case A: Binding a program path to an existing unbound Installed entry
     if let Some(target_app_id) = bind_to_app_id {
         if let Some(existing) = apps.iter_mut().find(|a| a.id == target_app_id) {
-            let pe = pe_meta::extract_pe_metadata(&exe_path);
-            let icon_url = icon::extract_and_cache_icon(&exe_path, &norm, icons_dir);
+            let meta = extract_file_meta(&exe_path);
+            let icon_url = icon::extract_and_cache_icon(
+                &exe_path,
+                &norm,
+                icons_dir,
+                meta.icon_hint.as_deref(),
+            );
             existing.exe_path = Some(clean_display_path(&exe_path));
             existing.normalized_exe_path = Some(norm.clone());
             if existing.version.is_empty() || existing.version == "未知" {
-                if let Some(v) = pe.best_version() {
+                if let Some(v) = meta.version {
                     existing.version = v;
                 }
             }
-            existing.pe_build_time = pe.pe_build_time;
+            existing.pe_build_time = meta.pe_build_time;
             if existing.local_modified_time.is_none() {
-                existing.local_modified_time = pe.file_modified_date;
+                existing.local_modified_time = meta.file_modified_date;
             }
-            existing.pe_product_name = pe.product_name.clone();
-            existing.pe_file_description = pe.file_description.clone();
-            existing.pe_original_filename = pe.original_filename.clone();
+            existing.pe_product_name = meta.product_name.clone();
+            existing.pe_file_description = meta.file_description.clone();
+            existing.pe_original_filename = meta.original_filename.clone();
+            if existing.bundle_id.is_none() {
+                existing.bundle_id = meta.bundle_id.clone();
+            }
             existing.icon_data_url = icon_url;
 
             if let Some(did) = explicit_dict_id {
                 existing.user_matched_dict_id = Some(did.clone());
                 existing.matched_dict_id = Some(did);
             } else if existing.matched_dict_id.is_none() {
-                let exe_fname = exe_path.file_name().and_then(|s| s.to_str());
+                let exe_fname = meta.exe_name_hint.as_deref().or_else(|| {
+                    exe_path.file_name().and_then(|s| s.to_str())
+                });
                 if let Some(matched) = dict.match_candidate(
                     existing.user_matched_dict_id.as_deref(),
+                    existing.bundle_id.as_deref(),
                     exe_fname,
                     existing.pe_original_filename.as_deref(),
                     &existing.name,
@@ -334,7 +470,7 @@ pub fn add_or_bind_local_file(
         }
     }
 
-    // Case B: Already exists in `apps` by normalized `.exe` path -> update dict association / unhide
+    // Case B: Already exists in `apps` by normalized path -> update dict association / unhide
     if let Some(existing) = apps
         .iter_mut()
         .find(|a| a.normalized_exe_path.as_deref() == Some(norm.as_str()) || a.id == norm)
@@ -354,7 +490,13 @@ pub fn add_or_bind_local_file(
             }
         }
         if existing.icon_data_url.is_none() {
-            existing.icon_data_url = icon::extract_and_cache_icon(&exe_path, &norm, icons_dir);
+            let meta = extract_file_meta(&exe_path);
+            existing.icon_data_url = icon::extract_and_cache_icon(
+                &exe_path,
+                &norm,
+                icons_dir,
+                meta.icon_hint.as_deref(),
+            );
         }
         return Ok(existing.clone());
     }
@@ -397,6 +539,8 @@ pub fn add_or_bind_local_file(
             auto_summary: String::new(),
             auto_homepage: String::new(),
             auto_download_url: String::new(),
+            bundle_id: None,
+            uninstall_kind: None,
         });
     }
 
@@ -413,6 +557,12 @@ pub fn add_or_bind_local_file(
         None,
         None,
         None,
+        None,
+        None,
+        None,
+        None,
+        None,
+        None,
         false,
         true,
         stub_prev.as_ref(),
@@ -425,6 +575,47 @@ pub fn add_or_bind_local_file(
     Ok(new_item)
 }
 
+fn resolve_local_input_path(raw_file_path: &Path) -> Result<(PathBuf, Option<String>), String> {
+    #[cfg(target_os = "windows")]
+    {
+        let ext = raw_file_path
+            .extension()
+            .and_then(|e| e.to_str())
+            .unwrap_or("")
+            .to_lowercase();
+        if ext == "lnk" {
+            let parsed = lnk::parse_lnk_shortcut(raw_file_path)?;
+            let target_ext = parsed
+                .target_path
+                .extension()
+                .and_then(|e| e.to_str())
+                .unwrap_or("")
+                .to_lowercase();
+            if target_ext != "exe" {
+                return Err(format!(
+                    "快捷方式指向的目标不是 .exe 程序: {}",
+                    parsed.target_path.display()
+                ));
+            }
+            if !parsed.target_path.is_file() {
+                return Err(format!(
+                    "快捷方式指向的目标程序不存在: {}",
+                    parsed.target_path.display()
+                ));
+            }
+            Ok((parsed.target_path, parsed.arguments))
+        } else if ext == "exe" {
+            Ok((raw_file_path.to_path_buf(), None))
+        } else {
+            Err("仅支持拖入或选择 .exe 可执行程序或 .lnk 快捷方式".to_string())
+        }
+    }
+    #[cfg(not(target_os = "windows"))]
+    {
+        Ok((raw_file_path.to_path_buf(), None))
+    }
+}
+
 #[allow(clippy::too_many_arguments)]
 fn build_app_item(
     id: String,
@@ -435,6 +626,12 @@ fn build_app_item(
     reg_version: Option<&str>,
     reg_publisher: Option<&str>,
     install_location: Option<String>,
+    raw_bundle_id: Option<String>,
+    raw_exe_hint: Option<String>,
+    raw_summary_hint: Option<String>,
+    raw_category_hint: Option<String>,
+    raw_icon_hint: Option<&Path>,
+    uninstall_kind: Option<String>,
     uninstall_string: Option<String>,
     quiet_uninstall_string: Option<String>,
     registry_url: Option<String>,
@@ -445,19 +642,23 @@ fn build_app_item(
     dict: &DictionaryEngine,
     icons_dir: &Path,
 ) -> AppItem {
-    let pe = exe_path
-        .filter(|p| p.is_file())
-        .map(pe_meta::extract_pe_metadata)
+    let meta = exe_path
+        .filter(|p| is_existing_app_path(p))
+        .map(extract_file_meta)
         .unwrap_or_default();
 
+    let effective_icon_hint = raw_icon_hint.or(meta.icon_hint.as_deref());
     let icon_data_url = match (exe_path, normalized_exe_path.as_deref()) {
-        (Some(p), Some(norm)) if p.is_file() => icon::extract_and_cache_icon(p, norm, icons_dir),
+        (Some(p), Some(norm)) if is_existing_app_path(p) => {
+            icon::extract_and_cache_icon(p, norm, icons_dir, effective_icon_hint)
+        }
         _ => prev.and_then(|pr| pr.icon_data_url.clone()),
     };
 
-    let exe_file_name = exe_path
-        .and_then(|p| p.file_name())
-        .and_then(|s| s.to_str());
+    let exe_file_name = raw_exe_hint
+        .as_deref()
+        .or(meta.exe_name_hint.as_deref())
+        .or_else(|| exe_path.and_then(|p| p.file_name()).and_then(|s| s.to_str()));
     let exe_stem = exe_path
         .and_then(|p| p.file_stem())
         .and_then(|s| s.to_str())
@@ -466,31 +667,32 @@ fn build_app_item(
     let raw_display_name = reg_name
         .filter(|s| !s.trim().is_empty())
         .map(|s| s.trim().to_string())
-        .or_else(|| pe.product_name.clone().filter(|s| !s.trim().is_empty()))
-        .or_else(|| pe.file_description.clone().filter(|s| !s.trim().is_empty()))
+        .or_else(|| meta.product_name.clone().filter(|s| !s.trim().is_empty()))
+        .or_else(|| meta.file_description.clone().filter(|s| !s.trim().is_empty()))
         .unwrap_or_else(|| exe_stem.to_string());
 
     let publisher = reg_publisher
         .filter(|s| !s.trim().is_empty())
         .map(|s| s.trim().to_string())
-        .or_else(|| pe.company_name.clone().filter(|s| !s.trim().is_empty()))
+        .or_else(|| meta.company_name.clone().filter(|s| !s.trim().is_empty()))
         .unwrap_or_default();
 
     let version = reg_version
         .filter(|s| !s.trim().is_empty())
         .map(|s| s.trim().to_string())
-        .or_else(|| pe.best_version())
+        .or_else(|| meta.version.clone())
         .unwrap_or_else(|| "未知".to_string());
 
+    let bundle_id = raw_bundle_id.or(meta.bundle_id.clone());
     let user_matched_dict_id = prev.and_then(|p| p.user_matched_dict_id.clone());
 
-    // Offline Dictionary lookup (Priority 1: user_matched_dict_id -> 2: exact exe/orig -> 3: product name)
     let matched_entry = dict.match_candidate(
         user_matched_dict_id.as_deref(),
+        bundle_id.as_deref(),
         exe_file_name,
-        pe.original_filename.as_deref(),
+        meta.original_filename.as_deref(),
         &raw_display_name,
-        pe.product_name.as_deref(),
+        meta.product_name.as_deref(),
         &publisher,
     );
 
@@ -506,9 +708,10 @@ fn build_app_item(
 
     let auto_category = matched_entry
         .map(|e| e.category.clone())
+        .or(raw_category_hint)
         .unwrap_or_else(|| {
             if is_runtime {
-                "系统运行库".to_string()
+                "系统组件".to_string()
             } else {
                 "未分类工具".to_string()
             }
@@ -516,18 +719,18 @@ fn build_app_item(
 
     let auto_summary = matched_entry
         .map(|e| e.summary.clone())
-        .or_else(|| pe.file_description.clone().filter(|s| !s.is_empty()))
+        .or(raw_summary_hint)
+        .or_else(|| meta.file_description.clone().filter(|s| !s.is_empty()))
         .unwrap_or_else(|| {
             if exe_path.is_none() {
-                "未自动绑定主程序 .exe，可在右侧详情中手动指定".to_string()
+                "未自动绑定主程序路径，可在右侧详情中手动指定".to_string()
             } else if !publisher.is_empty() {
                 format!("由 {} 提供的本地工具", publisher)
             } else {
-                "本地扫描收录的 Windows 工具程序".to_string()
+                "本地扫描收录的桌面工具程序".to_string()
             }
         });
 
-    // Priority 4: Registry URL fallback if dictionary did not match
     let auto_homepage = matched_entry
         .map(|e| e.homepage.clone())
         .filter(|s| !s.is_empty())
@@ -540,17 +743,12 @@ fn build_app_item(
         .or(registry_url)
         .unwrap_or_default();
 
-    // Dual timestamps (SPEC 3.1.C):
-    // Installed prefers Registry InstallDate, falls back to exe mtime; Portable uses exe mtime.
     let local_modified_time = match source {
-        AppSource::Installed => reg_install_date.or(pe.file_modified_date),
-        AppSource::Portable => pe.file_modified_date,
+        AppSource::Installed => reg_install_date.or(meta.file_modified_date),
+        AppSource::Portable => meta.file_modified_date,
     };
 
-    // Preserve user manual overrides (SPEC 3.1.D: NEVER overwrite non-empty user_overrides!)
-    let overrides = prev
-        .map(|p| p.user_overrides.clone())
-        .unwrap_or_default();
+    let overrides = prev.map(|p| p.user_overrides.clone()).unwrap_or_default();
 
     let final_name = overrides
         .name
@@ -593,11 +791,11 @@ fn build_app_item(
         download_url: final_download_url,
         uninstall_string,
         quiet_uninstall_string,
-        pe_build_time: pe.pe_build_time,
+        pe_build_time: meta.pe_build_time,
         local_modified_time,
-        pe_product_name: pe.product_name,
-        pe_file_description: pe.file_description,
-        pe_original_filename: pe.original_filename,
+        pe_product_name: meta.product_name,
+        pe_file_description: meta.file_description,
+        pe_original_filename: meta.original_filename,
         icon_data_url,
         matched_dict_id,
         user_matched_dict_id,
@@ -611,6 +809,8 @@ fn build_app_item(
         auto_summary,
         auto_homepage,
         auto_download_url,
+        bundle_id,
+        uninstall_kind,
     }
 }
 

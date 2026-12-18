@@ -2,7 +2,12 @@ use crate::models::{AtlasItem, AtlasMatchedLocal, AppItem, DictEntry, DictFile, 
 use crate::time_util::now_datetime_str;
 use std::collections::HashMap;
 
-const BUILTIN_DICT_JSON: &str = include_str!("../resources/builtin_dict.json");
+#[cfg(target_os = "windows")]
+const BUILTIN_DICT_JSON: &str = include_str!("../resources/builtin_dict_windows.json");
+#[cfg(target_os = "macos")]
+const BUILTIN_DICT_JSON: &str = include_str!("../resources/builtin_dict_macos.json");
+#[cfg(not(any(target_os = "windows", target_os = "macos")))]
+const BUILTIN_DICT_JSON: &str = include_str!("../resources/builtin_dict_linux.json");
 
 #[derive(Debug, Clone)]
 pub struct DictionaryEngine {
@@ -16,7 +21,11 @@ pub struct DictionaryEngine {
 
 impl DictionaryEngine {
     pub fn load(user_dict: Option<&DictFile>) -> Self {
-        let builtin: DictFile = serde_json::from_str(BUILTIN_DICT_JSON).unwrap_or(DictFile {
+        Self::load_from_json(BUILTIN_DICT_JSON, user_dict)
+    }
+
+    pub fn load_from_json(builtin_json: &str, user_dict: Option<&DictFile>) -> Self {
+        let builtin: DictFile = serde_json::from_str(builtin_json).unwrap_or(DictFile {
             schema_version: "1.1".to_string(),
             dict_version: "2026.12".to_string(),
             updated_at: "2026-12-18".to_string(),
@@ -142,13 +151,16 @@ impl DictionaryEngine {
         Ok((base, imported_count))
     }
 
-    /// Match an application candidate against the offline dictionary following SPEC 3.2 priority:
+    /// Match an application candidate against the offline dictionary:
     /// 1. User manual association (`user_matched_dict_id`)
-    /// 2. Exact `exe_names` or `original_filenames` (+ `publisher_keywords` guard)
-    /// 3. `product_names` phrase match
+    /// 2. Exact bundle id (macOS CFBundleIdentifier / Linux desktop id / Flatpak app id)
+    /// 3. Exact `exe_names` or `original_filenames` (+ `publisher_keywords` guard)
+    /// 4. `product_names` phrase match
+    #[allow(clippy::too_many_arguments)]
     pub fn match_candidate<'a>(
         &'a self,
         user_matched_dict_id: Option<&str>,
+        bundle_id: Option<&str>,
         exe_file_name: Option<&str>,
         pe_original_filename: Option<&str>,
         display_name: &str,
@@ -159,6 +171,20 @@ impl DictionaryEngine {
         if let Some(uid) = user_matched_dict_id {
             if !uid.is_empty() {
                 if let Some(entry) = self.get_by_id(uid) {
+                    return Some(entry);
+                }
+            }
+        }
+
+        if let Some(bid) = bundle_id.map(|s| s.trim()).filter(|s| !s.is_empty()) {
+            for &idx in &self.match_order {
+                let entry = &self.entries[idx];
+                if entry
+                    .r#match
+                    .bundle_ids
+                    .iter()
+                    .any(|b| b.trim().eq_ignore_ascii_case(bid))
+                {
                     return Some(entry);
                 }
             }

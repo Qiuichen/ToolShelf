@@ -159,7 +159,7 @@ function renderAtlasSidebar(props: SidebarProps): string {
         <span class="nav-badge">${unlit}</span>
       </button>
 
-      <div class="sidebar-group-title" style="margin-top:10px;">10 大分类收集进度</div>
+      <div class="sidebar-group-title" style="margin-top:10px;">${props.categories.length} 大分类收集进度</div>
       <button
         class="nav-item ${props.selectedAtlasCategory === "all" ? "active" : ""}"
         data-action="filter-atlas-category"
@@ -195,7 +195,7 @@ function renderSidebarFooter(storage: StorageInfo): string {
   return `
     <div class="sidebar-footer" title="本地存储路径: ${escapeHtml(storage.data_dir)}">
       <div>100% 纯离线 · 零联网</div>
-      <div>模式：${storage.is_portable_mode ? "绿色便携 (./data)" : "AppData 目录"}</div>
+      <div>模式：${storage.is_portable_mode ? "绿色便携 (./data)" : "用户数据目录"}</div>
     </div>
   `;
 }

@@ -832,11 +832,25 @@ document.addEventListener("click", async (ev) => {
 
     case "exec-official-uninstall": {
       if (!state.uninstallModal) break;
+      const modalApp = state.apps.find((a) => a.id === state.uninstallModal?.appId);
+      const isMacTrash = modalApp?.uninstall_kind === "trash_app_bundle";
       state.uninstallModal.busy = true;
       renderApp();
       try {
-        await api.uninstallInstalledApp(state.uninstallModal.appId);
-        if (state.uninstallModal) {
+        const [payload, msg] = await api.uninstallInstalledApp(
+          state.uninstallModal.appId
+        );
+        applyPayload(payload);
+        if (isMacTrash) {
+          if (
+            state.drawerTarget?.kind === "app" &&
+            state.drawerTarget.appId === state.uninstallModal?.appId
+          ) {
+            state.drawerTarget = null;
+          }
+          state.uninstallModal = null;
+          showToast(msg);
+        } else if (state.uninstallModal) {
           state.uninstallModal.launchedOfficialUninstaller = true;
           state.uninstallModal.busy = false;
         }

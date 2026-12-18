@@ -104,7 +104,7 @@ export function renderToolList(props: ToolListProps): string {
         }
       </div>
       <div style="color:var(--text-muted)">
-        提示：双击条目直接启动 · 右键呼出管理员运行菜单 · 支持直接拖入 .exe / .lnk
+        提示：双击条目直接启动 · 右键呼出管理员运行菜单 · 支持直接拖入本地程序
       </div>
     </div>
 

@@ -11,7 +11,20 @@ pub const STANDARD_CATEGORIES: &[&str] = &[
     "系统增强与桌面效率",
     "硬件检测与启动盘",
     "进程诊断与网络工具",
+    "开发与数据调试",
+    "安全加密与备份同步",
 ];
+
+/// Current build target platform identifier: `windows` | `macos` | `linux`.
+pub fn current_platform() -> &'static str {
+    if cfg!(target_os = "windows") {
+        "windows"
+    } else if cfg!(target_os = "macos") {
+        "macos"
+    } else {
+        "linux"
+    }
+}
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(rename_all = "snake_case")]
@@ -99,12 +112,20 @@ pub struct AppItem {
     pub auto_homepage: String,
     #[serde(default)]
     pub auto_download_url: String,
+    /// macOS CFBundleIdentifier / Linux desktop-file id or Flatpak app id
+    #[serde(default)]
+    pub bundle_id: Option<String>,
+    /// `registry` (Windows official uninstaller) | `trash_app_bundle` (macOS .app) | `command_hint` (Linux/Homebrew command)
+    #[serde(default)]
+    pub uninstall_kind: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct DictMatchRule {
     #[serde(default)]
     pub exe_names: Vec<String>,
+    #[serde(default)]
+    pub bundle_ids: Vec<String>,
     #[serde(default)]
     pub original_filenames: Vec<String>,
     #[serde(default)]
@@ -197,6 +218,26 @@ impl Default for AppConfig {
 }
 
 pub fn default_blacklist() -> Vec<String> {
+    default_blacklist_for(current_platform())
+}
+
+pub fn default_blacklist_for(platform: &str) -> Vec<String> {
+    if platform != "windows" {
+        return vec![
+            "*uninstall*",
+            "*updater*",
+            "*update-helper*",
+            "*crashpad*",
+            "*crash*report*",
+            "chrome-sandbox",
+            "*helper*",
+            "*.so",
+            "*.dylib",
+        ]
+        .into_iter()
+        .map(String::from)
+        .collect();
+    }
     vec![
         "unins*.exe",
         "uninstall*.exe",
@@ -265,6 +306,7 @@ pub struct StorageInfo {
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct BootstrapPayload {
+    pub platform: String,
     pub apps: Vec<AppItem>,
     pub atlas: Vec<AtlasItem>,
     pub config: AppConfig,

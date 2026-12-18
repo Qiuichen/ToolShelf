@@ -12,33 +12,25 @@ pub struct StorageManager {
 }
 
 impl StorageManager {
-    /// Detect portable `data/` directory next to the running `.exe`.
-    /// If write access is denied (e.g. inside `C:\Program Files`), automatically fall back to `%APPDATA%\ToolShelf\data`.
-    /// Note: Never uses permanent file deletion APIs.
+    /// Cross-platform portable data directory detection:
+    /// - Windows: tries `<exe_dir>/data/`, falls back to `%APPDATA%\ToolShelf\data`
+    /// - macOS: tries portable `data/` outside `/Applications`, falls back to `~/Library/Application Support/ToolShelf/data`
+    /// - Linux: tries portable `data/` next to `$APPIMAGE` or binary outside `/usr`, falls back to `$XDG_DATA_HOME/ToolShelf/data`
+    /// Never uses permanent file deletion APIs.
     pub fn init() -> Self {
-        if let Some(exe_dir) = env::current_exe()
-            .ok()
-            .and_then(|p| p.parent().map(|d| d.to_path_buf()))
-        {
-            // Avoid writing inside Program Files unless user already placed a writable data/ directory there
-            let portable_data = exe_dir.join("data");
-            if Self::probe_writable_dir(&portable_data) {
-                let icons_dir = portable_data.join("icons");
+        if let Some(portable_candidate) = detect_portable_candidate() {
+            if Self::probe_writable_dir(&portable_candidate) {
+                let icons_dir = portable_candidate.join("icons");
                 let _ = fs::create_dir_all(&icons_dir);
                 return Self {
-                    data_dir: portable_data,
+                    data_dir: portable_candidate,
                     icons_dir,
                     is_portable_mode: true,
                 };
             }
         }
 
-        // Fallback: %APPDATA%\ToolShelf\data
-        let fallback_base = env::var_os("APPDATA")
-            .map(PathBuf::from)
-            .unwrap_or_else(|| env::temp_dir())
-            .join("ToolShelf")
-            .join("data");
+        let fallback_base = platform_fallback_data_dir();
         let icons_dir = fallback_base.join("icons");
         let _ = fs::create_dir_all(&icons_dir);
         Self {
@@ -128,5 +120,89 @@ impl StorageManager {
     pub fn save_user_dict(&self, dict: &DictFile) -> Result<(), String> {
         let json = serde_json::to_string_pretty(dict).map_err(|e| e.to_string())?;
         fs::write(self.user_dict_path(), json).map_err(|e| format!("保存用户字典失败: {}", e))
+    }
+}
+
+fn detect_portable_candidate() -> Option<PathBuf> {
+    #[cfg(target_os = "windows")]
+    {
+        env::current_exe()
+            .ok()
+            .and_then(|p| p.parent().map(|d| d.join("data")))
+    }
+
+    #[cfg(target_os = "macos")]
+    {
+        let exe = env::current_exe().ok()?;
+        // If inside `ToolShelf.app/Contents/MacOS/toolshelf`, check sibling of `.app` bundle
+        let s = exe.to_string_lossy();
+        if s.starts_with("/Applications/") || s.starts_with("/System/") {
+            return None;
+        }
+        if let Some(app_parent) = exe
+            .parent()
+            .and_then(|p| p.parent())
+            .and_then(|p| p.parent())
+            .filter(|p| p.extension().and_then(|e| e.to_str()) == Some("app"))
+            .and_then(|p| p.parent())
+        {
+            return Some(app_parent.join("ToolShelf-data"));
+        }
+        exe.parent().map(|d| d.join("data"))
+    }
+
+    #[cfg(not(any(target_os = "windows", target_os = "macos")))]
+    {
+        // Linux AppImage portable mode: place `ToolShelf-data` next to the `.AppImage` file
+        if let Some(appimage) = env::var_os("APPIMAGE") {
+            let p = PathBuf::from(appimage);
+            if let Some(parent) = p.parent() {
+                return Some(parent.join("ToolShelf-data"));
+            }
+        }
+        let exe = env::current_exe().ok()?;
+        let s = exe.to_string_lossy();
+        if s.starts_with("/usr/") || s.starts_with("/opt/") || s.starts_with("/snap/") {
+            return None;
+        }
+        exe.parent().map(|d| d.join("data"))
+    }
+}
+
+fn platform_fallback_data_dir() -> PathBuf {
+    #[cfg(target_os = "windows")]
+    {
+        env::var_os("APPDATA")
+            .map(PathBuf::from)
+            .unwrap_or_else(env::temp_dir)
+            .join("ToolShelf")
+            .join("data")
+    }
+
+    #[cfg(target_os = "macos")]
+    {
+        env::var_os("HOME")
+            .map(PathBuf::from)
+            .unwrap_or_else(env::temp_dir)
+            .join("Library")
+            .join("Application Support")
+            .join("ToolShelf")
+            .join("data")
+    }
+
+    #[cfg(not(any(target_os = "windows", target_os = "macos")))]
+    {
+        env::var_os("XDG_DATA_HOME")
+            .map(PathBuf::from)
+            .filter(|p| p.is_absolute())
+            .unwrap_or_else(|| {
+                env::var_os("HOME")
+                    .map(PathBuf::from)
+                    .unwrap_or_else(env::temp_dir)
+                    .join(".local")
+                    .join("share")
+            })
+            .join("ToolShelf")
+            .join("data")
     }
 }

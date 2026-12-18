@@ -1,4 +1,5 @@
 export type AppSource = "installed" | "portable";
+export type Platform = "windows" | "macos" | "linux";
 
 export interface UserOverrides {
   name: string | null;
@@ -43,10 +44,13 @@ export interface AppItem {
   auto_summary: string;
   auto_homepage: string;
   auto_download_url: string;
+  bundle_id: string | null;
+  uninstall_kind: string | null;
 }
 
 export interface DictMatchRule {
   exe_names: string[];
+  bundle_ids: string[];
   original_filenames: string[];
   product_names: string[];
   publisher_keywords: string[];
@@ -113,6 +117,7 @@ export interface StorageInfo {
 }
 
 export interface BootstrapPayload {
+  platform: Platform;
   apps: AppItem[];
   atlas: AtlasItem[];
   config: AppConfig;

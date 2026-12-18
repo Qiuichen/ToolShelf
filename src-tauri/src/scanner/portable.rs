@@ -17,7 +17,11 @@ pub fn scan_portable_dirs(
     dict: &DictionaryEngine,
 ) -> PortableScanOutput {
     let clamped_depth = max_depth.clamp(1, 5);
-    let flood_threshold = if max_exes_per_dir == 0 { 15 } else { max_exes_per_dir };
+    let flood_threshold = if max_exes_per_dir == 0 {
+        15
+    } else {
+        max_exes_per_dir
+    };
     let mut output = PortableScanOutput::default();
 
     for dir_str in scan_dirs {
@@ -56,7 +60,7 @@ fn walk_dir_recursive(
         return;
     };
 
-    let mut direct_exes: Vec<PathBuf> = Vec::new();
+    let mut direct_items: Vec<PathBuf> = Vec::new();
     let mut subdirs: Vec<PathBuf> = Vec::new();
 
     for entry_res in read_dir {
@@ -66,7 +70,6 @@ fn walk_dir_recursive(
         let Ok(ft) = entry.file_type() else {
             continue;
         };
-        // Skip reparse points / symlinks to avoid cyclic traversal
         if ft.is_symlink() {
             continue;
         }
@@ -87,34 +90,30 @@ fn walk_dir_recursive(
                 {
                     continue;
                 }
+                // On macOS, `.app` bundle directory is a portable application itself — do not descend inside!
+                #[cfg(target_os = "macos")]
+                if dl.ends_with(".app") {
+                    if !is_blacklisted_exe(dname, blacklist) {
+                        direct_items.push(path);
+                    }
+                    continue;
+                }
             }
             subdirs.push(path);
         } else if ft.is_file() {
-            let is_exe = path
-                .extension()
-                .and_then(|e| e.to_str())
-                .is_some_and(|e| e.eq_ignore_ascii_case("exe"));
-            if !is_exe {
-                continue;
-            }
-            if let Some(fname) = path.file_name().and_then(|n| n.to_str()) {
-                if !is_blacklisted_exe(fname, blacklist) {
-                    direct_exes.push(path);
-                }
+            if is_portable_candidate_file(&path, blacklist) {
+                direct_items.push(path);
             }
         }
     }
 
-    // Smart directory anti-flooding rule (SPEC 3.1.B):
-    // If a single folder contains > 15 `.exe` files (e.g. MinGW/Git/SDK bin dir),
-    // only retain executables matching the offline dictionary and record a flood notice.
-    if direct_exes.len() > flood_threshold {
-        let total = direct_exes.len();
+    if direct_items.len() > flood_threshold {
+        let total = direct_items.len();
         let mut kept = 0usize;
-        for exe in direct_exes {
-            if let Some(fname) = exe.file_name().and_then(|n| n.to_str()) {
+        for item in direct_items {
+            if let Some(fname) = item.file_name().and_then(|n| n.to_str()) {
                 if dict.matches_exe_filename_quick(fname) {
-                    output.exe_paths.push(exe);
+                    output.exe_paths.push(item);
                     kept += 1;
                 }
             }
@@ -125,7 +124,7 @@ fn walk_dir_recursive(
             kept_matched: kept,
         });
     } else {
-        output.exe_paths.extend(direct_exes);
+        output.exe_paths.extend(direct_items);
     }
 
     if current_depth < max_depth {
@@ -140,6 +139,51 @@ fn walk_dir_recursive(
                 output,
             );
         }
+    }
+}
+
+fn is_portable_candidate_file(path: &Path, blacklist: &[String]) -> bool {
+    let Some(fname) = path.file_name().and_then(|n| n.to_str()) else {
+        return false;
+    };
+    if is_blacklisted_exe(fname, blacklist) {
+        return false;
+    }
+
+    #[cfg(target_os = "windows")]
+    {
+        path.extension()
+            .and_then(|e| e.to_str())
+            .is_some_and(|e| e.eq_ignore_ascii_case("exe"))
+    }
+
+    #[cfg(not(target_os = "windows"))]
+    {
+        let lower = fname.to_lowercase();
+        if lower.ends_with(".appimage") {
+            return true;
+        }
+        // Skip obvious non-program assets
+        if let Some(ext) = path.extension().and_then(|e| e.to_str()) {
+            let el = ext.to_lowercase();
+            if matches!(
+                el.as_str(),
+                "txt" | "md" | "json" | "yaml" | "yml" | "toml" | "ini" | "cfg" | "conf" | "log"
+                    | "png" | "jpg" | "jpeg" | "gif" | "svg" | "ico" | "icns" | "pdf" | "zip"
+                    | "tar" | "gz" | "xz" | "7z" | "rar" | "deb" | "rpm" | "dmg" | "pkg" | "so"
+                    | "dylib" | "a" | "o" | "py" | "js" | "ts" | "sh" | "desktop"
+            ) {
+                return false;
+            }
+        }
+        #[cfg(unix)]
+        {
+            use std::os::unix::fs::PermissionsExt;
+            if let Ok(meta) = fs::metadata(path) {
+                return (meta.permissions().mode() & 0o111) != 0;
+            }
+        }
+        false
     }
 }
 

@@ -1,0 +1,7064 @@
+{
+ "schema_version": "1.1",
+ "platform": "windows",
+ "dict_version": "2026.12.3",
+ "updated_at": "2026-12-18",
+ "entries": [
+  {
+   "id": "7-zip",
+   "name": "7-Zip",
+   "aliases": [
+    "7z",
+    "7zip",
+    "7zFM"
+   ],
+   "category": "压缩解压",
+   "summary": "开源免费的高压缩率文件压缩与解压缩工具，原生支持 7z/ZIP/RAR/ISO/TAR 等数十种格式",
+   "tags": [
+    "压缩",
+    "解压",
+    "加密压缩",
+    "分卷压缩",
+    "右键解压"
+   ],
+   "license_type": "开源免费",
+   "portable_available": true,
+   "homepage": "https://www.7-zip.org/",
+   "download_url": "https://www.7-zip.org/download.html",
+   "match": {
+    "exe_names": [
+     "7zFM.exe"
+    ],
+    "original_filenames": [
+     "7zFM.exe"
+    ],
+    "product_names": [
+     "7-Zip"
+    ],
+    "publisher_keywords": [
+     "Igor Pavlov"
+    ],
+    "bundle_ids": []
+   }
+  },
+  {
+   "id": "bandizip",
+   "name": "Bandizip",
+   "aliases": [
+    "Bandi",
+    "自动建文件夹解压"
+   ],
+   "category": "压缩解压",
+   "summary": "轻量快速的压缩解压工具，支持智能解压（防桌面散落文件）与压缩包图片预览",
+   "tags": [
+    "压缩",
+    "解压",
+    "智能解压",
+    "压缩包预览",
+    "编码切换"
+   ],
+   "license_type": "免费增值",
+   "portable_available": true,
+   "homepage": "https://www.bandisoft.com/bandizip/",
+   "download_url": "https://www.bandisoft.com/bandizip/",
+   "match": {
+    "exe_names": [
+     "Bandizip.exe",
+     "Bandizip64.exe"
+    ],
+    "original_filenames": [
+     "Bandizip.exe"
+    ],
+    "product_names": [
+     "Bandizip"
+    ],
+    "publisher_keywords": [
+     "Bandisoft"
+    ],
+    "bundle_ids": []
+   }
+  },
+  {
+   "id": "winrar",
+   "name": "WinRAR",
+   "aliases": [
+    "RAR",
+    "自解压打包"
+   ],
+   "category": "压缩解压",
+   "summary": "经典老牌 RAR/ZIP 压缩包管理工具，支持恢复记录修复损坏分卷与自解压程序制作",
+   "tags": [
+    "压缩",
+    "解压",
+    "RAR压缩",
+    "修复压缩包",
+    "分卷解压"
+   ],
+   "license_type": "商业试用",
+   "portable_available": true,
+   "homepage": "https://www.win-rar.com/",
+   "download_url": "https://www.win-rar.com/download.html",
+   "match": {
+    "exe_names": [
+     "WinRAR.exe"
+    ],
+    "original_filenames": [
+     "WinRAR.exe"
+    ],
+    "product_names": [
+     "WinRAR"
+    ],
+    "publisher_keywords": [
+     "win.rar",
+     "Alexander Roshal"
+    ],
+    "bundle_ids": []
+   }
+  },
+  {
+   "id": "peazip",
+   "name": "PeaZip",
+   "aliases": [
+    "跨平台压缩",
+    "Zstd解压"
+   ],
+   "category": "压缩解压",
+   "summary": "基于 7-Zip 与多种开源引擎的图形化压缩工具，支持 200+ 种归档格式与双因素加密",
+   "tags": [
+    "压缩",
+    "解压",
+    "多格式归档",
+    "文件校验",
+    "安全粉碎"
+   ],
+   "license_type": "开源免费",
+   "portable_available": true,
+   "homepage": "https://peazip.github.io/",
+   "download_url": "https://peazip.github.io/peazip-64bit.html",
+   "match": {
+    "exe_names": [
+     "peazip.exe"
+    ],
+    "original_filenames": [
+     "peazip.exe"
+    ],
+    "product_names": [
+     "PeaZip"
+    ],
+    "publisher_keywords": [
+     "Giorgio Tani",
+     "PeaZip"
+    ],
+    "bundle_ids": []
+   }
+  },
+  {
+   "id": "nanazip",
+   "name": "NanaZip",
+   "aliases": [
+    "Win11右键压缩",
+    "现代版7-Zip"
+   ],
+   "category": "压缩解压",
+   "summary": "面向 Windows 11 新版右键菜单深度适配的开源 7-Zip 衍生版，具备现代深色界面",
+   "tags": [
+    "压缩",
+    "解压",
+    "Win11右键菜单",
+    "开源7z",
+    "哈希校验"
+   ],
+   "license_type": "开源免费",
+   "portable_available": false,
+   "homepage": "https://github.com/M2Team/NanaZip",
+   "download_url": "https://github.com/M2Team/NanaZip/releases",
+   "match": {
+    "exe_names": [
+     "NanaZipG.exe",
+     "NanaZip.Modern.exe",
+     "NanaZip.Windows.exe"
+    ],
+    "original_filenames": [
+     "NanaZipG.exe"
+    ],
+    "product_names": [
+     "NanaZip"
+    ],
+    "publisher_keywords": [
+     "M2-Team",
+     "Kenji Mouri"
+    ],
+    "bundle_ids": []
+   }
+  },
+  {
+   "id": "uniextract2",
+   "name": "Universal Extractor 2",
+   "aliases": [
+    "UniExtract",
+    "安装包解包",
+    "提取绿软"
+   ],
+   "category": "压缩解压",
+   "summary": "无需运行安装程序即可直接解包提取各类 Setup.exe / MSI 安装包内部文件的绿化神器",
+   "tags": [
+    "安装包提取",
+    "解包exe",
+    "绿化工具",
+    "MSI解包",
+    "解压"
+   ],
+   "license_type": "开源免费",
+   "portable_available": true,
+   "homepage": "https://github.com/Bioruebe/UniExtract2",
+   "download_url": "https://github.com/Bioruebe/UniExtract2/releases",
+   "match": {
+    "exe_names": [
+     "UniExtract.exe"
+    ],
+    "original_filenames": [
+     "UniExtract.exe"
+    ],
+    "product_names": [
+     "Universal Extractor"
+    ],
+    "publisher_keywords": [],
+    "bundle_ids": []
+   }
+  },
+  {
+   "id": "idm",
+   "name": "Internet Download Manager",
+   "aliases": [
+    "IDM",
+    "多线程下载器"
+   ],
+   "category": "下载传输",
+   "summary": "Windows 平台标杆级动态分块多线程下载工具，支持浏览器接管与音视频流嗅探下载",
+   "tags": [
+    "多线程下载",
+    "断点续传",
+    "视频嗅探",
+    "浏览器下载",
+    "高速下载"
+   ],
+   "license_type": "商业试用",
+   "portable_available": false,
+   "homepage": "https://www.internetdownloadmanager.com/",
+   "download_url": "https://www.internetdownloadmanager.com/download.html",
+   "match": {
+    "exe_names": [
+     "IDMan.exe"
+    ],
+    "original_filenames": [
+     "IDMan.exe"
+    ],
+    "product_names": [
+     "Internet Download Manager"
+    ],
+    "publisher_keywords": [
+     "Tonec"
+    ],
+    "bundle_ids": []
+   }
+  },
+  {
+   "id": "fdm",
+   "name": "Free Download Manager",
+   "aliases": [
+    "FDM",
+    "免费下载器"
+   ],
+   "category": "下载传输",
+   "summary": "清爽无广告的多功能免费下载管理器，同时支持 HTTP 多线程加速与 BT 种子下载",
+   "tags": [
+    "多线程下载",
+    "BT下载",
+    "免费无广告",
+    "断点续传",
+    "浏览器接管"
+   ],
+   "license_type": "个人免费",
+   "portable_available": true,
+   "homepage": "https://www.freedownloadmanager.org/",
+   "download_url": "https://www.freedownloadmanager.org/zh/download.htm",
+   "match": {
+    "exe_names": [
+     "fdm.exe"
+    ],
+    "original_filenames": [
+     "fdm.exe"
+    ],
+    "product_names": [
+     "Free Download Manager"
+    ],
+    "publisher_keywords": [
+     "SoftDeluxe",
+     "Free Download Manager"
+    ],
+    "bundle_ids": []
+   }
+  },
+  {
+   "id": "motrix",
+   "name": "Motrix",
+   "aliases": [
+    "Aria2桌面版",
+    "开源下载器"
+   ],
+   "category": "下载传输",
+   "summary": "基于 Aria2 内核的高颜值开源全能下载工具，支持 HTTP、FTP、BT 与磁力链任务",
+   "tags": [
+    "Aria2下载",
+    "磁力链接",
+    "BT种子",
+    "多线程下载",
+    "无广告"
+   ],
+   "license_type": "开源免费",
+   "portable_available": true,
+   "homepage": "https://motrix.app/",
+   "download_url": "https://motrix.app/",
+   "match": {
+    "exe_names": [
+     "Motrix.exe"
+    ],
+    "original_filenames": [
+     "Motrix.exe"
+    ],
+    "product_names": [
+     "Motrix"
+    ],
+    "publisher_keywords": [
+     "agalwood",
+     "Motrix"
+    ],
+    "bundle_ids": []
+   }
+  },
+  {
+   "id": "qbittorrent",
+   "name": "qBittorrent",
+   "aliases": [
+    "qB",
+    "BT做种下载",
+    "qBittorrent Enhanced"
+   ],
+   "category": "下载传输",
+   "summary": "轻量纯净的开源 BitTorrent 客户端，零广告弹窗，支持 Tracker 订阅、RSS 与远程控制",
+   "tags": [
+    "BT下载",
+    "磁力链",
+    "PT做种",
+    "种子下载",
+    "无广告"
+   ],
+   "license_type": "开源免费",
+   "portable_available": true,
+   "homepage": "https://www.qbittorrent.org/",
+   "download_url": "https://www.qbittorrent.org/download",
+   "match": {
+    "exe_names": [
+     "qbittorrent.exe"
+    ],
+    "original_filenames": [
+     "qbittorrent.exe"
+    ],
+    "product_names": [
+     "qBittorrent"
+    ],
+    "publisher_keywords": [
+     "qBittorrent"
+    ],
+    "bundle_ids": []
+   }
+  },
+  {
+   "id": "localsend",
+   "name": "LocalSend",
+   "aliases": [
+    "局域网传文件",
+    "跨平台隔空投送"
+   ],
+   "category": "下载传输",
+   "summary": "无需互联网与第三方服务器，通过局域网在 Windows、手机与平板间极速互传文件与文本",
+   "tags": [
+    "局域网互传",
+    "手机传电脑",
+    "内网传输",
+    "隔空投送",
+    "跨平台"
+   ],
+   "license_type": "开源免费",
+   "portable_available": true,
+   "homepage": "https://localsend.org/",
+   "download_url": "https://localsend.org/download",
+   "match": {
+    "exe_names": [
+     "localsend_app.exe",
+     "LocalSend.exe"
+    ],
+    "original_filenames": [
+     "localsend_app.exe"
+    ],
+    "product_names": [
+     "LocalSend"
+    ],
+    "publisher_keywords": [
+     "LocalSend",
+     "Tien Do Nam"
+    ],
+    "bundle_ids": []
+   }
+  },
+  {
+   "id": "filezilla",
+   "name": "FileZilla",
+   "aliases": [
+    "FTP客户端",
+    "SFTP上传"
+   ],
+   "category": "下载传输",
+   "summary": "开源稳定的 FTP / FTPS / SFTP 图形化文件传输客户端，支持站点管理与大目录队列同步",
+   "tags": [
+    "FTP传输",
+    "SFTP传输",
+    "服务器上传",
+    "远程文件",
+    "站点管理"
+   ],
+   "license_type": "开源免费",
+   "portable_available": true,
+   "homepage": "https://filezilla-project.org/",
+   "download_url": "https://filezilla-project.org/download.php?type=client",
+   "match": {
+    "exe_names": [
+     "filezilla.exe"
+    ],
+    "original_filenames": [
+     "filezilla.exe"
+    ],
+    "product_names": [
+     "FileZilla"
+    ],
+    "publisher_keywords": [
+     "Tim Kosse",
+     "FileZilla"
+    ],
+    "bundle_ids": []
+   }
+  },
+  {
+   "id": "winscp",
+   "name": "WinSCP",
+   "aliases": [
+    "服务器文件管理",
+    "SCP客户端"
+   ],
+   "category": "下载传输",
+   "summary": "专为 Windows 打造的 SFTP/SCP/FTP/WebDAV/S3 图形化传输工具，支持远程文本即时编辑",
+   "tags": [
+    "SFTP连接",
+    "Linux传文件",
+    "服务器管理",
+    "目录同步",
+    "WebDAV"
+   ],
+   "license_type": "开源免费",
+   "portable_available": true,
+   "homepage": "https://winscp.net/",
+   "download_url": "https://winscp.net/eng/download.php",
+   "match": {
+    "exe_names": [
+     "WinSCP.exe"
+    ],
+    "original_filenames": [
+     "WinSCP.exe"
+    ],
+    "product_names": [
+     "WinSCP"
+    ],
+    "publisher_keywords": [
+     "Martin Prikryl"
+    ],
+    "bundle_ids": []
+   }
+  },
+  {
+   "id": "ab-download-manager",
+   "name": "AB Download Manager",
+   "aliases": [
+    "ABDM",
+    "开源IDM替代"
+   ],
+   "category": "下载传输",
+   "summary": "界面现代化的开源桌面多线程下载加速器，支持定时队列、限速与主流浏览器插件接管",
+   "tags": [
+    "多线程下载",
+    "开源下载",
+    "IDM平替",
+    "断点续传",
+    "下载队列"
+   ],
+   "license_type": "开源免费",
+   "portable_available": true,
+   "homepage": "https://abdownloadmanager.com/",
+   "download_url": "https://abdownloadmanager.com/#download",
+   "match": {
+    "exe_names": [
+     "ABDownloadManager.exe"
+    ],
+    "original_filenames": [
+     "ABDownloadManager.exe"
+    ],
+    "product_names": [
+     "AB Download Manager"
+    ],
+    "publisher_keywords": [
+     "amir1376",
+     "AB Download Manager"
+    ],
+    "bundle_ids": []
+   }
+  },
+  {
+   "id": "everything",
+   "name": "Everything",
+   "aliases": [
+    "秒搜文件",
+    "全盘搜索",
+    "voidtools"
+   ],
+   "category": "文件搜索与管理",
+   "summary": "基于 NTFS 日志索引的毫秒级本地文件名搜索神器，几乎零内存占用即可瞬间定位全盘文件",
+   "tags": [
+    "文件搜索",
+    "秒搜文件",
+    "全盘查找",
+    "正则搜索",
+    "装机必备"
+   ],
+   "license_type": "个人免费",
+   "portable_available": true,
+   "homepage": "https://www.voidtools.com/",
+   "download_url": "https://www.voidtools.com/zh-cn/downloads/",
+   "match": {
+    "exe_names": [
+     "Everything.exe",
+     "Everything64.exe"
+    ],
+    "original_filenames": [
+     "Everything.exe"
+    ],
+    "product_names": [
+     "Everything"
+    ],
+    "publisher_keywords": [
+     "voidtools",
+     "David Carpenter"
+    ],
+    "bundle_ids": []
+   }
+  },
+  {
+   "id": "listary",
+   "name": "Listary",
+   "aliases": [
+    "双击Ctrl搜索",
+    "文件对话框跳转"
+   ],
+   "category": "文件搜索与管理",
+   "summary": "与资源管理器及系统“打开/保存”文件对话框无缝集成的快捷文件检索与目录瞬移工具",
+   "tags": [
+    "文件搜索",
+    "快速启动",
+    "保存框跳转",
+    "目录切换",
+    "双击Ctrl"
+   ],
+   "license_type": "免费增值",
+   "portable_available": true,
+   "homepage": "https://www.listary.com/",
+   "download_url": "https://www.listary.com/download",
+   "match": {
+    "exe_names": [
+     "Listary.exe"
+    ],
+    "original_filenames": [
+     "Listary.exe"
+    ],
+    "product_names": [
+     "Listary"
+    ],
+    "publisher_keywords": [
+     "Bopsoft",
+     "Channing"
+    ],
+    "bundle_ids": []
+   }
+  },
+  {
+   "id": "fastcopy",
+   "name": "FastCopy",
+   "aliases": [
+    "高速复制",
+    "海量小文件拷贝"
+   ],
+   "category": "文件搜索与管理",
+   "summary": "绕过系统缓存瓶颈的极限速度文件复制、移动与校验工具，拷贝数十万零碎文件极其稳定",
+   "tags": [
+    "高速拷贝",
+    "大文件复制",
+    "小文件迁移",
+    "哈希校验",
+    "增量同步"
+   ],
+   "license_type": "免费软件",
+   "portable_available": true,
+   "homepage": "https://fastcopy.jp/",
+   "download_url": "https://fastcopy.jp/",
+   "match": {
+    "exe_names": [
+     "FastCopy.exe"
+    ],
+    "original_filenames": [
+     "FastCopy.exe"
+    ],
+    "product_names": [
+     "FastCopy"
+    ],
+    "publisher_keywords": [
+     "SHIROUZU",
+     "FastCopy"
+    ],
+    "bundle_ids": []
+   }
+  },
+  {
+   "id": "freefilesync",
+   "name": "FreeFileSync",
+   "aliases": [
+    "文件夹同步",
+    "移动硬盘备份"
+   ],
+   "category": "文件搜索与管理",
+   "summary": "可视化对比两个文件夹差异并执行镜像、双向或增量备份同步的开源目录同步利器",
+   "tags": [
+    "文件夹同步",
+    "数据备份",
+    "差异对比",
+    "移动硬盘备份",
+    "镜像备份"
+   ],
+   "license_type": "开源免费",
+   "portable_available": true,
+   "homepage": "https://freefilesync.org/",
+   "download_url": "https://freefilesync.org/download.php",
+   "match": {
+    "exe_names": [
+     "FreeFileSync.exe",
+     "FreeFileSync_x64.exe"
+    ],
+    "original_filenames": [
+     "FreeFileSync.exe"
+    ],
+    "product_names": [
+     "FreeFileSync"
+    ],
+    "publisher_keywords": [
+     "Zenju",
+     "FreeFileSync"
+    ],
+    "bundle_ids": []
+   }
+  },
+  {
+   "id": "bulk-rename-utility",
+   "name": "Bulk Rename Utility",
+   "aliases": [
+    "BRU",
+    "批量重命名",
+    "批量改名"
+   ],
+   "category": "文件搜索与管理",
+   "summary": "功能极为详尽的专业批量文件重命名工具，支持编号、替换、正则、EXIF 拍摄日期提取并实时预览",
+   "tags": [
+    "批量改名",
+    "文件重命名",
+    "序号重命名",
+    "照片改名",
+    "正则替换"
+   ],
+   "license_type": "个人免费",
+   "portable_available": true,
+   "homepage": "https://www.bulkrenameutility.co.uk/",
+   "download_url": "https://www.bulkrenameutility.co.uk/Download.php",
+   "match": {
+    "exe_names": [
+     "Bulk Rename Utility.exe"
+    ],
+    "original_filenames": [
+     "Bulk Rename Utility.exe"
+    ],
+    "product_names": [
+     "Bulk Rename Utility"
+    ],
+    "publisher_keywords": [
+     "TGRMN"
+    ],
+    "bundle_ids": []
+   }
+  },
+  {
+   "id": "onecommander",
+   "name": "OneCommander",
+   "aliases": [
+    "双栏资源管理器",
+    "分栏文件管理"
+   ],
+   "category": "文件搜索与管理",
+   "summary": "现代感十足的 Windows 双栏与树状多列资源管理器替代工具，内置文件预览与标签页管理",
+   "tags": [
+    "双栏文件管理",
+    "资源管理器替代",
+    "多标签文件夹",
+    "树状目录",
+    "文件预览"
+   ],
+   "license_type": "个人免费",
+   "portable_available": true,
+   "homepage": "https://www.onecommander.com/",
+   "download_url": "https://www.onecommander.com/download.html",
+   "match": {
+    "exe_names": [
+     "OneCommander.exe"
+    ],
+    "original_filenames": [
+     "OneCommander.exe"
+    ],
+    "product_names": [
+     "OneCommander"
+    ],
+    "publisher_keywords": [
+     "Milos Paripovic",
+     "OneCommander"
+    ],
+    "bundle_ids": []
+   }
+  },
+  {
+   "id": "quicklook",
+   "name": "QuickLook",
+   "aliases": [
+    "空格键预览",
+    "Mac空格预览"
+   ],
+   "category": "文件搜索与管理",
+   "summary": "为 Windows 带来 macOS 同款“选中文件按空格键秒速预览”体验，支持图片、视频、PDF、压缩包与代码",
+   "tags": [
+    "空格预览",
+    "快速看图",
+    "PDF预览",
+    "压缩包查看",
+    "效率增强"
+   ],
+   "license_type": "开源免费",
+   "portable_available": true,
+   "homepage": "https://github.com/QL-Win/QuickLook",
+   "download_url": "https://github.com/QL-Win/QuickLook/releases",
+   "match": {
+    "exe_names": [
+     "QuickLook.exe"
+    ],
+    "original_filenames": [
+     "QuickLook.exe"
+    ],
+    "product_names": [
+     "QuickLook"
+    ],
+    "publisher_keywords": [
+     "Paddy Xu",
+     "QL-Win"
+    ],
+    "bundle_ids": []
+   }
+  },
+  {
+   "id": "total-commander",
+   "name": "Total Commander",
+   "aliases": [
+    "TC",
+    "全键盘双栏文件管理"
+   ],
+   "category": "文件搜索与管理",
+   "summary": "传奇级双窗口文件管理器，内置批量改名、文件内容比较、压缩包直读与海量插件生态",
+   "tags": [
+    "双栏文件管理",
+    "批量改名",
+    "文件比较",
+    "纯键盘操作",
+    "FTP管理"
+   ],
+   "license_type": "商业试用",
+   "portable_available": true,
+   "homepage": "https://www.ghisler.com/",
+   "download_url": "https://www.ghisler.com/download.htm",
+   "match": {
+    "exe_names": [
+     "TOTALCMD64.EXE",
+     "TOTALCMD.EXE"
+    ],
+    "original_filenames": [
+     "TOTALCMD64.EXE",
+     "TOTALCMD.EXE"
+    ],
+    "product_names": [
+     "Total Commander"
+    ],
+    "publisher_keywords": [
+     "Ghisler"
+    ],
+    "bundle_ids": []
+   }
+  },
+  {
+   "id": "anytxt-searcher",
+   "name": "AnyTXT Searcher",
+   "aliases": [
+    "文档内容搜索",
+    "全文检索"
+   ],
+   "category": "文件搜索与管理",
+   "summary": "类似本地版搜索引擎的离线文档全文检索工具，秒搜 Word/Excel/PPT/PDF/TXT 内部文字内容",
+   "tags": [
+    "全文搜索",
+    "搜文档内容",
+    "PDF搜字",
+    "Office搜索",
+    "本地知识检索"
+   ],
+   "license_type": "个人免费",
+   "portable_available": false,
+   "homepage": "https://anytxt.net/",
+   "download_url": "https://anytxt.net/download/",
+   "match": {
+    "exe_names": [
+     "ATGUI.exe"
+    ],
+    "original_filenames": [
+     "ATGUI.exe"
+    ],
+    "product_names": [
+     "AnyTXT Searcher"
+    ],
+    "publisher_keywords": [
+     "AnyTXT"
+    ],
+    "bundle_ids": []
+   }
+  },
+  {
+   "id": "wiztree",
+   "name": "WizTree",
+   "aliases": [
+    "大文件扫描",
+    "空间分析",
+    "磁盘清理"
+   ],
+   "category": "磁盘清理与卸载",
+   "summary": "直接读取 NTFS 主文件表，数秒内以可视化方块图找出占满 C 盘的超大文件与臃肿目录",
+   "tags": [
+    "C盘清理",
+    "空间分析",
+    "查大文件",
+    "磁盘占用",
+    "磁盘清理"
+   ],
+   "license_type": "个人免费",
+   "portable_available": true,
+   "homepage": "https://diskanalyzer.com/",
+   "download_url": "https://diskanalyzer.com/download",
+   "match": {
+    "exe_names": [
+     "WizTree.exe",
+     "WizTree64.exe"
+    ],
+    "original_filenames": [
+     "WizTree.exe",
+     "WizTree64.exe"
+    ],
+    "product_names": [
+     "WizTree"
+    ],
+    "publisher_keywords": [
+     "Antibody"
+    ],
+    "bundle_ids": []
+   }
+  },
+  {
+   "id": "spacesniffer",
+   "name": "SpaceSniffer",
+   "aliases": [
+    "磁盘方块图",
+    "空间占用可视化"
+   ],
+   "category": "磁盘清理与卸载",
+   "summary": "单文件绿色的磁盘空间矩形树图分析工具，通过直观区块面积动态展示各目录体积占比",
+   "tags": [
+    "C盘清理",
+    "磁盘空间可视化",
+    "查大文件",
+    "单文件绿软",
+    "磁盘清理"
+   ],
+   "license_type": "免费软件",
+   "portable_available": true,
+   "homepage": "http://www.uderzo.it/main_products/space_sniffer/",
+   "download_url": "http://www.uderzo.it/main_products/space_sniffer/download.html",
+   "match": {
+    "exe_names": [
+     "SpaceSniffer.exe"
+    ],
+    "original_filenames": [
+     "SpaceSniffer.exe"
+    ],
+    "product_names": [
+     "SpaceSniffer"
+    ],
+    "publisher_keywords": [
+     "Uderzo"
+    ],
+    "bundle_ids": []
+   }
+  },
+  {
+   "id": "geek-uninstaller",
+   "name": "Geek Uninstaller",
+   "aliases": [
+    "Geek卸载",
+    "强力清残留"
+   ],
+   "category": "磁盘清理与卸载",
+   "summary": "仅几 MB 的单文件极速软件卸载工具，卸载后自动深度扫描并彻底清理残留文件与注册表项",
+   "tags": [
+    "强力卸载",
+    "清理残留",
+    "注册表清理",
+    "单文件绿软",
+    "卸载流氓软件"
+   ],
+   "license_type": "个人免费",
+   "portable_available": true,
+   "homepage": "https://geekuninstaller.com/",
+   "download_url": "https://geekuninstaller.com/download",
+   "match": {
+    "exe_names": [
+     "geek.exe",
+     "geek64.exe"
+    ],
+    "original_filenames": [
+     "geek.exe"
+    ],
+    "product_names": [
+     "Geek Uninstaller"
+    ],
+    "publisher_keywords": [
+     "Thomas Koen"
+    ],
+    "bundle_ids": []
+   }
+  },
+  {
+   "id": "bcuninstaller",
+   "name": "Bulk Crap Uninstaller",
+   "aliases": [
+    "BCU",
+    "BCUninstaller",
+    "批量卸载"
+   ],
+   "category": "磁盘清理与卸载",
+   "summary": "开源专业的批量软件卸载管理器，支持自动静默批量卸载、数字签名校验与孤立残留检测",
+   "tags": [
+    "批量卸载",
+    "静默卸载",
+    "清理残留",
+    "开源卸载器",
+    "启动项管理"
+   ],
+   "license_type": "开源免费",
+   "portable_available": true,
+   "homepage": "https://www.bcuninstaller.com/",
+   "download_url": "https://www.bcuninstaller.com/",
+   "match": {
+    "exe_names": [
+     "BCUninstaller.exe"
+    ],
+    "original_filenames": [
+     "BCUninstaller.exe"
+    ],
+    "product_names": [
+     "Bulk Crap Uninstaller",
+     "BCUninstaller"
+    ],
+    "publisher_keywords": [
+     "Marcin Szeniak",
+     "Klocman"
+    ],
+    "bundle_ids": []
+   }
+  },
+  {
+   "id": "hibit-uninstaller",
+   "name": "HiBit Uninstaller",
+   "aliases": [
+    "HiBit卸载",
+    "系统清理百宝箱"
+   ],
+   "category": "磁盘清理与卸载",
+   "summary": "轻量全能的免费卸载与清理工具，集成注册表清理、空文件夹清理、右键菜单与启动项管理",
+   "tags": [
+    "强力卸载",
+    "清理残留",
+    "微软商店应用卸载",
+    "垃圾清理",
+    "单文件便携"
+   ],
+   "license_type": "个人免费",
+   "portable_available": true,
+   "homepage": "https://www.hibitsoft.ir/Uninstaller.html",
+   "download_url": "https://www.hibitsoft.ir/Uninstaller.html",
+   "match": {
+    "exe_names": [
+     "HiBitUninstaller.exe"
+    ],
+    "original_filenames": [
+     "HiBitUninstaller.exe"
+    ],
+    "product_names": [
+     "HiBit Uninstaller"
+    ],
+    "publisher_keywords": [
+     "HiBitSoft"
+    ],
+    "bundle_ids": []
+   }
+  },
+  {
+   "id": "bleachbit",
+   "name": "BleachBit",
+   "aliases": [
+    "开源CCleaner",
+    "隐私缓存清理"
+   ],
+   "category": "磁盘清理与卸载",
+   "summary": "开源无捆绑的系统垃圾与软件缓存清理工具，支持数千种应用缓存清理及空闲磁盘痕迹擦除",
+   "tags": [
+    "垃圾清理",
+    "C盘瘦身",
+    "浏览器缓存清理",
+    "隐私擦除",
+    "文件粉碎"
+   ],
+   "license_type": "开源免费",
+   "portable_available": true,
+   "homepage": "https://www.bleachbit.org/",
+   "download_url": "https://www.bleachbit.org/download/windows",
+   "match": {
+    "exe_names": [
+     "bleachbit.exe",
+     "bleachbit_console.exe"
+    ],
+    "original_filenames": [
+     "bleachbit.exe"
+    ],
+    "product_names": [
+     "BleachBit"
+    ],
+    "publisher_keywords": [
+     "BleachBit",
+     "Andrew Ziem"
+    ],
+    "bundle_ids": []
+   }
+  },
+  {
+   "id": "dism-plusplus",
+   "name": "Dism++",
+   "aliases": [
+    "WinSxS清理",
+    "系统精简备份"
+   ],
+   "category": "磁盘清理与卸载",
+   "summary": "基于微软 CBS 底层的系统维护瑞士军刀，可安全深度清理 WinSxS 更新备份、管理驱动与系统热备份",
+   "tags": [
+    "C盘清理",
+    "更新缓存清理",
+    "驱动备份",
+    "系统优化",
+    "热备份还原"
+   ],
+   "license_type": "免费软件",
+   "portable_available": true,
+   "homepage": "https://github.com/Chuyu-Team/Dism-Multi-language",
+   "download_url": "https://github.com/Chuyu-Team/Dism-Multi-language/releases",
+   "match": {
+    "exe_names": [
+     "Dism++x64.exe",
+     "Dism++x86.exe",
+     "Dism++ARM64.exe"
+    ],
+    "original_filenames": [
+     "Dism++x64.exe",
+     "Dism++x86.exe"
+    ],
+    "product_names": [
+     "Dism++"
+    ],
+    "publisher_keywords": [
+     "Chuyu"
+    ],
+    "bundle_ids": []
+   }
+  },
+  {
+   "id": "treesize-free",
+   "name": "TreeSize Free",
+   "aliases": [
+    "目录大小排序",
+    "文件夹体积查看"
+   ],
+   "category": "磁盘清理与卸载",
+   "summary": "以清晰的层级树列表按体积从大到小排列所有目录和文件，快速定位占用磁盘空间的元凶",
+   "tags": [
+    "文件夹大小",
+    "C盘清理",
+    "空间统计",
+    "查大文件",
+    "磁盘分析"
+   ],
+   "license_type": "个人免费",
+   "portable_available": true,
+   "homepage": "https://www.jam-software.com/treesize_free",
+   "download_url": "https://www.jam-software.com/treesize_free",
+   "match": {
+    "exe_names": [
+     "TreeSizeFree.exe"
+    ],
+    "original_filenames": [
+     "TreeSizeFree.exe"
+    ],
+    "product_names": [
+     "TreeSize Free"
+    ],
+    "publisher_keywords": [
+     "JAM Software"
+    ],
+    "bundle_ids": []
+   }
+  },
+  {
+   "id": "snipaste",
+   "name": "Snipaste",
+   "aliases": [
+    "贴图",
+    "F1截图F3贴图"
+   ],
+   "category": "截图录屏与剪贴板",
+   "summary": "极速截图与屏幕置顶贴图工具，支持像素级放大镜取色、丰富标注与界面元素自动框选",
+   "tags": [
+    "截图",
+    "贴图",
+    "屏幕取色",
+    "标注马赛克",
+    "置顶对照"
+   ],
+   "license_type": "个人免费",
+   "portable_available": true,
+   "homepage": "https://www.snipaste.com/",
+   "download_url": "https://zh.snipaste.com/download.html",
+   "match": {
+    "exe_names": [
+     "Snipaste.exe"
+    ],
+    "original_filenames": [
+     "Snipaste.exe"
+    ],
+    "product_names": [
+     "Snipaste"
+    ],
+    "publisher_keywords": [
+     "Levie",
+     "Snipaste"
+    ],
+    "bundle_ids": []
+   }
+  },
+  {
+   "id": "pixpin",
+   "name": "PixPin",
+   "aliases": [
+    "长截图",
+    "离线OCR截图"
+   ],
+   "category": "截图录屏与剪贴板",
+   "summary": "集普通截图、屏幕贴图、滚动长截图、区域录 GIF 与本地离线文字识别（OCR）于一体的全能截图工具",
+   "tags": [
+    "截图",
+    "长截图",
+    "贴图",
+    "离线OCR文字识别",
+    "动图录制"
+   ],
+   "license_type": "个人免费",
+   "portable_available": true,
+   "homepage": "https://pixpinapp.com/",
+   "download_url": "https://pixpinapp.com/",
+   "match": {
+    "exe_names": [
+     "PixPin.exe"
+    ],
+    "original_filenames": [
+     "PixPin.exe"
+    ],
+    "product_names": [
+     "PixPin"
+    ],
+    "publisher_keywords": [
+     "PixPin"
+    ],
+    "bundle_ids": []
+   }
+  },
+  {
+   "id": "sharex",
+   "name": "ShareX",
+   "aliases": [
+    "开源全能截图",
+    "滚动截屏工作流"
+   ],
+   "category": "截图录屏与剪贴板",
+   "summary": "功能极其强大的开源截图、录屏与自动化后处理工具，内置屏幕标尺、取色器、二维码识别等十余种小工具",
+   "tags": [
+    "截图",
+    "录屏",
+    "滚动长截图",
+    "屏幕取色",
+    "二维码识别"
+   ],
+   "license_type": "开源免费",
+   "portable_available": true,
+   "homepage": "https://getsharex.com/",
+   "download_url": "https://getsharex.com/downloads",
+   "match": {
+    "exe_names": [
+     "ShareX.exe"
+    ],
+    "original_filenames": [
+     "ShareX.exe"
+    ],
+    "product_names": [
+     "ShareX"
+    ],
+    "publisher_keywords": [
+     "ShareX"
+    ],
+    "bundle_ids": []
+   }
+  },
+  {
+   "id": "screentogif",
+   "name": "ScreenToGif",
+   "aliases": [
+    "GIF动图录制",
+    "录GIF逐帧编辑"
+   ],
+   "category": "截图录屏与剪贴板",
+   "summary": "轻量开源的屏幕框选 GIF 动图录制与逐帧编辑器，支持删减多余帧、添加字幕按键提示与高压缩导出",
+   "tags": [
+    "GIF录制",
+    "动图制作",
+    "逐帧编辑",
+    "屏幕录制",
+    "演示动图"
+   ],
+   "license_type": "开源免费",
+   "portable_available": true,
+   "homepage": "https://www.screentogif.com/",
+   "download_url": "https://www.screentogif.com/",
+   "match": {
+    "exe_names": [
+     "ScreenToGif.exe"
+    ],
+    "original_filenames": [
+     "ScreenToGif.exe"
+    ],
+    "product_names": [
+     "ScreenToGif"
+    ],
+    "publisher_keywords": [
+     "Nicke Manarin",
+     "ScreenToGif"
+    ],
+    "bundle_ids": []
+   }
+  },
+  {
+   "id": "obs-studio",
+   "name": "OBS Studio",
+   "aliases": [
+    "OBS",
+    "高清录屏直播"
+   ],
+   "category": "截图录屏与剪贴板",
+   "summary": "业界标准的开源高清视频录制与直播推流软件，支持显卡硬件编码、多音源混音、窗口捕获与虚拟摄像头",
+   "tags": [
+    "高清录屏",
+    "游戏录制",
+    "直播推流",
+    "多轨录音",
+    "虚拟摄像头"
+   ],
+   "license_type": "开源免费",
+   "portable_available": true,
+   "homepage": "https://obsproject.com/",
+   "download_url": "https://obsproject.com/zh-cn/download",
+   "match": {
+    "exe_names": [
+     "obs64.exe",
+     "obs32.exe"
+    ],
+    "original_filenames": [
+     "obs64.exe"
+    ],
+    "product_names": [
+     "OBS Studio"
+    ],
+    "publisher_keywords": [
+     "OBS Project",
+     "Hugh Bailey"
+    ],
+    "bundle_ids": []
+   }
+  },
+  {
+   "id": "ditto",
+   "name": "Ditto",
+   "aliases": [
+    "剪贴板历史",
+    "多次复制粘贴"
+   ],
+   "category": "截图录屏与剪贴板",
+   "summary": "经典开源的 Windows 剪贴板历史记录增强工具，自动保存复制过的文本与图片，支持拼音/关键词秒搜回填",
+   "tags": [
+    "剪贴板历史",
+    "复制记录",
+    "快捷粘贴",
+    "常用短语",
+    "文本复用"
+   ],
+   "license_type": "开源免费",
+   "portable_available": true,
+   "homepage": "https://ditto-cp.sourceforge.io/",
+   "download_url": "https://ditto-cp.sourceforge.io/",
+   "match": {
+    "exe_names": [
+     "Ditto.exe"
+    ],
+    "original_filenames": [
+     "Ditto.exe"
+    ],
+    "product_names": [
+     "Ditto"
+    ],
+    "publisher_keywords": [
+     "Scott Brogden",
+     "Ditto"
+    ],
+    "bundle_ids": []
+   }
+  },
+  {
+   "id": "copyq",
+   "name": "CopyQ",
+   "aliases": [
+    "多标签剪贴板",
+    "可编程剪贴板"
+   ],
+   "category": "截图录屏与剪贴板",
+   "summary": "支持多分类标签页、内容直接编辑与自动化命令脚本的跨平台开源高级剪贴板管理器",
+   "tags": [
+    "剪贴板管理",
+    "剪贴板分类",
+    "复制历史",
+    "笔记片段",
+    "自动化脚本"
+   ],
+   "license_type": "开源免费",
+   "portable_available": true,
+   "homepage": "https://hluk.github.io/CopyQ/",
+   "download_url": "https://github.com/hluk/CopyQ/releases",
+   "match": {
+    "exe_names": [
+     "copyq.exe"
+    ],
+    "original_filenames": [
+     "copyq.exe"
+    ],
+    "product_names": [
+     "CopyQ"
+    ],
+    "publisher_keywords": [],
+    "bundle_ids": []
+   }
+  },
+  {
+   "id": "faststone-capture",
+   "name": "FastStone Capture",
+   "aliases": [
+    "FSCapture",
+    "悬浮条截图滚动截屏"
+   ],
+   "category": "截图录屏与剪贴板",
+   "summary": "体积仅数 MB 的极速悬浮条截图录屏工具，滚动长截图兼容性极强，并附带屏幕标尺与放大镜",
+   "tags": [
+    "滚动长截图",
+    "截图",
+    "屏幕标尺",
+    "取色器",
+    "轻量录屏"
+   ],
+   "license_type": "商业试用",
+   "portable_available": true,
+   "homepage": "https://www.faststone.org/FSCaptureDetail.htm",
+   "download_url": "https://www.faststone.org/FSCapturerDownload.htm",
+   "match": {
+    "exe_names": [
+     "FSCapture.exe"
+    ],
+    "original_filenames": [
+     "FSCapture.exe"
+    ],
+    "product_names": [
+     "FastStone Capture"
+    ],
+    "publisher_keywords": [
+     "FastStone"
+    ],
+    "bundle_ids": []
+   }
+  },
+  {
+   "id": "potplayer",
+   "name": "PotPlayer",
+   "aliases": [
+    "全能本地播放器",
+    "倍速视频播放"
+   ],
+   "category": "影音与图像",
+   "summary": "Windows 平台解码能力极强的纯净本地视频播放器，支持硬件加速、HDR、逐帧播放与实时字幕同步",
+   "tags": [
+    "视频播放",
+    "本地播放器",
+    "4K硬解",
+    "倍速看课",
+    "外挂字幕"
+   ],
+   "license_type": "个人免费",
+   "portable_available": true,
+   "homepage": "https://potplayer.daum.net/",
+   "download_url": "https://potplayer.daum.net/",
+   "match": {
+    "exe_names": [
+     "PotPlayerMini64.exe",
+     "PotPlayerMini.exe",
+     "PotPlayer64.exe",
+     "PotPlayer.exe"
+    ],
+    "original_filenames": [
+     "PotPlayerMini64.exe",
+     "PotPlayerMini.exe"
+    ],
+    "product_names": [
+     "PotPlayer"
+    ],
+    "publisher_keywords": [
+     "Kakao",
+     "Daum"
+    ],
+    "bundle_ids": []
+   }
+  },
+  {
+   "id": "vlc",
+   "name": "VLC Media Player",
+   "aliases": [
+    "VLC",
+    "锥桶播放器"
+   ],
+   "category": "影音与图像",
+   "summary": "老牌跨平台开源多媒体播放器，无需额外安装解码包即可播放几乎所有音视频文件及 RTSP/M3U8 网络流",
+   "tags": [
+    "视频播放",
+    "网络串流播放",
+    "RTSP流预览",
+    "开源无广告",
+    "音频播放"
+   ],
+   "license_type": "开源免费",
+   "portable_available": true,
+   "homepage": "https://www.videolan.org/vlc/",
+   "download_url": "https://www.videolan.org/vlc/download-windows.html",
+   "match": {
+    "exe_names": [
+     "vlc.exe"
+    ],
+    "original_filenames": [
+     "vlc.exe"
+    ],
+    "product_names": [
+     "VLC media player"
+    ],
+    "publisher_keywords": [
+     "VideoLAN"
+    ],
+    "bundle_ids": []
+   }
+  },
+  {
+   "id": "mpv",
+   "name": "mpv",
+   "aliases": [
+    "极简画质播放器",
+    "mpv.net"
+   ],
+   "category": "影音与图像",
+   "summary": "极简无边框的高画质开源媒体播放器，凭借强大的 GPU 着色器缩放算法与脚本生态深受影音发烧友青睐",
+   "tags": [
+    "高画质播放",
+    "极简播放器",
+    "着色器渲染",
+    "动漫补帧",
+    "视频播放"
+   ],
+   "license_type": "开源免费",
+   "portable_available": true,
+   "homepage": "https://mpv.io/",
+   "download_url": "https://mpv.io/installation/",
+   "match": {
+    "exe_names": [
+     "mpv.exe",
+     "mpvnet.exe"
+    ],
+    "original_filenames": [
+     "mpv.exe",
+     "mpvnet.exe"
+    ],
+    "product_names": [
+     "mpv",
+     "mpv.net"
+    ],
+    "publisher_keywords": [],
+    "bundle_ids": []
+   }
+  },
+  {
+   "id": "foobar2000",
+   "name": "foobar2000",
+   "aliases": [
+    "fb2k",
+    "无损音乐播放器"
+   ],
+   "category": "影音与图像",
+   "summary": "模块化高度可定制的专业本地无损音频播放器，支持 FLAC/APE/WAV/DSD 播放、格式转换与曲库标签整理",
+   "tags": [
+    "无损音乐",
+    "本地音乐播放",
+    "音频格式转换",
+    "FLAC分轨",
+    "音乐标签"
+   ],
+   "license_type": "个人免费",
+   "portable_available": true,
+   "homepage": "https://www.foobar2000.org/",
+   "download_url": "https://www.foobar2000.org/download",
+   "match": {
+    "exe_names": [
+     "foobar2000.exe"
+    ],
+    "original_filenames": [
+     "foobar2000.exe"
+    ],
+    "product_names": [
+     "foobar2000"
+    ],
+    "publisher_keywords": [
+     "Peter Pawlowski"
+    ],
+    "bundle_ids": []
+   }
+  },
+  {
+   "id": "honeyview",
+   "name": "Honeyview / BandiView",
+   "aliases": [
+    "蜂蜜看图",
+    "BandiView",
+    "压缩包直接看图"
+   ],
+   "category": "影音与图像",
+   "summary": "毫秒级打开高清大图的轻量看图工具，支持不解压直接浏览 ZIP/RAR/7z 压缩包内的漫画与照片及查看 EXIF",
+   "tags": [
+    "极速看图",
+    "压缩包看漫画",
+    "EXIF信息",
+    "照片浏览",
+    "无广告看图"
+   ],
+   "license_type": "免费软件",
+   "portable_available": true,
+   "homepage": "https://www.bandisoft.com/bandiview/",
+   "download_url": "https://www.bandisoft.com/bandiview/",
+   "match": {
+    "exe_names": [
+     "Honeyview.exe",
+     "BandiView.exe"
+    ],
+    "original_filenames": [
+     "Honeyview.exe",
+     "BandiView.exe"
+    ],
+    "product_names": [
+     "Honeyview",
+     "BandiView"
+    ],
+    "publisher_keywords": [
+     "Bandisoft"
+    ],
+    "bundle_ids": []
+   }
+  },
+  {
+   "id": "imageglass",
+   "name": "ImageGlass",
+   "aliases": [
+    "开源现代看图",
+    "SVG/WebP看图"
+   ],
+   "category": "影音与图像",
+   "summary": "界面贴合 Windows 11 现代美学的开源图像查看器，支持 WebP、SVG、HEIC、PSD、GIF 等 80+ 种图片格式",
+   "tags": [
+    "看图软件",
+    "SVG预览",
+    "WebP查看",
+    "GIF逐帧查看",
+    "现代UI"
+   ],
+   "license_type": "开源免费",
+   "portable_available": true,
+   "homepage": "https://imageglass.org/",
+   "download_url": "https://imageglass.org/release",
+   "match": {
+    "exe_names": [
+     "ImageGlass.exe"
+    ],
+    "original_filenames": [
+     "ImageGlass.exe"
+    ],
+    "product_names": [
+     "ImageGlass"
+    ],
+    "publisher_keywords": [
+     "Duong Dieu Phap",
+     "ImageGlass"
+    ],
+    "bundle_ids": []
+   }
+  },
+  {
+   "id": "irfanview",
+   "name": "IrfanView",
+   "aliases": [
+    "闪电看图批量缩放",
+    "批量改图片尺寸"
+   ],
+   "category": "影音与图像",
+   "summary": "以极致启动速度著称的经典图像浏览与批量处理工具，支持批量转换格式、批量缩放裁剪与添加水印",
+   "tags": [
+    "极速看图",
+    "图片批量转换",
+    "批量改尺寸",
+    "图片压缩",
+    "扫描仪导入"
+   ],
+   "license_type": "个人免费",
+   "portable_available": true,
+   "homepage": "https://www.irfanview.com/",
+   "download_url": "https://www.irfanview.com/64bit.htm",
+   "match": {
+    "exe_names": [
+     "i_view64.exe",
+     "i_view32.exe"
+    ],
+    "original_filenames": [
+     "i_view64.exe",
+     "i_view32.exe"
+    ],
+    "product_names": [
+     "IrfanView"
+    ],
+    "publisher_keywords": [
+     "Irfan Skiljan"
+    ],
+    "bundle_ids": []
+   }
+  },
+  {
+   "id": "handbrake",
+   "name": "HandBrake",
+   "aliases": [
+    "开源视频压制",
+    "视频体积压缩转码"
+   ],
+   "category": "影音与图像",
+   "summary": "开源专业的视频转码与体积压制工具，支持 H.264/H.265/AV1 显卡硬件加速编码、批量压缩视频大小与内嵌字幕",
+   "tags": [
+    "视频压缩",
+    "格式转换",
+    "MP4转码",
+    "视频瘦身",
+    "字幕压制"
+   ],
+   "license_type": "开源免费",
+   "portable_available": true,
+   "homepage": "https://handbrake.fr/",
+   "download_url": "https://handbrake.fr/downloads.php",
+   "match": {
+    "exe_names": [
+     "HandBrake.exe"
+    ],
+    "original_filenames": [
+     "HandBrake.exe"
+    ],
+    "product_names": [
+     "HandBrake"
+    ],
+    "publisher_keywords": [
+     "HandBrake"
+    ],
+    "bundle_ids": []
+   }
+  },
+  {
+   "id": "ffmpeg",
+   "name": "FFmpeg",
+   "aliases": [
+    "音视频处理引擎",
+    "命令行转码"
+   ],
+   "category": "影音与图像",
+   "summary": "音视频工业界的开源全能处理基石，支持几乎所有音视频格式的转码、抽音轨、合并、流切片与滤镜处理",
+   "tags": [
+    "音视频转码",
+    "提取音频",
+    "视频合并",
+    "无损封装转换",
+    "命令行工具"
+   ],
+   "license_type": "开源免费",
+   "portable_available": true,
+   "homepage": "https://ffmpeg.org/",
+   "download_url": "https://ffmpeg.org/download.html",
+   "match": {
+    "exe_names": [
+     "ffmpeg.exe"
+    ],
+    "original_filenames": [
+     "ffmpeg.exe"
+    ],
+    "product_names": [
+     "FFmpeg"
+    ],
+    "publisher_keywords": [],
+    "bundle_ids": []
+   }
+  },
+  {
+   "id": "losslesscut",
+   "name": "LosslessCut",
+   "aliases": [
+    "无损裁剪视频",
+    "秒切视频不重编码"
+   ],
+   "category": "影音与图像",
+   "summary": "无需重新编码即可在数秒内完成超大视频掐头去尾、多段剪切拼接与音轨提取的开源无损剪辑神器",
+   "tags": [
+    "无损剪辑",
+    "秒切视频",
+    "视频裁剪",
+    "录屏去头尾",
+    "提取音轨"
+   ],
+   "license_type": "开源免费",
+   "portable_available": true,
+   "homepage": "https://github.com/mifi/lossless-cut",
+   "download_url": "https://github.com/mifi/lossless-cut/releases",
+   "match": {
+    "exe_names": [
+     "LosslessCut.exe"
+    ],
+    "original_filenames": [
+     "LosslessCut.exe"
+    ],
+    "product_names": [
+     "LosslessCut"
+    ],
+    "publisher_keywords": [
+     "Mikael Finstad",
+     "LosslessCut"
+    ],
+    "bundle_ids": []
+   }
+  },
+  {
+   "id": "gimp",
+   "name": "GIMP",
+   "aliases": [
+    "开源PS替代",
+    "图像修图合成"
+   ],
+   "category": "影音与图像",
+   "summary": "功能完备的跨平台开源图像编辑与合成软件，支持多图层蒙版、色彩曲线调整、修图抠图与 PSD 文件读写",
+   "tags": [
+    "图片编辑",
+    "抠图修图",
+    "图层合成",
+    "开源Photoshop",
+    "图像处理"
+   ],
+   "license_type": "开源免费",
+   "portable_available": true,
+   "homepage": "https://www.gimp.org/",
+   "download_url": "https://www.gimp.org/downloads/",
+   "match": {
+    "exe_names": [
+     "gimp-2.10.exe",
+     "gimp-3.0.exe",
+     "gimp.exe"
+    ],
+    "original_filenames": [
+     "gimp-2.10.exe",
+     "gimp.exe"
+    ],
+    "product_names": [
+     "GIMP",
+     "GNU Image Manipulation Program"
+    ],
+    "publisher_keywords": [
+     "GIMP",
+     "Spencer Kimball"
+    ],
+    "bundle_ids": []
+   }
+  },
+  {
+   "id": "paint-net",
+   "name": "Paint.NET",
+   "aliases": [
+    "增强版画图",
+    "轻量图层P图"
+   ],
+   "category": "影音与图像",
+   "summary": "介于系统画图与 Photoshop 之间的黄金平衡修图软件，秒开轻量却完整支持多图层、透明通道与实用滤镜",
+   "tags": [
+    "轻量修图",
+    "透明背景制作",
+    "图层编辑",
+    "画图增强",
+    "图片裁剪"
+   ],
+   "license_type": "个人免费",
+   "portable_available": true,
+   "homepage": "https://www.getpaint.net/",
+   "download_url": "https://www.getpaint.net/download.html",
+   "match": {
+    "exe_names": [
+     "paintdotnet.exe",
+     "PaintDotNet.exe"
+    ],
+    "original_filenames": [
+     "paintdotnet.exe"
+    ],
+    "product_names": [
+     "paint.net",
+     "Paint.NET"
+    ],
+    "publisher_keywords": [
+     "dotPDN",
+     "Rick Brewster"
+    ],
+    "bundle_ids": []
+   }
+  },
+  {
+   "id": "notepad-plus-plus",
+   "name": "Notepad++",
+   "aliases": [
+    "N++",
+    "记事本替代",
+    "大文本编辑器"
+   ],
+   "category": "文档与文本编辑",
+   "summary": "启动飞快的开源代码与纯文本编辑器，支持多标签、列块编辑、正则表达式替换、编码转换与 JSON 格式化插件",
+   "tags": [
+    "文本编辑",
+    "记事本替代",
+    "列编辑",
+    "编码转换乱码修复",
+    "正则查找替换"
+   ],
+   "license_type": "开源免费",
+   "portable_available": true,
+   "homepage": "https://notepad-plus-plus.org/",
+   "download_url": "https://notepad-plus-plus.org/downloads/",
+   "match": {
+    "exe_names": [
+     "notepad++.exe"
+    ],
+    "original_filenames": [
+     "notepad++.exe"
+    ],
+    "product_names": [
+     "Notepad++"
+    ],
+    "publisher_keywords": [
+     "Don Ho"
+    ],
+    "bundle_ids": []
+   }
+  },
+  {
+   "id": "vscode",
+   "name": "Visual Studio Code",
+   "aliases": [
+    "VS Code",
+    "VSCode",
+    "代码编辑器"
+   ],
+   "category": "文档与文本编辑",
+   "summary": "生态极其丰富的现代化轻量代码与文档编辑器，内置 Git 版本控制、终端与海量语言/Markdown 扩展",
+   "tags": [
+    "代码编辑",
+    "编程开发",
+    "Markdown编写",
+    "JSON对比",
+    "远程开发"
+   ],
+   "license_type": "个人免费",
+   "portable_available": true,
+   "homepage": "https://code.visualstudio.com/",
+   "download_url": "https://code.visualstudio.com/Download",
+   "match": {
+    "exe_names": [
+     "Code.exe"
+    ],
+    "original_filenames": [
+     "Code.exe"
+    ],
+    "product_names": [
+     "Microsoft Visual Studio Code",
+     "Visual Studio Code"
+    ],
+    "publisher_keywords": [
+     "Microsoft"
+    ],
+    "bundle_ids": []
+   }
+  },
+  {
+   "id": "sublime-text",
+   "name": "Sublime Text",
+   "aliases": [
+    "Sublime",
+    "超大日志文件秒开"
+   ],
+   "category": "文档与文本编辑",
+   "summary": "以极致丝滑响应与多光标编辑闻名的跨平台文本代码编辑器，打开百兆级日志与 CSV 文件依然流畅",
+   "tags": [
+    "高速文本编辑",
+    "大日志查看",
+    "多光标编辑",
+    "代码高亮",
+    "轻量编辑器"
+   ],
+   "license_type": "商业试用",
+   "portable_available": true,
+   "homepage": "https://www.sublimetext.com/",
+   "download_url": "https://www.sublimetext.com/download",
+   "match": {
+    "exe_names": [
+     "sublime_text.exe"
+    ],
+    "original_filenames": [
+     "sublime_text.exe"
+    ],
+    "product_names": [
+     "Sublime Text"
+    ],
+    "publisher_keywords": [
+     "Sublime HQ"
+    ],
+    "bundle_ids": []
+   }
+  },
+  {
+   "id": "typora",
+   "name": "Typora",
+   "aliases": [
+    "所见即所得Markdown",
+    "MD写作"
+   ],
+   "category": "文档与文本编辑",
+   "summary": "将源码与预览融为一体的沉浸式所见即所得 Markdown 写作编辑器，支持表格图形调整、流程图与一键导出 PDF",
+   "tags": [
+    "Markdown编辑",
+    "沉浸写作",
+    "文档转PDF",
+    "技术笔记",
+    "流程图排版"
+   ],
+   "license_type": "商业试用",
+   "portable_available": false,
+   "homepage": "https://typora.io/",
+   "download_url": "https://typora.io/#windows",
+   "match": {
+    "exe_names": [
+     "Typora.exe"
+    ],
+    "original_filenames": [
+     "Typora.exe"
+    ],
+    "product_names": [
+     "Typora"
+    ],
+    "publisher_keywords": [
+     "Typora",
+     "Abner Lee"
+    ],
+    "bundle_ids": []
+   }
+  },
+  {
+   "id": "obsidian",
+   "name": "Obsidian",
+   "aliases": [
+    "双链笔记",
+    "本地Markdown知识库"
+   ],
+   "category": "文档与文本编辑",
+   "summary": "数据完全保存在本地纯文本 Markdown 文件夹中的双链个人知识库，支持关系图谱、白板与离线插件生态",
+   "tags": [
+    "本地知识库",
+    "双链笔记",
+    "Markdown管理",
+    "离线笔记",
+    "个人维基"
+   ],
+   "license_type": "个人免费",
+   "portable_available": false,
+   "homepage": "https://obsidian.md/",
+   "download_url": "https://obsidian.md/download",
+   "match": {
+    "exe_names": [
+     "Obsidian.exe"
+    ],
+    "original_filenames": [
+     "Obsidian.exe"
+    ],
+    "product_names": [
+     "Obsidian"
+    ],
+    "publisher_keywords": [
+     "Obsidian",
+     "Dynalist"
+    ],
+    "bundle_ids": []
+   }
+  },
+  {
+   "id": "sumatrapdf",
+   "name": "SumatraPDF",
+   "aliases": [
+    "极速PDF阅读器",
+    "单文件PDF/EPUB阅读"
+   ],
+   "category": "文档与文本编辑",
+   "summary": "毫秒级冷启动的超轻量开源阅读器，几 MB 单文件即可流畅阅读 PDF、EPUB、MOBI、CHM、DjVu 与漫画格式",
+   "tags": [
+    "PDF阅读",
+    "极速秒开PDF",
+    "EPUB电子书阅读",
+    "单文件绿软",
+    "无后台驻留"
+   ],
+   "license_type": "开源免费",
+   "portable_available": true,
+   "homepage": "https://www.sumatrapdfreader.org/",
+   "download_url": "https://www.sumatrapdfreader.org/download-free-pdf-viewer",
+   "match": {
+    "exe_names": [
+     "SumatraPDF.exe"
+    ],
+    "original_filenames": [
+     "SumatraPDF.exe"
+    ],
+    "product_names": [
+     "SumatraPDF"
+    ],
+    "publisher_keywords": [
+     "Krzysztof Kowalczyk"
+    ],
+    "bundle_ids": []
+   }
+  },
+  {
+   "id": "pdf24-creator",
+   "name": "PDF24 Creator",
+   "aliases": [
+    "PDF24工具箱",
+    "完全免费离线PDF工具箱"
+   ],
+   "category": "文档与文本编辑",
+   "summary": "100% 本地离线运行的免费 PDF 全家桶工具箱，涵盖 PDF 合并拆分、压缩、转 Word/图片、加水印、OCR 与签名",
+   "tags": [
+    "PDF合并拆分",
+    "PDF转Word",
+    "离线PDF处理",
+    "PDF压缩",
+    "免费无水印"
+   ],
+   "license_type": "免费软件",
+   "portable_available": false,
+   "homepage": "https://tools.pdf24.org/zh/creator",
+   "download_url": "https://tools.pdf24.org/zh/creator",
+   "match": {
+    "exe_names": [
+     "pdf24-Launcher.exe",
+     "pdf24-DocTool.exe",
+     "pdf24-Creator.exe"
+    ],
+    "original_filenames": [
+     "pdf24-Launcher.exe"
+    ],
+    "product_names": [
+     "PDF24 Creator",
+     "PDF24"
+    ],
+    "publisher_keywords": [
+     "geek software",
+     "PDF24"
+    ],
+    "bundle_ids": []
+   }
+  },
+  {
+   "id": "calibre",
+   "name": "Calibre",
+   "aliases": [
+    "电子书管理转换",
+    "EPUB/MOBI互转"
+   ],
+   "category": "文档与文本编辑",
+   "summary": "全功能的开源电子书图书馆管理、阅读与格式转换中心，支持 EPUB/MOBI/AZW3/PDF 互转及元数据封面整理",
+   "tags": [
+    "电子书管理",
+    "EPUB转换",
+    "Kindle格式转换",
+    "电子书阅读",
+    "书库整理"
+   ],
+   "license_type": "开源免费",
+   "portable_available": true,
+   "homepage": "https://calibre-ebook.com/",
+   "download_url": "https://calibre-ebook.com/download_windows",
+   "match": {
+    "exe_names": [
+     "calibre.exe",
+     "calibre-portable.exe"
+    ],
+    "original_filenames": [
+     "calibre.exe"
+    ],
+    "product_names": [
+     "calibre"
+    ],
+    "publisher_keywords": [
+     "Kovid Goyal"
+    ],
+    "bundle_ids": []
+   }
+  },
+  {
+   "id": "pandoc",
+   "name": "Pandoc",
+   "aliases": [
+    "文档格式瑞士军刀",
+    "MD与Word互转"
+   ],
+   "category": "文档与文本编辑",
+   "summary": "文档标记语言转换领域的开源瑞士军刀，可在 Markdown、Word(.docx)、HTML、LaTeX、EPUB 等数十种格式间精准互转",
+   "tags": [
+    "文档格式转换",
+    "Markdown转Word",
+    "Word转MD",
+    "学术排版转换",
+    "命令行批量转换"
+   ],
+   "license_type": "开源免费",
+   "portable_available": true,
+   "homepage": "https://pandoc.org/",
+   "download_url": "https://pandoc.org/installing.html",
+   "match": {
+    "exe_names": [
+     "pandoc.exe"
+    ],
+    "original_filenames": [
+     "pandoc.exe"
+    ],
+    "product_names": [
+     "pandoc"
+    ],
+    "publisher_keywords": [],
+    "bundle_ids": []
+   }
+  },
+  {
+   "id": "winmerge",
+   "name": "WinMerge",
+   "aliases": [
+    "文件差异对比",
+    "文件夹比较合并"
+   ],
+   "category": "文档与文本编辑",
+   "summary": "直观高亮比对两个文本文件、表格或整个文件夹目录差异并支持逐块合并的 Windows 开源对比工具",
+   "tags": [
+    "文件对比",
+    "代码差异比较",
+    "文件夹比对",
+    "冲突合并",
+    "配置核对"
+   ],
+   "license_type": "开源免费",
+   "portable_available": true,
+   "homepage": "https://winmerge.org/",
+   "download_url": "https://winmerge.org/downloads/",
+   "match": {
+    "exe_names": [
+     "WinMergeU.exe"
+    ],
+    "original_filenames": [
+     "WinMergeU.exe"
+    ],
+    "product_names": [
+     "WinMerge"
+    ],
+    "publisher_keywords": [
+     "Thingamahoochie",
+     "WinMerge"
+    ],
+    "bundle_ids": []
+   }
+  },
+  {
+   "id": "powertoys",
+   "name": "Microsoft PowerToys",
+   "aliases": [
+    "微软官方效率百宝箱",
+    "窗口分屏置顶取色"
+   ],
+   "category": "系统增强与桌面效率",
+   "summary": "微软官方开源的 Windows 系统增强工具集，内置窗口置顶、FancyZones 分屏、全局取色器、文件占用解锁与键盘映射",
+   "tags": [
+    "微软工具箱",
+    "窗口置顶",
+    "屏幕分屏",
+    "解除文件占用",
+    "快捷键改键"
+   ],
+   "license_type": "开源免费",
+   "portable_available": false,
+   "homepage": "https://github.com/microsoft/PowerToys",
+   "download_url": "https://github.com/microsoft/PowerToys/releases",
+   "match": {
+    "exe_names": [
+     "PowerToys.exe"
+    ],
+    "original_filenames": [
+     "PowerToys.exe"
+    ],
+    "product_names": [
+     "PowerToys"
+    ],
+    "publisher_keywords": [
+     "Microsoft"
+    ],
+    "bundle_ids": []
+   }
+  },
+  {
+   "id": "trafficmonitor",
+   "name": "TrafficMonitor",
+   "aliases": [
+    "任务栏网速监控",
+    "CPU温度悬浮窗"
+   ],
+   "category": "系统增强与桌面效率",
+   "summary": "小巧精致的任务栏嵌入与桌面悬浮监控工具，实时显示上下行网速、CPU/内存占用率及硬件温度",
+   "tags": [
+    "任务栏网速",
+    "实时网速显示",
+    "CPU内存监控",
+    "温度显示",
+    "单文件夹便携"
+   ],
+   "license_type": "开源免费",
+   "portable_available": true,
+   "homepage": "https://github.com/zhongyang219/TrafficMonitor",
+   "download_url": "https://github.com/zhongyang219/TrafficMonitor/releases",
+   "match": {
+    "exe_names": [
+     "TrafficMonitor.exe"
+    ],
+    "original_filenames": [
+     "TrafficMonitor.exe"
+    ],
+    "product_names": [
+     "TrafficMonitor"
+    ],
+    "publisher_keywords": [
+     "zhongyang219"
+    ],
+    "bundle_ids": []
+   }
+  },
+  {
+   "id": "translucenttb",
+   "name": "TranslucentTB",
+   "aliases": [
+    "透明任务栏",
+    "任务栏毛玻璃美化"
+   ],
+   "category": "系统增强与桌面效率",
+   "summary": "仅占用数 MB 内存的开源任务栏透明美化小工具，支持全透明、亚克力毛玻璃及窗口最大化时动态切换样式",
+   "tags": [
+    "任务栏透明",
+    "桌面美化",
+    "毛玻璃效果",
+    "Win11美化",
+    "极低内存"
+   ],
+   "license_type": "开源免费",
+   "portable_available": true,
+   "homepage": "https://github.com/TranslucentTB/TranslucentTB",
+   "download_url": "https://github.com/TranslucentTB/TranslucentTB/releases",
+   "match": {
+    "exe_names": [
+     "TranslucentTB.exe"
+    ],
+    "original_filenames": [
+     "TranslucentTB.exe"
+    ],
+    "product_names": [
+     "TranslucentTB"
+    ],
+    "publisher_keywords": [
+     "TranslucentTB",
+     "Charles Milette"
+    ],
+    "bundle_ids": []
+   }
+  },
+  {
+   "id": "startallback",
+   "name": "StartAllBack",
+   "aliases": [
+    "Win11经典开始菜单",
+    "恢复经典右键与任务栏"
+   ],
+   "category": "系统增强与桌面效率",
+   "summary": "专为 Windows 11 设计的系统界面定制工具，可一键恢复经典开始菜单、任务栏不合并图标与流畅经典右键菜单",
+   "tags": [
+    "Win11开始菜单",
+    "经典右键菜单",
+    "任务栏增强",
+    "资源管理器精简",
+    "系统定制"
+   ],
+   "license_type": "商业试用",
+   "portable_available": false,
+   "homepage": "https://www.startallback.com/",
+   "download_url": "https://www.startallback.com/",
+   "match": {
+    "exe_names": [
+     "StartAllBackCfg.exe"
+    ],
+    "original_filenames": [
+     "StartAllBackCfg.exe"
+    ],
+    "product_names": [
+     "StartAllBack"
+    ],
+    "publisher_keywords": [
+     "StartIsBack"
+    ],
+    "bundle_ids": []
+   }
+  },
+  {
+   "id": "eartrumpet",
+   "name": "EarTrumpet",
+   "aliases": [
+    "独立应用音量控制",
+    "音频设备快速切换"
+   ],
+   "category": "系统增强与桌面效率",
+   "summary": "弥补系统原生音量面板短板的音量混音器，可在任务栏直接单独调节每个软件的音量或一键切换耳机/音箱输出",
+   "tags": [
+    "单独软件调音量",
+    "耳机音箱切换",
+    "音量混音器",
+    "音频分流",
+    "任务栏增强"
+   ],
+   "license_type": "开源免费",
+   "portable_available": false,
+   "homepage": "https://eartrumpet.app/",
+   "download_url": "https://github.com/File-New-Project/EarTrumpet/releases",
+   "match": {
+    "exe_names": [
+     "EarTrumpet.exe"
+    ],
+    "original_filenames": [
+     "EarTrumpet.exe"
+    ],
+    "product_names": [
+     "EarTrumpet"
+    ],
+    "publisher_keywords": [
+     "File-New-Project"
+    ],
+    "bundle_ids": []
+   }
+  },
+  {
+   "id": "twinkle-tray",
+   "name": "Twinkle Tray",
+   "aliases": [
+    "外接显示器亮度调节",
+    "台式机屏幕调亮度"
+   ],
+   "category": "系统增强与桌面效率",
+   "summary": "通过 DDC/CI 协议在系统托盘直接滑动或用快捷键调节台式机外接显示器硬件亮度的开源护眼工具",
+   "tags": [
+    "外接显示器调亮度",
+    "台式机屏幕亮度",
+    "多屏亮度同步",
+    "定时暗屏",
+    "快捷键调光"
+   ],
+   "license_type": "开源免费",
+   "portable_available": true,
+   "homepage": "https://twinkletray.com/",
+   "download_url": "https://twinkletray.com/",
+   "match": {
+    "exe_names": [
+     "Twinkle Tray.exe"
+    ],
+    "original_filenames": [
+     "Twinkle Tray.exe"
+    ],
+    "product_names": [
+     "Twinkle Tray"
+    ],
+    "publisher_keywords": [
+     "xanderfrangos",
+     "Twinkle Tray"
+    ],
+    "bundle_ids": []
+   }
+  },
+  {
+   "id": "autohotkey",
+   "name": "AutoHotkey",
+   "aliases": [
+    "AHK",
+    "全局热键自动化脚本"
+   ],
+   "category": "系统增强与桌面效率",
+   "summary": "Windows 平台最灵活的开源键盘鼠标热键重映射与桌面自动化脚本引擎，几行代码即可定制专属快捷操作",
+   "tags": [
+    "快捷键自动化",
+    "按键映射",
+    "鼠标连点脚本",
+    "文本自动展开",
+    "窗口控制"
+   ],
+   "license_type": "开源免费",
+   "portable_available": true,
+   "homepage": "https://www.autohotkey.com/",
+   "download_url": "https://www.autohotkey.com/",
+   "match": {
+    "exe_names": [
+     "AutoHotkey64.exe",
+     "AutoHotkeyU64.exe",
+     "AutoHotkeyUX.exe",
+     "AutoHotkey.exe"
+    ],
+    "original_filenames": [
+     "AutoHotkey.exe",
+     "AutoHotkey64.exe"
+    ],
+    "product_names": [
+     "AutoHotkey"
+    ],
+    "publisher_keywords": [
+     "AutoHotkey",
+     "Steve Gray",
+     "Chris Mallett"
+    ],
+    "bundle_ids": []
+   }
+  },
+  {
+   "id": "utools",
+   "name": "uTools",
+   "aliases": [
+    "Alt+Space呼出效率启动器",
+    "插件工具箱"
+   ],
+   "category": "系统增强与桌面效率",
+   "summary": "按下快捷键即刻呼出的新一代桌面效率工具入口，支持程序秒启动、计算器及丰富的离线编码/翻译/小工具插件",
+   "tags": [
+    "快捷启动器",
+    "桌面效率面板",
+    "Alt加空格",
+    "开发小工具集",
+    "快速呼出"
+   ],
+   "license_type": "免费增值",
+   "portable_available": false,
+   "homepage": "https://www.u-tools.cn/",
+   "download_url": "https://www.u-tools.cn/",
+   "match": {
+    "exe_names": [
+     "uTools.exe"
+    ],
+    "original_filenames": [
+     "uTools.exe"
+    ],
+    "product_names": [
+     "uTools"
+    ],
+    "publisher_keywords": [
+     "uTools",
+     "Yuanli"
+    ],
+    "bundle_ids": []
+   }
+  },
+  {
+   "id": "flow-launcher",
+   "name": "Flow Launcher",
+   "aliases": [
+    "开源快速启动器",
+    "Wox继任者"
+   ],
+   "category": "系统增强与桌面效率",
+   "summary": "完全开源纯本地驱动的键盘快捷启动与搜索中心，原生联动 Everything 秒搜文件、算术计算、系统命令与书签",
+   "tags": [
+    "快速启动器",
+    "开源Spotlight",
+    "键盘启动软件",
+    "联动Everything",
+    "效率搜索"
+   ],
+   "license_type": "开源免费",
+   "portable_available": true,
+   "homepage": "https://www.flowlauncher.com/",
+   "download_url": "https://www.flowlauncher.com/",
+   "match": {
+    "exe_names": [
+     "Flow.Launcher.exe"
+    ],
+    "original_filenames": [
+     "Flow.Launcher.exe"
+    ],
+    "product_names": [
+     "Flow Launcher",
+     "Flow.Launcher"
+    ],
+    "publisher_keywords": [
+     "Flow-Launcher"
+    ],
+    "bundle_ids": []
+   }
+  },
+  {
+   "id": "keepassxc",
+   "name": "KeePassXC",
+   "aliases": [
+    "纯离线密码管理器",
+    "本地加密密码库"
+   ],
+   "category": "系统增强与桌面效率",
+   "summary": "100% 纯本地加密存储密码数据库的开源跨平台密码保险箱，支持强密码生成、TOTP 二步验证码与自动填充",
+   "tags": [
+    "离线密码管理",
+    "密码保险箱",
+    "TOTP验证码",
+    "高强度密码生成",
+    "零云端泄漏风险"
+   ],
+   "license_type": "开源免费",
+   "portable_available": true,
+   "homepage": "https://keepassxc.org/",
+   "download_url": "https://keepassxc.org/download/#windows",
+   "match": {
+    "exe_names": [
+     "KeePassXC.exe"
+    ],
+    "original_filenames": [
+     "KeePassXC.exe"
+    ],
+    "product_names": [
+     "KeePassXC"
+    ],
+    "publisher_keywords": [
+     "KeePassXC"
+    ],
+    "bundle_ids": []
+   }
+  },
+  {
+   "id": "bitwarden",
+   "name": "Bitwarden",
+   "aliases": [
+    "开源多端密码同步",
+    "自建密码库"
+   ],
+   "category": "系统增强与桌面效率",
+   "summary": "通过端到端加密实现电脑与手机跨设备安全同步的开源密码管理器，支持官方服务或自托管 Vaultwarden",
+   "tags": [
+    "密码管理器",
+    "跨端密码同步",
+    "自动填表",
+    "开源安全",
+    "通行密钥"
+   ],
+   "license_type": "开源免费",
+   "portable_available": true,
+   "homepage": "https://bitwarden.com/",
+   "download_url": "https://bitwarden.com/download/",
+   "match": {
+    "exe_names": [
+     "Bitwarden.exe"
+    ],
+    "original_filenames": [
+     "Bitwarden.exe"
+    ],
+    "product_names": [
+     "Bitwarden"
+    ],
+    "publisher_keywords": [
+     "Bitwarden"
+    ],
+    "bundle_ids": []
+   }
+  },
+  {
+   "id": "context-menu-manager",
+   "name": "ContextMenuManager",
+   "aliases": [
+    "右键菜单管理清理",
+    "删多余右键菜单"
+   ],
+   "category": "系统增强与桌面效率",
+   "summary": "纯粹干净的开源 Windows 右键菜单管理器，一键开关或清理各类软件塞进文件/桌面右键菜单的冗余条目",
+   "tags": [
+    "右键菜单清理",
+    "新建菜单管理",
+    "发送到菜单整理",
+    "单文件绿软",
+    "系统清爽"
+   ],
+   "license_type": "开源免费",
+   "portable_available": true,
+   "homepage": "https://github.com/BluePointLilac/ContextMenuManager",
+   "download_url": "https://github.com/BluePointLilac/ContextMenuManager/releases",
+   "match": {
+    "exe_names": [
+     "ContextMenuManager.exe"
+    ],
+    "original_filenames": [
+     "ContextMenuManager.exe"
+    ],
+    "product_names": [
+     "ContextMenuManager"
+    ],
+    "publisher_keywords": [
+     "BluePointLilac"
+    ],
+    "bundle_ids": []
+   }
+  },
+  {
+   "id": "rufus",
+   "name": "Rufus",
+   "aliases": [
+    "U盘系统启动盘制作",
+    "ISO写U盘"
+   ],
+   "category": "硬件检测与启动盘",
+   "summary": "仅 1 MB 左右的单文件高速系统启动 U 盘制作神器，支持一键绕过 Win11 TPM/联网账号限制写入官方 ISO",
+   "tags": [
+    "制作启动U盘",
+    "重装系统",
+    "ISO烧录U盘",
+    "Win11安装盘",
+    "单文件绿软"
+   ],
+   "license_type": "开源免费",
+   "portable_available": true,
+   "homepage": "https://rufus.ie/zh/",
+   "download_url": "https://rufus.ie/zh/#download",
+   "match": {
+    "exe_names": [
+     "rufus.exe"
+    ],
+    "original_filenames": [
+     "rufus.exe"
+    ],
+    "product_names": [
+     "Rufus"
+    ],
+    "publisher_keywords": [
+     "Akeo",
+     "Pete Batard"
+    ],
+    "bundle_ids": []
+   }
+  },
+  {
+   "id": "ventoy",
+   "name": "Ventoy",
+   "aliases": [
+    "多系统合盘启动U盘",
+    "直接拷ISO启动"
+   ],
+   "category": "硬件检测与启动盘",
+   "summary": "无需反复格式化 U 盘的新一代开源多系统启动工具，一次安装后直接把多个 Win/Linux/PE 的 ISO 拷入 U 盘即可引导菜单选择",
+   "tags": [
+    "多合一启动U盘",
+    "重装系统",
+    "PE维护盘",
+    "免格式化写镜像",
+    "装机必备"
+   ],
+   "license_type": "开源免费",
+   "portable_available": true,
+   "homepage": "https://www.ventoy.net/cn/",
+   "download_url": "https://www.ventoy.net/cn/download.html",
+   "match": {
+    "exe_names": [
+     "Ventoy2Disk.exe",
+     "Ventoy2Disk_X64.exe"
+    ],
+    "original_filenames": [
+     "Ventoy2Disk.exe"
+    ],
+    "product_names": [
+     "Ventoy2Disk",
+     "Ventoy"
+    ],
+    "publisher_keywords": [
+     "longpanda",
+     "Ventoy"
+    ],
+    "bundle_ids": []
+   }
+  },
+  {
+   "id": "diskgenius",
+   "name": "DiskGenius",
+   "aliases": [
+    "DG分区工具",
+    "数据恢复系统迁移"
+   ],
+   "category": "硬件检测与启动盘",
+   "summary": "装机运维必备的磁盘分区管理与数据恢复利器，支持无损调整分区大小、GUID/MBR 转换、坏道检测与系统热迁移",
+   "tags": [
+    "磁盘分区",
+    "无损扩容C盘",
+    "误删数据恢复",
+    "系统迁移SSD",
+    "坏道检测"
+   ],
+   "license_type": "免费增值",
+   "portable_available": true,
+   "homepage": "https://www.diskgenius.cn/",
+   "download_url": "https://www.diskgenius.cn/download.php",
+   "match": {
+    "exe_names": [
+     "DiskGenius.exe"
+    ],
+    "original_filenames": [
+     "DiskGenius.exe"
+    ],
+    "product_names": [
+     "DiskGenius"
+    ],
+    "publisher_keywords": [
+     "Eassos",
+     "易数"
+    ],
+    "bundle_ids": []
+   }
+  },
+  {
+   "id": "crystaldiskinfo",
+   "name": "CrystalDiskInfo",
+   "aliases": [
+    "CDI",
+    "硬盘健康度通电时间查询"
+   ],
+   "category": "硬件检测与启动盘",
+   "summary": "开源直观的机械与固态硬盘 S.M.A.R.T 健康监测工具，一眼查看硬盘健康百分比、温度、通电次数与总写入量",
+   "tags": [
+    "硬盘健康检测",
+    "查硬盘通电时间",
+    "SSD寿命查询",
+    "硬盘温度报警",
+    "验机工具"
+   ],
+   "license_type": "开源免费",
+   "portable_available": true,
+   "homepage": "https://crystalmark.info/en/software/crystaldiskinfo/",
+   "download_url": "https://crystalmark.info/en/download/#CrystalDiskInfo",
+   "match": {
+    "exe_names": [
+     "DiskInfo64.exe",
+     "DiskInfo32.exe",
+     "DiskInfoA64.exe"
+    ],
+    "original_filenames": [
+     "DiskInfo64.exe",
+     "DiskInfo32.exe"
+    ],
+    "product_names": [
+     "CrystalDiskInfo"
+    ],
+    "publisher_keywords": [
+     "Crystal Dew World",
+     "hiyohiyo"
+    ],
+    "bundle_ids": []
+   }
+  },
+  {
+   "id": "crystaldiskmark",
+   "name": "CrystalDiskMark",
+   "aliases": [
+    "CDM",
+    "固态硬盘读写测速"
+   ],
+   "category": "硬件检测与启动盘",
+   "summary": "全球通用的开源硬盘与 U 盘读写速度基准测试工具，精准测量顺序读写与 4K 随机读写性能表现",
+   "tags": [
+    "硬盘测速",
+    "SSD跑分",
+    "U盘读写速度测试",
+    "4K随机读写",
+    "新盘验机"
+   ],
+   "license_type": "开源免费",
+   "portable_available": true,
+   "homepage": "https://crystalmark.info/en/software/crystaldiskmark/",
+   "download_url": "https://crystalmark.info/en/download/#CrystalDiskMark",
+   "match": {
+    "exe_names": [
+     "DiskMark64.exe",
+     "DiskMark32.exe",
+     "DiskMarkA64.exe"
+    ],
+    "original_filenames": [
+     "DiskMark64.exe",
+     "DiskMark32.exe"
+    ],
+    "product_names": [
+     "CrystalDiskMark"
+    ],
+    "publisher_keywords": [
+     "Crystal Dew World",
+     "hiyohiyo"
+    ],
+    "bundle_ids": []
+   }
+  },
+  {
+   "id": "cpu-z",
+   "name": "CPU-Z",
+   "aliases": [
+    "处理器内存主板参数检测"
+   ],
+   "category": "硬件检测与启动盘",
+   "summary": "权威轻量的 CPU、主板 BIOS 与内存频率时序参数识别工具，内置单核/多核快速基准性能对比测试",
+   "tags": [
+    "CPU参数查看",
+    "查看内存频率双通道",
+    "主板型号查询",
+    "CPU跑分",
+    "装机验机"
+   ],
+   "license_type": "个人免费",
+   "portable_available": true,
+   "homepage": "https://www.cpuid.com/softwares/cpu-z.html",
+   "download_url": "https://www.cpuid.com/softwares/cpu-z.html",
+   "match": {
+    "exe_names": [
+     "cpuz.exe",
+     "cpuz_x64.exe",
+     "cpuz_x32.exe"
+    ],
+    "original_filenames": [
+     "cpuz.exe"
+    ],
+    "product_names": [
+     "CPUID CPU-Z",
+     "CPU-Z"
+    ],
+    "publisher_keywords": [
+     "CPUID"
+    ],
+    "bundle_ids": []
+   }
+  },
+  {
+   "id": "gpu-z",
+   "name": "TechPowerUp GPU-Z",
+   "aliases": [
+    "GPU-Z",
+    "显卡参数体质传感器检测"
+   ],
+   "category": "硬件检测与启动盘",
+   "summary": "单文件专业的显卡规格验真与实时传感器监控工具，精确显示 GPU 核心、显存颗粒品牌、PCIe 通道及功耗温度",
+   "tags": [
+    "显卡检测",
+    "查看显存品牌",
+    "显卡温度功耗",
+    "显卡验真防假卡",
+    "单文件绿软"
+   ],
+   "license_type": "个人免费",
+   "portable_available": true,
+   "homepage": "https://www.techpowerup.com/gpuz/",
+   "download_url": "https://www.techpowerup.com/download/techpowerup-gpu-z/",
+   "match": {
+    "exe_names": [
+     "GPU-Z.exe"
+    ],
+    "original_filenames": [
+     "GPU-Z.exe"
+    ],
+    "product_names": [
+     "TechPowerUp GPU-Z",
+     "GPU-Z"
+    ],
+    "publisher_keywords": [
+     "TechPowerUp"
+    ],
+    "bundle_ids": []
+   }
+  },
+  {
+   "id": "hwinfo",
+   "name": "HWiNFO",
+   "aliases": [
+    "HWiNFO64",
+    "全套硬件传感器监控"
+   ],
+   "category": "硬件检测与启动盘",
+   "summary": "深度详尽的整机硬件规格清点与毫秒级传感器监控工具，可追踪温度墙、功耗墙降频与电压波动极值",
+   "tags": [
+    "全机传感器监控",
+    "烤机温度电压监控",
+    "查屏幕面板型号",
+    "降频排查",
+    "硬件详情"
+   ],
+   "license_type": "个人免费",
+   "portable_available": true,
+   "homepage": "https://www.hwinfo.com/",
+   "download_url": "https://www.hwinfo.com/download/",
+   "match": {
+    "exe_names": [
+     "HWiNFO64.exe",
+     "HWiNFO32.exe"
+    ],
+    "original_filenames": [
+     "HWiNFO64.exe",
+     "HWiNFO32.exe"
+    ],
+    "product_names": [
+     "HWiNFO64",
+     "HWiNFO"
+    ],
+    "publisher_keywords": [
+     "REALiX",
+     "Martin Malik"
+    ],
+    "bundle_ids": []
+   }
+  },
+  {
+   "id": "aida64",
+   "name": "AIDA64 Extreme",
+   "aliases": [
+    "AIDA64",
+    "FPU单烤双烤内存延迟测试"
+   ],
+   "category": "硬件检测与启动盘",
+   "summary": "全方位的整机软硬件信息诊断与稳定性压力测试套件，广泛用于系统 FPU 散热烤机与内存读写延迟跑分",
+   "tags": [
+    "散热烤机测试",
+    "内存带宽延迟测试",
+    "整机配置检测",
+    "副屏监控面板",
+    "稳定性测试"
+   ],
+   "license_type": "商业试用",
+   "portable_available": true,
+   "homepage": "https://www.aida64.com/",
+   "download_url": "https://www.aida64.com/downloads",
+   "match": {
+    "exe_names": [
+     "aida64.exe"
+    ],
+    "original_filenames": [
+     "aida64.exe"
+    ],
+    "product_names": [
+     "AIDA64"
+    ],
+    "publisher_keywords": [
+     "FinalWire"
+    ],
+    "bundle_ids": []
+   }
+  },
+  {
+   "id": "memtest64",
+   "name": "TechPowerUp MemTest64",
+   "aliases": [
+    "内存稳定性报错检测",
+    "超频测内存"
+   ],
+   "category": "硬件检测与启动盘",
+   "summary": "无需重启进 BIOS，直接在 Windows 桌面环境下检测内存条虚焊、蓝屏隐患与超频稳定性的单文件测试工具",
+   "tags": [
+    "内存坏块检测",
+    "蓝屏死机排查",
+    "内存超频稳定性",
+    "单文件绿软",
+    "硬件排障"
+   ],
+   "license_type": "个人免费",
+   "portable_available": true,
+   "homepage": "https://www.techpowerup.com/memtest64/",
+   "download_url": "https://www.techpowerup.com/download/techpowerup-memtest64/",
+   "match": {
+    "exe_names": [
+     "MemTest64.exe"
+    ],
+    "original_filenames": [
+     "MemTest64.exe"
+    ],
+    "product_names": [
+     "TechPowerUp MemTest64",
+     "MemTest64"
+    ],
+    "publisher_keywords": [
+     "TechPowerUp"
+    ],
+    "bundle_ids": []
+   }
+  },
+  {
+   "id": "msi-afterburner",
+   "name": "MSI Afterburner",
+   "aliases": [
+    "微星小飞机",
+    "游戏帧率OSD监控显卡超频"
+   ],
+   "category": "硬件检测与启动盘",
+   "summary": "跨品牌通用的显卡风扇温控曲线自定义、降压超频及游戏内实时帧率/温度 OSD 屏幕叠加显示神器",
+   "tags": [
+    "微星小飞机",
+    "游戏帧率显示",
+    "显卡风扇调速",
+    "显卡降压超频",
+    "OSD监控"
+   ],
+   "license_type": "个人免费",
+   "portable_available": false,
+   "homepage": "https://www.msi.com/Landing/afterburner/graphics-cards",
+   "download_url": "https://www.msi.com/Landing/afterburner/graphics-cards",
+   "match": {
+    "exe_names": [
+     "MSIAfterburner.exe"
+    ],
+    "original_filenames": [
+     "MSIAfterburner.exe"
+    ],
+    "product_names": [
+     "MSI Afterburner"
+    ],
+    "publisher_keywords": [
+     "MSI",
+     "Micro-Star",
+     "Unwinder"
+    ],
+    "bundle_ids": []
+   }
+  },
+  {
+   "id": "process-explorer",
+   "name": "Process Explorer",
+   "aliases": [
+    "微软增强版任务管理器",
+    "查文件句柄DLL占用"
+   ],
+   "category": "进程诊断与网络工具",
+   "summary": "微软 Sysinternals 官方出品的超强任务管理器替代品，以进程树展示父子关系，并能秒查哪个进程占用了无法删除的文件",
+   "tags": [
+    "高级任务管理器",
+    "查文件被谁占用",
+    "进程树分析",
+    "DLL句柄排查",
+    "弹窗定位"
+   ],
+   "license_type": "免费软件",
+   "portable_available": true,
+   "homepage": "https://learn.microsoft.com/zh-cn/sysinternals/downloads/process-explorer",
+   "download_url": "https://download.sysinternals.com/files/ProcessExplorer.zip",
+   "match": {
+    "exe_names": [
+     "procexp64.exe",
+     "procexp.exe"
+    ],
+    "original_filenames": [
+     "procexp.exe"
+    ],
+    "product_names": [
+     "Sysinternals Process Explorer",
+     "Process Explorer"
+    ],
+    "publisher_keywords": [
+     "Sysinternals",
+     "Microsoft"
+    ],
+    "bundle_ids": []
+   }
+  },
+  {
+   "id": "process-monitor",
+   "name": "Process Monitor",
+   "aliases": [
+    "Procmon",
+    "进程文件注册表行为抓包"
+   ],
+   "category": "进程诊断与网络工具",
+   "summary": "实时捕获并过滤系统中任意进程对文件系统、注册表及网络的全部读写调用明细，排查软件闪退与垃圾路径终极利器",
+   "tags": [
+    "进程行为监控",
+    "查软件写哪里了",
+    "注册表读写追踪",
+    "软件报错排查",
+    "单文件诊断"
+   ],
+   "license_type": "免费软件",
+   "portable_available": true,
+   "homepage": "https://learn.microsoft.com/zh-cn/sysinternals/downloads/procmon",
+   "download_url": "https://download.sysinternals.com/files/ProcessMonitor.zip",
+   "match": {
+    "exe_names": [
+     "Procmon64.exe",
+     "Procmon.exe"
+    ],
+    "original_filenames": [
+     "Procmon.exe"
+    ],
+    "product_names": [
+     "Sysinternals Process Monitor",
+     "Process Monitor"
+    ],
+    "publisher_keywords": [
+     "Sysinternals",
+     "Microsoft"
+    ],
+    "bundle_ids": []
+   }
+  },
+  {
+   "id": "autoruns",
+   "name": "Autoruns",
+   "aliases": [
+    "全量开机自启管理",
+    "计划任务服务驱动自启排查"
+   ],
+   "category": "进程诊断与网络工具",
+   "summary": "Windows 最透彻的开机自启动项检查器，把注册表、计划任务、系统服务、浏览器插件与内核驱动自启点一网打尽",
+   "tags": [
+    "开机启动项管理",
+    "禁用后台服务",
+    "计划任务排查",
+    "木马自启查杀",
+    "微软官方工具"
+   ],
+   "license_type": "免费软件",
+   "portable_available": true,
+   "homepage": "https://learn.microsoft.com/zh-cn/sysinternals/downloads/autoruns",
+   "download_url": "https://download.sysinternals.com/files/Autoruns.zip",
+   "match": {
+    "exe_names": [
+     "Autoruns64.exe",
+     "Autoruns.exe"
+    ],
+    "original_filenames": [
+     "Autoruns.exe"
+    ],
+    "product_names": [
+     "Sysinternals Autoruns",
+     "Autoruns"
+    ],
+    "publisher_keywords": [
+     "Sysinternals",
+     "Microsoft"
+    ],
+    "bundle_ids": []
+   }
+  },
+  {
+   "id": "sysinternals-tcpview",
+   "name": "Sysinternals TCPView",
+   "aliases": [
+    "Sysinternals Suite",
+    "端口占用连接实时查看"
+   ],
+   "category": "进程诊断与网络工具",
+   "summary": "Sysinternals 套件中的可视化端口与网络连接监控器，实时列出本机所有 TCP/UDP 监听端口、远端 IP 与所属进程",
+   "tags": [
+    "查看端口占用",
+    "程序联网监控",
+    "关闭异常连接",
+    "TCP连接查看",
+    "Sysinternals套件"
+   ],
+   "license_type": "免费软件",
+   "portable_available": true,
+   "homepage": "https://learn.microsoft.com/zh-cn/sysinternals/downloads/sysinternals-suite",
+   "download_url": "https://download.sysinternals.com/files/SysinternalsSuite.zip",
+   "match": {
+    "exe_names": [
+     "tcpview64.exe",
+     "tcpview.exe"
+    ],
+    "original_filenames": [
+     "tcpview.exe"
+    ],
+    "product_names": [
+     "Sysinternals TCPView",
+     "TCPView"
+    ],
+    "publisher_keywords": [
+     "Sysinternals",
+     "Microsoft"
+    ],
+    "bundle_ids": []
+   }
+  },
+  {
+   "id": "system-informer",
+   "name": "System Informer",
+   "aliases": [
+    "Process Hacker",
+    "开源系统进程深度监控"
+   ],
+   "category": "进程诊断与网络工具",
+   "summary": "原名 Process Hacker 的开源深度系统资源监控与调试工具，直观呈现进程磁盘/网络吞吐、线程栈、服务及显存占用",
+   "tags": [
+    "开源任务管理器",
+    "查进程联网读写",
+    "强杀顽固进程",
+    "服务管理",
+    "解锁文件句柄"
+   ],
+   "license_type": "开源免费",
+   "portable_available": true,
+   "homepage": "https://systeminformer.sourceforge.io/",
+   "download_url": "https://systeminformer.sourceforge.io/downloads",
+   "match": {
+    "exe_names": [
+     "SystemInformer.exe",
+     "ProcessHacker.exe"
+    ],
+    "original_filenames": [
+     "SystemInformer.exe",
+     "ProcessHacker.exe"
+    ],
+    "product_names": [
+     "System Informer",
+     "Process Hacker"
+    ],
+    "publisher_keywords": [
+     "Winsider",
+     "wj32"
+    ],
+    "bundle_ids": []
+   }
+  },
+  {
+   "id": "wireshark",
+   "name": "Wireshark",
+   "aliases": [
+    "网卡协议抓包分析",
+    "pcap网络诊断"
+   ],
+   "category": "进程诊断与网络工具",
+   "summary": "全球网络工程师标配的开源底层网络数据包捕获与协议解析平台，深入拆解 TCP/UDP/DNS/TLS 每一帧通信细节",
+   "tags": [
+    "网络抓包",
+    "协议分析",
+    "排查网络故障",
+    "数据包过滤",
+    "流量审计"
+   ],
+   "license_type": "开源免费",
+   "portable_available": true,
+   "homepage": "https://www.wireshark.org/",
+   "download_url": "https://www.wireshark.org/download.html",
+   "match": {
+    "exe_names": [
+     "Wireshark.exe"
+    ],
+    "original_filenames": [
+     "Wireshark.exe"
+    ],
+    "product_names": [
+     "Wireshark"
+    ],
+    "publisher_keywords": [
+     "Wireshark"
+    ],
+    "bundle_ids": []
+   }
+  },
+  {
+   "id": "fiddler",
+   "name": "Fiddler Classic",
+   "aliases": [
+    "HTTP接口调试抓包",
+    "HTTPS请求断点修改"
+   ],
+   "category": "进程诊断与网络工具",
+   "summary": "专注 HTTP/HTTPS 层的桌面请求抓包与调试代理工具，支持查看接口报文、Mock 本地响应与弱网限速模拟",
+   "tags": [
+    "HTTP抓包",
+    "接口调试",
+    "HTTPS解密查看",
+    "前后端联调",
+    "弱网模拟"
+   ],
+   "license_type": "个人免费",
+   "portable_available": false,
+   "homepage": "https://www.telerik.com/fiddler/fiddler-classic",
+   "download_url": "https://www.telerik.com/download/fiddler",
+   "match": {
+    "exe_names": [
+     "Fiddler.exe"
+    ],
+    "original_filenames": [
+     "Fiddler.exe"
+    ],
+    "product_names": [
+     "Progress Telerik Fiddler",
+     "Fiddler"
+    ],
+    "publisher_keywords": [
+     "Telerik",
+     "Progress"
+    ],
+    "bundle_ids": []
+   }
+  },
+  {
+   "id": "clash-verge",
+   "name": "Clash Verge Rev",
+   "aliases": [
+    "Clash Verge",
+    "网络规则分流代理面板"
+   ],
+   "category": "进程诊断与网络工具",
+   "summary": "基于 Tauri 构建的轻量现代网络代理与分流规则图形客户端，支持 TUN 虚拟网卡、延迟测速与订阅规则链管理",
+   "tags": [
+    "规则分流",
+    "网络代理管理",
+    "TUN模式",
+    "轻量Tauri桌面端",
+    "连接日志查看"
+   ],
+   "license_type": "开源免费",
+   "portable_available": true,
+   "homepage": "https://github.com/clash-verge-rev/clash-verge-rev",
+   "download_url": "https://github.com/clash-verge-rev/clash-verge-rev/releases",
+   "match": {
+    "exe_names": [
+     "clash-verge.exe",
+     "Clash Verge.exe"
+    ],
+    "original_filenames": [
+     "clash-verge.exe"
+    ],
+    "product_names": [
+     "Clash Verge"
+    ],
+    "publisher_keywords": [],
+    "bundle_ids": []
+   }
+  },
+  {
+   "id": "nmap",
+   "name": "Nmap / Zenmap",
+   "aliases": [
+    "局域网主机端口扫描",
+    "Zenmap"
+   ],
+   "category": "进程诊断与网络工具",
+   "summary": "经典开源的网络拓扑发现、局域网存活设备探测与开放端口服务安全审计工具（附带官方图形界面 Zenmap）",
+   "tags": [
+    "局域网IP扫描",
+    "端口开放检测",
+    "内网设备排查",
+    "服务指纹识别",
+    "网络安全自检"
+   ],
+   "license_type": "开源免费",
+   "portable_available": true,
+   "homepage": "https://nmap.org/",
+   "download_url": "https://nmap.org/download.html#windows",
+   "match": {
+    "exe_names": [
+     "zenmap.exe",
+     "nmap.exe"
+    ],
+    "original_filenames": [
+     "zenmap.exe",
+     "nmap.exe"
+    ],
+    "product_names": [
+     "Nmap",
+     "Zenmap"
+    ],
+    "publisher_keywords": [],
+    "bundle_ids": []
+   }
+  },
+  {
+   "id": "putty",
+   "name": "PuTTY",
+   "aliases": [
+    "轻量SSH串口终端",
+    "单文件SSH连接"
+   ],
+   "category": "进程诊断与网络工具",
+   "summary": "不足 2 MB 的极简开源 SSH、Telnet 与 COM 串口连接终端，单文件免安装即点即连远程服务器与硬件交换机",
+   "tags": [
+    "SSH远程连接",
+    "COM串口调试",
+    "连接Linux服务器",
+    "单文件绿软",
+    "网络运维"
+   ],
+   "license_type": "开源免费",
+   "portable_available": true,
+   "homepage": "https://www.chiark.greenend.org.uk/~sgtatham/putty/",
+   "download_url": "https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html",
+   "match": {
+    "exe_names": [
+     "putty.exe"
+    ],
+    "original_filenames": [
+     "putty.exe"
+    ],
+    "product_names": [
+     "PuTTY"
+    ],
+    "publisher_keywords": [
+     "Simon Tatham"
+    ],
+    "bundle_ids": []
+   }
+  },
+  {
+   "id": "mobaxterm",
+   "name": "MobaXterm",
+   "aliases": [
+    "全能SSH+SFTP运维终端",
+    "内置X11远程桌面终端"
+   ],
+   "category": "进程诊断与网络工具",
+   "summary": "专为运维开发者打造的一站式远程终端工具箱，左侧自带跟随目录的 SFTP 文件树，并集成 RDP/VNC/串口与 X11 图形转发",
+   "tags": [
+    "SSH终端",
+    "跟随目录SFTP",
+    "远程运维全能箱",
+    "串口连接",
+    "多窗口同步输入"
+   ],
+   "license_type": "免费增值",
+   "portable_available": true,
+   "homepage": "https://mobaxterm.mobatek.net/",
+   "download_url": "https://mobaxterm.mobatek.net/download-home-edition.html",
+   "match": {
+    "exe_names": [
+     "MobaXterm.exe",
+     "MobaXterm_Personal.exe"
+    ],
+    "original_filenames": [
+     "MobaXterm.exe"
+    ],
+    "product_names": [
+     "MobaXterm"
+    ],
+    "publisher_keywords": [
+     "Mobatek"
+    ],
+    "bundle_ids": []
+   }
+  },
+  {
+   "id": "windterm",
+   "name": "WindTerm",
+   "aliases": [
+    "高性能开源SSH/SFTP终端",
+    "低内存串口SSH"
+   ],
+   "category": "进程诊断与网络工具",
+   "summary": "纯 C/C++ 编写的超高速低内存 SSH/Telnet/Serial/Shell 终端，内置命令自动补全、分屏会话与高速 SFTP 面板",
+   "tags": [
+    "高速SSH终端",
+    "命令自动补全",
+    "串口调试",
+    "远程服务器运维",
+    "便携绿色版"
+   ],
+   "license_type": "个人免费",
+   "portable_available": true,
+   "homepage": "https://github.com/kingToolbox/WindTerm",
+   "download_url": "https://github.com/kingToolbox/WindTerm/releases",
+   "match": {
+    "exe_names": [
+     "WindTerm.exe"
+    ],
+    "original_filenames": [
+     "WindTerm.exe"
+    ],
+    "product_names": [
+     "WindTerm"
+    ],
+    "publisher_keywords": [
+     "KingToolbox"
+    ],
+    "bundle_ids": []
+   }
+  },
+  {
+   "id": "xyplorer",
+   "name": "XYplorer",
+   "aliases": [
+    "便携多标签文件管理器",
+    "脚本化资源管理器"
+   ],
+   "category": "文件搜索与管理",
+   "summary": "纯绿色免安装的高效多标签双窗格文件管理器，无需写注册表即可放进 U 盘随身携带完整配置",
+   "tags": [
+    "多标签文件管理",
+    "纯绿色便携",
+    "双窗格管理",
+    "颜色标签分类",
+    "快速预览"
+   ],
+   "license_type": "商业试用",
+   "portable_available": true,
+   "homepage": "https://www.xyplorer.com/",
+   "download_url": "https://www.xyplorer.com/download.php",
+   "match": {
+    "exe_names": [
+     "XYplorer.exe"
+    ],
+    "original_filenames": [
+     "XYplorer.exe"
+    ],
+    "product_names": [
+     "XYplorer"
+    ],
+    "publisher_keywords": [
+     "Donald Lessau",
+     "XYplorer"
+    ],
+    "bundle_ids": []
+   }
+  },
+  {
+   "id": "sandboxie-plus",
+   "name": "Sandboxie-Plus",
+   "aliases": [
+    "沙盘隔离运行",
+    "测试未知软件防中毒流氓驻留"
+   ],
+   "category": "系统增强与桌面效率",
+   "summary": "开源虚拟沙盒隔离环境，让不可信或容易留残余垃圾的软件在隔离沙箱内运行，一键清空沙盒即滴水不漏",
+   "tags": [
+    "沙盒隔离运行",
+    "防流氓软件驻留",
+    "软件多开",
+    "安全测试未知exe",
+    "零残留清理"
+   ],
+   "license_type": "开源免费",
+   "portable_available": true,
+   "homepage": "https://sandboxie-plus.com/",
+   "download_url": "https://sandboxie-plus.com/downloads/",
+   "match": {
+    "exe_names": [
+     "SandMan.exe",
+     "SbieCtrl.exe"
+    ],
+    "original_filenames": [
+     "SandMan.exe"
+    ],
+    "product_names": [
+     "Sandboxie-Plus",
+     "Sandboxie"
+    ],
+    "publisher_keywords": [
+     "David Xanatos",
+     "Sandboxie"
+    ],
+    "bundle_ids": []
+   }
+  },
+  {
+   "id": "notepad3",
+   "name": "Notepad3",
+   "aliases": [
+    "Scintilla轻量记事本",
+    "单文件替换系统记事本"
+   ],
+   "category": "文档与文本编辑",
+   "summary": "基于 Scintilla 引擎的超轻量单文件记事本替代品，冷启动与系统原生记事本一样快但自带语法高亮与编码识别",
+   "tags": [
+    "记事本替换",
+    "毫秒级启动",
+    "代码高亮",
+    "编码识别防乱码",
+    "单文件绿软"
+   ],
+   "license_type": "开源免费",
+   "portable_available": true,
+   "homepage": "https://www.rizonesoft.com/downloads/notepad3/",
+   "download_url": "https://www.rizonesoft.com/downloads/notepad3/",
+   "match": {
+    "exe_names": [
+     "Notepad3.exe"
+    ],
+    "original_filenames": [
+     "Notepad3.exe"
+    ],
+    "product_names": [
+     "Notepad3"
+    ],
+    "publisher_keywords": [
+     "Rizonesoft"
+    ],
+    "bundle_ids": []
+   }
+  },
+  {
+   "id": "furmark",
+   "name": "FurMark",
+   "aliases": [
+    "甜甜圈烤显卡",
+    "GPU满载散热稳定性测试"
+   ],
+   "category": "硬件检测与启动盘",
+   "summary": "俗称“甜甜圈”的显卡极限功耗与散热压力测试小工具，几分钟内即可检验显卡满载温度、电源供电与花屏隐患",
+   "tags": [
+    "甜甜圈烤机",
+    "显卡压力测试",
+    "满载温度测试",
+    "二手显卡验机",
+    "电源稳定性测试"
+   ],
+   "license_type": "个人免费",
+   "portable_available": true,
+   "homepage": "https://geeks3d.com/furmark/",
+   "download_url": "https://geeks3d.com/furmark/downloads/",
+   "match": {
+    "exe_names": [
+     "FurMark_GUI.exe",
+     "FurMark.exe"
+    ],
+    "original_filenames": [
+     "FurMark_GUI.exe",
+     "FurMark.exe"
+    ],
+    "product_names": [
+     "FurMark"
+    ],
+    "publisher_keywords": [
+     "Geeks3D"
+    ],
+    "bundle_ids": []
+   }
+  },
+  {
+   "id": "7zip-zstd",
+   "name": "7-Zip ZS (Zstandard)",
+   "aliases": [
+    "7-Zip-zstd",
+    "zstd压缩包"
+   ],
+   "category": "压缩解压",
+   "summary": "在官方 7-Zip 基础上原生集成 Zstandard (zstd)、Brotli、LZ4 等现代超高速压缩算法的增强分支",
+   "tags": [
+    "Zstd解压",
+    "高速压缩",
+    "Brotli解压",
+    "LZ4压缩",
+    "开源解压"
+   ],
+   "license_type": "开源免费",
+   "portable_available": true,
+   "homepage": "https://github.com/mcmilk/7-Zip-zstd",
+   "download_url": "https://github.com/mcmilk/7-Zip-zstd/releases",
+   "match": {
+    "exe_names": [
+     "7zFM.exe"
+    ],
+    "bundle_ids": [],
+    "original_filenames": [
+     "7zFM.exe"
+    ],
+    "product_names": [
+     "7-Zip ZS"
+    ],
+    "publisher_keywords": [
+     "mcmilk"
+    ]
+   }
+  },
+  {
+   "id": "lessmsi",
+   "name": "lessmsi",
+   "aliases": [
+    "Less MSIérables",
+    "MSI提取器"
+   ],
+   "category": "压缩解压",
+   "summary": "专用于查看与无损提取 Windows .msi 安装包内部文件的轻量开源图形小工具，支持右键直接解包 MSI",
+   "tags": [
+    "MSI解包",
+    "提取安装包文件",
+    "绿化提取",
+    "查看MSI内容",
+    "单目录绿软"
+   ],
+   "license_type": "开源免费",
+   "portable_available": true,
+   "homepage": "https://lessmsi.activescott.com/",
+   "download_url": "https://github.com/activescott/lessmsi/releases",
+   "match": {
+    "exe_names": [
+     "lessmsi-gui.exe",
+     "lessmsi.exe"
+    ],
+    "bundle_ids": [],
+    "original_filenames": [
+     "lessmsi-gui.exe"
+    ],
+    "product_names": [
+     "lessmsi"
+    ],
+    "publisher_keywords": [
+     "Scott Willeke"
+    ]
+   }
+  },
+  {
+   "id": "innoextract",
+   "name": "Innoextract",
+   "aliases": [
+    "Inno Setup解包"
+   ],
+   "category": "压缩解压",
+   "summary": "专门用于直接解包提取 Inno Setup 打包的各类 Windows 安装程序（Setup.exe）内部文件的开源利器",
+   "tags": [
+    "Inno安装包解包",
+    "提取Setup文件",
+    "免安装提取",
+    "绿化辅助",
+    "命令行解包"
+   ],
+   "license_type": "开源免费",
+   "portable_available": true,
+   "homepage": "https://constexpr.org/innoextract/",
+   "download_url": "https://constexpr.org/innoextract/#download",
+   "match": {
+    "exe_names": [
+     "innoextract.exe"
+    ],
+    "bundle_ids": [],
+    "original_filenames": [
+     "innoextract.exe"
+    ],
+    "product_names": [
+     "innoextract"
+    ],
+    "publisher_keywords": []
+   }
+  },
+  {
+   "id": "ndm",
+   "name": "Neat Download Manager",
+   "aliases": [
+    "NDM",
+    "免费轻量IDM替代"
+   ],
+   "category": "下载传输",
+   "summary": "体积不足 2 MB 的极简纯净多线程下载加速器，零广告支持 Chrome/Edge/Firefox 扩展接管与视频嗅探",
+   "tags": [
+    "轻量下载器",
+    "IDM免费平替",
+    "多线程加速",
+    "视频嗅探下载",
+    "极小体积"
+   ],
+   "license_type": "个人免费",
+   "portable_available": true,
+   "homepage": "https://www.neatdownloadmanager.com/",
+   "download_url": "https://www.neatdownloadmanager.com/index.php/en/",
+   "match": {
+    "exe_names": [
+     "NeatDM.exe"
+    ],
+    "bundle_ids": [],
+    "original_filenames": [
+     "NeatDM.exe"
+    ],
+    "product_names": [
+     "Neat Download Manager"
+    ],
+    "publisher_keywords": [
+     "NeatDecisions"
+    ]
+   }
+  },
+  {
+   "id": "transmission",
+   "name": "Transmission",
+   "aliases": [
+    "Transmission-Qt",
+    "轻量BT客户端"
+   ],
+   "category": "下载传输",
+   "summary": "以极低内存与 CPU 占用闻名的经典跨平台开源 BitTorrent 客户端，界面极简无任何商业打扰",
+   "tags": [
+    "BT种子下载",
+    "极低内存BT",
+    "PT挂机做种",
+    "磁力下载",
+    "极简无广告"
+   ],
+   "license_type": "开源免费",
+   "portable_available": true,
+   "homepage": "https://transmissionbt.com/",
+   "download_url": "https://transmissionbt.com/download",
+   "match": {
+    "exe_names": [
+     "transmission-qt.exe"
+    ],
+    "bundle_ids": [],
+    "original_filenames": [
+     "transmission-qt.exe"
+    ],
+    "product_names": [
+     "Transmission"
+    ],
+    "publisher_keywords": [
+     "Transmission Project"
+    ]
+   }
+  },
+  {
+   "id": "cyberduck",
+   "name": "Cyberduck",
+   "aliases": [
+    "小黄鸭FTP",
+    "云存储客户端"
+   ],
+   "category": "下载传输",
+   "summary": "支持 FTP、SFTP、WebDAV、Amazon S3、阿里云/腾讯云对象存储与 OneDrive 的开源可视化云传输客户端",
+   "tags": [
+    "对象存储管理",
+    "S3桶客户端",
+    "WebDAV连接",
+    "SFTP传输",
+    "云盘挂载传输"
+   ],
+   "license_type": "开源免费",
+   "portable_available": false,
+   "homepage": "https://cyberduck.io/",
+   "download_url": "https://cyberduck.io/download/",
+   "match": {
+    "exe_names": [
+     "Cyberduck.exe"
+    ],
+    "bundle_ids": [],
+    "original_filenames": [
+     "Cyberduck.exe"
+    ],
+    "product_names": [
+     "Cyberduck"
+    ],
+    "publisher_keywords": [
+     "iterate GmbH"
+    ]
+   }
+  },
+  {
+   "id": "kde-connect",
+   "name": "KDE Connect",
+   "aliases": [
+    "手机互联中心"
+   ],
+   "category": "下载传输",
+   "summary": "打破电脑与手机壁垒的开源局域网互联中心，支持文件秒传、剪贴板共享、手机通知同步与多媒体遥控",
+   "tags": [
+    "手机电脑互联",
+    "剪贴板跨端同步",
+    "局域网传文件",
+    "手机遥控电脑",
+    "通知同步"
+   ],
+   "license_type": "开源免费",
+   "portable_available": false,
+   "homepage": "https://kdeconnect.kde.org/",
+   "download_url": "https://kdeconnect.kde.org/download.html",
+   "match": {
+    "exe_names": [
+     "kdeconnect-app.exe",
+     "kdeconnect-indicator.exe"
+    ],
+    "bundle_ids": [],
+    "original_filenames": [
+     "kdeconnect-app.exe"
+    ],
+    "product_names": [
+     "KDE Connect"
+    ],
+    "publisher_keywords": [
+     "KDE"
+    ]
+   }
+  },
+  {
+   "id": "yt-dlp",
+   "name": "yt-dlp",
+   "aliases": [
+    "youtube-dl增强版",
+    "视频流下载"
+   ],
+   "category": "下载传输",
+   "summary": "全球开源社区维护最活跃的音视频流媒体命令行下载工具，支持上千家视频站最高画质与字幕合并下载",
+   "tags": [
+    "在线视频下载",
+    "4K视频流保存",
+    "直播回放下载",
+    "字幕自动下载",
+    "命令行神器"
+   ],
+   "license_type": "开源免费",
+   "portable_available": true,
+   "homepage": "https://github.com/yt-dlp/yt-dlp",
+   "download_url": "https://github.com/yt-dlp/yt-dlp/releases",
+   "match": {
+    "exe_names": [
+     "yt-dlp.exe"
+    ],
+    "bundle_ids": [],
+    "original_filenames": [
+     "yt-dlp.exe"
+    ],
+    "product_names": [
+     "yt-dlp"
+    ],
+    "publisher_keywords": []
+   }
+  },
+  {
+   "id": "directory-opus",
+   "name": "Directory Opus",
+   "aliases": [
+    "DOpus"
+   ],
+   "category": "文件搜索与管理",
+   "summary": "Windows 平台天花板级专业多窗格文件管理器，拥有无可匹敌的自定义布局、脚本批量处理与高速图像元数据浏览",
+   "tags": [
+    "旗舰文件管理器",
+    "多窗格管理",
+    "照片元数据整理",
+    "高度可定制",
+    "资源管理器终极替代"
+   ],
+   "license_type": "商业试用",
+   "portable_available": true,
+   "homepage": "https://www.gpsoft.com.au/",
+   "download_url": "https://www.gpsoft.com.au/DScripts/download.asp",
+   "match": {
+    "exe_names": [
+     "dopus.exe"
+    ],
+    "bundle_ids": [],
+    "original_filenames": [
+     "dopus.exe"
+    ],
+    "product_names": [
+     "Directory Opus"
+    ],
+    "publisher_keywords": [
+     "GP Software"
+    ]
+   }
+  },
+  {
+   "id": "q-dir",
+   "name": "Q-Dir",
+   "aliases": [
+    "四栏资源管理器",
+    "Quad Explorer"
+   ],
+   "category": "文件搜索与管理",
+   "summary": "仅约 1 MB 的经典四窗格文件管理器单文件绿软，同屏四个文件夹互相拖拽整理资料效率极高",
+   "tags": [
+    "四窗格文件管理",
+    "多目录同屏拖拽",
+    "单文件绿软",
+    "极小体积",
+    "文件夹整理"
+   ],
+   "license_type": "个人免费",
+   "portable_available": true,
+   "homepage": "https://www.softwareok.com/?seite=Freeware/Q-Dir",
+   "download_url": "https://www.softwareok.com/?Download=Q-Dir",
+   "match": {
+    "exe_names": [
+     "Q-Dir_x64.exe",
+     "Q-Dir.exe"
+    ],
+    "bundle_ids": [],
+    "original_filenames": [
+     "Q-Dir.exe"
+    ],
+    "product_names": [
+     "Q-Dir"
+    ],
+    "publisher_keywords": [
+     "Nenad Hrg"
+    ]
+   }
+  },
+  {
+   "id": "files-app",
+   "name": "Files",
+   "aliases": [
+    "Files Community"
+   ],
+   "category": "文件搜索与管理",
+   "summary": "采用最新 Windows 11 Fluent 云母设计语言的开源多标签现代文件管理器，支持分栏视图、列视图与 Git 状态集成",
+   "tags": [
+    "Win11现代资源管理器",
+    "多标签文件夹",
+    "Mac列视图",
+    "Git文件状态",
+    "高颜值开源"
+   ],
+   "license_type": "开源免费",
+   "portable_available": false,
+   "homepage": "https://files.community/",
+   "download_url": "https://files.community/download",
+   "match": {
+    "exe_names": [
+     "Files.exe"
+    ],
+    "bundle_ids": [],
+    "original_filenames": [
+     "Files.exe"
+    ],
+    "product_names": [
+     "Files"
+    ],
+    "publisher_keywords": [
+     "Files Community",
+     "Yair"
+    ]
+   }
+  },
+  {
+   "id": "wizfile",
+   "name": "WizFile",
+   "aliases": [
+    "WizTree同门搜索"
+   ],
+   "category": "文件搜索与管理",
+   "summary": "WizTree 团队出品的极速本地文件名搜索工具，直读 NTFS MFT 主文件表并实时监控全盘文件增删变化",
+   "tags": [
+    "秒搜本地文件",
+    "NTFS高速检索",
+    "多条件文件过滤",
+    "Everything同类神器",
+    "便携单文件"
+   ],
+   "license_type": "个人免费",
+   "portable_available": true,
+   "homepage": "https://antibody-software.com/wizfile/",
+   "download_url": "https://antibody-software.com/wizfile/download",
+   "match": {
+    "exe_names": [
+     "WizFile64.exe",
+     "WizFile.exe"
+    ],
+    "bundle_ids": [],
+    "original_filenames": [
+     "WizFile64.exe"
+    ],
+    "product_names": [
+     "WizFile"
+    ],
+    "publisher_keywords": [
+     "Antibody"
+    ]
+   }
+  },
+  {
+   "id": "czkawka",
+   "name": "Czkawka / Krokiet",
+   "aliases": [
+    "Krokiet",
+    "重复文件清理"
+   ],
+   "category": "文件搜索与管理",
+   "summary": "Rust 编写的超高速开源重复文件与相似照片/相似视频/空目录查找清理神器，多线程哈希与感知哈希速度惊人",
+   "tags": [
+    "查找重复文件",
+    "清理相似照片",
+    "释放硬盘空间",
+    "找重复音乐视频",
+    "损坏文件检测"
+   ],
+   "license_type": "开源免费",
+   "portable_available": true,
+   "homepage": "https://github.com/qarmin/czkawka",
+   "download_url": "https://github.com/qarmin/czkawka/releases",
+   "match": {
+    "exe_names": [
+     "czkawka_gui.exe",
+     "krokiet.exe"
+    ],
+    "bundle_ids": [],
+    "original_filenames": [
+     "czkawka_gui.exe",
+     "krokiet.exe"
+    ],
+    "product_names": [
+     "Czkawka",
+     "Krokiet"
+    ],
+    "publisher_keywords": []
+   }
+  },
+  {
+   "id": "docfetcher",
+   "name": "DocFetcher",
+   "aliases": [
+    "离线文档全文搜索"
+   ],
+   "category": "文件搜索与管理",
+   "summary": "开源纯离线的本地桌面文档全文搜索引擎，建立索引后毫秒级定位 PDF/Word/Excel/EPUB/源码中的段落内容",
+   "tags": [
+    "开源全文检索",
+    "搜文档内部文字",
+    "本地论文搜索",
+    "绿色便携索引",
+    "PDF内容查找"
+   ],
+   "license_type": "开源免费",
+   "portable_available": true,
+   "homepage": "https://docfetcher.sourceforge.io/",
+   "download_url": "https://docfetcher.sourceforge.io/en/download.html",
+   "match": {
+    "exe_names": [
+     "DocFetcher.exe",
+     "DocFetcher64.exe"
+    ],
+    "bundle_ids": [],
+    "original_filenames": [
+     "DocFetcher.exe"
+    ],
+    "product_names": [
+     "DocFetcher"
+    ],
+    "publisher_keywords": []
+   }
+  },
+  {
+   "id": "advanced-renamer",
+   "name": "Advanced Renamer",
+   "aliases": [
+    "ARen"
+   ],
+   "category": "文件搜索与管理",
+   "summary": "支持多步骤方法链叠加的批量文件与文件夹重命名工具，内置 GPS 照片拍摄地点、视频分辨率与音频 ID3 标签变量",
+   "tags": [
+    "批量改文件名",
+    "照片按拍摄时间改名",
+    "视频批量重命名",
+    "多规则叠加改名",
+    "实时撤销重命名"
+   ],
+   "license_type": "个人免费",
+   "portable_available": true,
+   "homepage": "https://www.advancedrenamer.com/",
+   "download_url": "https://www.advancedrenamer.com/download",
+   "match": {
+    "exe_names": [
+     "Aren.exe"
+    ],
+    "bundle_ids": [],
+    "original_filenames": [
+     "Aren.exe"
+    ],
+    "product_names": [
+     "Advanced Renamer"
+    ],
+    "publisher_keywords": [
+     "Hulubulu"
+    ]
+   }
+  },
+  {
+   "id": "teracopy",
+   "name": "TeraCopy",
+   "aliases": [
+    "断点校验复制"
+   ],
+   "category": "文件搜索与管理",
+   "summary": "专注于数据安全的大文件复制与移动增强工具，遇到坏文件自动跳过不中断整批任务，并支持 xxHash/SHA 完整性校验",
+   "tags": [
+    "大文件安全拷贝",
+    "复制出错不中断",
+    "文件哈希校验",
+    "接管系统复制",
+    "移动硬盘传数据"
+   ],
+   "license_type": "个人免费",
+   "portable_available": true,
+   "homepage": "https://www.codesector.com/teracopy",
+   "download_url": "https://www.codesector.com/downloads",
+   "match": {
+    "exe_names": [
+     "TeraCopy.exe"
+    ],
+    "bundle_ids": [],
+    "original_filenames": [
+     "TeraCopy.exe"
+    ],
+    "product_names": [
+     "TeraCopy"
+    ],
+    "publisher_keywords": [
+     "Code Sector"
+    ]
+   }
+  },
+  {
+   "id": "driverstore-explorer",
+   "name": "DriverStore Explorer (Rapr)",
+   "aliases": [
+    "Rapr",
+    "旧驱动包清理"
+   ],
+   "category": "磁盘清理与卸载",
+   "summary": "开源专门清理 Windows DriverStore 中历次更新堆积的旧显卡/声卡/外设历史驱动包，轻松释放 C 盘数 GB 空间",
+   "tags": [
+    "清理旧驱动释放C盘",
+    "删除历史显卡驱动",
+    "C盘深度瘦身",
+    "驱动存储库管理",
+    "单目录绿软"
+   ],
+   "license_type": "开源免费",
+   "portable_available": true,
+   "homepage": "https://github.com/lostindark/DriverStoreExplorer",
+   "download_url": "https://github.com/lostindark/DriverStoreExplorer/releases",
+   "match": {
+    "exe_names": [
+     "Rapr.exe"
+    ],
+    "bundle_ids": [],
+    "original_filenames": [
+     "Rapr.exe"
+    ],
+    "product_names": [
+     "DriverStore Explorer"
+    ],
+    "publisher_keywords": [
+     "lostindark"
+    ]
+   }
+  },
+  {
+   "id": "windirstat",
+   "name": "WinDirStat",
+   "aliases": [
+    "WDS磁盘分析"
+   ],
+   "category": "磁盘清理与卸载",
+   "summary": "经典的开源 Windows 磁盘使用统计与彩色树状矩形图分析器，新版重构后扫描速度大幅提升且完全开源免费",
+   "tags": [
+    "磁盘占用彩块图",
+    "C盘空间分析",
+    "按文件后缀统计体积",
+    "查大文件",
+    "开源磁盘清理"
+   ],
+   "license_type": "开源免费",
+   "portable_available": true,
+   "homepage": "https://windirstat.net/",
+   "download_url": "https://github.com/windirstat/windirstat/releases",
+   "match": {
+    "exe_names": [
+     "WinDirStat.exe"
+    ],
+    "bundle_ids": [],
+    "original_filenames": [
+     "WinDirStat.exe"
+    ],
+    "product_names": [
+     "WinDirStat"
+    ],
+    "publisher_keywords": [
+     "WinDirStat"
+    ]
+   }
+  },
+  {
+   "id": "revo-uninstaller",
+   "name": "Revo Uninstaller Free",
+   "aliases": [
+    "猎人准星卸载"
+   ],
+   "category": "磁盘清理与卸载",
+   "summary": "拥有独特“猎人模式”准星拖放到桌面窗口即可定位并连根卸载流氓软件的专业卸载清理工具",
+   "tags": [
+    "猎人模式定位弹窗",
+    "卸载顽固软件",
+    "深度清注册表残留",
+    "开机自启清理",
+    "便携免费版"
+   ],
+   "license_type": "个人免费",
+   "portable_available": true,
+   "homepage": "https://www.revouninstaller.com/products/revo-uninstaller-free/",
+   "download_url": "https://www.revouninstaller.com/revo-uninstaller-free-download/",
+   "match": {
+    "exe_names": [
+     "RevoUnin.exe"
+    ],
+    "bundle_ids": [],
+    "original_filenames": [
+     "RevoUnin.exe"
+    ],
+    "product_names": [
+     "Revo Uninstaller"
+    ],
+    "publisher_keywords": [
+     "VS Revo Group"
+    ]
+   }
+  },
+  {
+   "id": "oo-shutup10",
+   "name": "O&O ShutUp10++",
+   "aliases": [
+    "OOSU10",
+    "Win11关闭遥测广告"
+   ],
+   "category": "磁盘清理与卸载",
+   "summary": "德国老牌厂商出品的单文件免安装 Win10/11 隐私与系统减负工具，一键关闭遥测后台上传、锁屏广告与烦人推荐",
+   "tags": [
+    "关闭Win11广告遥测",
+    "禁用后台隐私收集",
+    "关闭自动驱动更新",
+    "单文件绿软",
+    "系统清爽优化"
+   ],
+   "license_type": "个人免费",
+   "portable_available": true,
+   "homepage": "https://www.oo-software.com/en/shutup10",
+   "download_url": "https://www.oo-software.com/en/shutup10",
+   "match": {
+    "exe_names": [
+     "OOSU10.exe"
+    ],
+    "bundle_ids": [],
+    "original_filenames": [
+     "OOSU10.exe"
+    ],
+    "product_names": [
+     "O&O ShutUp10++"
+    ],
+    "publisher_keywords": [
+     "O&O Software"
+    ]
+   }
+  },
+  {
+   "id": "wise-disk-cleaner",
+   "name": "Wise Disk Cleaner",
+   "aliases": [
+    "WDC垃圾清理"
+   ],
+   "category": "磁盘清理与卸载",
+   "summary": "扫描速度快且克制实用的免费磁盘垃圾与系统瘦身清理工具，支持清理系统补丁临时包、浏览器缓存与磁盘碎片整理",
+   "tags": [
+    "C盘常规垃圾清理",
+    "系统瘦身",
+    "临时文件清理",
+    "定时自动清垃圾",
+    "绿色便携版"
+   ],
+   "license_type": "个人免费",
+   "portable_available": true,
+   "homepage": "https://www.wisecleaner.com/wise-disk-cleaner.html",
+   "download_url": "https://www.wisecleaner.com/download.html",
+   "match": {
+    "exe_names": [
+     "WiseDiskCleaner.exe"
+    ],
+    "bundle_ids": [],
+    "original_filenames": [
+     "WiseDiskCleaner.exe"
+    ],
+    "product_names": [
+     "Wise Disk Cleaner"
+    ],
+    "publisher_keywords": [
+     "WiseCleaner"
+    ]
+   }
+  },
+  {
+   "id": "scanner-disk",
+   "name": "Scanner (Steffen Gerlach)",
+   "aliases": [
+    "圆环磁盘空间分析"
+   ],
+   "category": "磁盘清理与卸载",
+   "summary": "传奇的 300KB 超迷你单文件磁盘空间多层同心圆环（日晷图）分析器，无需安装瞬间看清每层子目录占比",
+   "tags": [
+    "日晷圆环看磁盘空间",
+    "超小单文件绿软",
+    "多层目录占比",
+    "C盘查大文件夹",
+    "极速无残留"
+   ],
+   "license_type": "免费软件",
+   "portable_available": true,
+   "homepage": "http://www.steffengerlach.de/freeware/",
+   "download_url": "http://www.steffengerlach.de/freeware/",
+   "match": {
+    "exe_names": [
+     "Scanner.exe"
+    ],
+    "bundle_ids": [],
+    "original_filenames": [
+     "Scanner.exe"
+    ],
+    "product_names": [
+     "Scanner"
+    ],
+    "publisher_keywords": [
+     "Steffen Gerlach"
+    ]
+   }
+  },
+  {
+   "id": "umi-ocr",
+   "name": "Umi-OCR",
+   "aliases": [
+    "离线截图识字"
+   ],
+   "category": "截图录屏与剪贴板",
+   "summary": "100% 纯离线免费开源的本地批量截图与 PDF 文字识别神器，解压即用无需联网，支持段落排版还原与二维码识别",
+   "tags": [
+    "纯离线OCR文字识别",
+    "图片转文字",
+    "扫描版PDF转文字",
+    "框选截图识字",
+    "免安装绿软"
+   ],
+   "license_type": "开源免费",
+   "portable_available": true,
+   "homepage": "https://github.com/hiroi-sora/Umi-OCR",
+   "download_url": "https://github.com/hiroi-sora/Umi-OCR/releases",
+   "match": {
+    "exe_names": [
+     "Umi-OCR.exe"
+    ],
+    "bundle_ids": [],
+    "original_filenames": [
+     "Umi-OCR.exe"
+    ],
+    "product_names": [
+     "Umi-OCR"
+    ],
+    "publisher_keywords": [
+     "hiroi-sora"
+    ]
+   }
+  },
+  {
+   "id": "ecopaste",
+   "name": "EcoPaste",
+   "aliases": [
+    "开源现代剪贴板"
+   ],
+   "category": "截图录屏与剪贴板",
+   "summary": "基于 Tauri v2 构建的超轻量开源跨平台剪贴板历史管理工具，数据纯本地保存，支持文本、富文本、图片与文件收藏",
+   "tags": [
+    "轻量剪贴板历史",
+    "Tauri极小内存",
+    "图片复制历史",
+    "纯本地隐私安全",
+    "快捷呼出粘贴"
+   ],
+   "license_type": "开源免费",
+   "portable_available": true,
+   "homepage": "https://github.com/EcoPasteHub/EcoPaste",
+   "download_url": "https://github.com/EcoPasteHub/EcoPaste/releases",
+   "match": {
+    "exe_names": [
+     "EcoPaste.exe",
+     "eco-paste.exe"
+    ],
+    "bundle_ids": [],
+    "original_filenames": [
+     "EcoPaste.exe"
+    ],
+    "product_names": [
+     "EcoPaste"
+    ],
+    "publisher_keywords": [
+     "EcoPasteHub"
+    ]
+   }
+  },
+  {
+   "id": "flameshot",
+   "name": "Flameshot",
+   "aliases": [
+    "火焰截图"
+   ],
+   "category": "截图录屏与剪贴板",
+   "summary": "广受好评的跨平台开源截图与即时标注小工具，框选周围自带环形快捷绘制工具栏，箭头序号模糊一步到位",
+   "tags": [
+    "开源框选标注截图",
+    "马赛克序号标注",
+    "快捷键截屏",
+    "无广告纯本地",
+    "跨平台一致体验"
+   ],
+   "license_type": "开源免费",
+   "portable_available": true,
+   "homepage": "https://flameshot.org/",
+   "download_url": "https://flameshot.org/#download",
+   "match": {
+    "exe_names": [
+     "flameshot.exe"
+    ],
+    "bundle_ids": [],
+    "original_filenames": [
+     "flameshot.exe"
+    ],
+    "product_names": [
+     "Flameshot"
+    ],
+    "publisher_keywords": [
+     "Flameshot"
+    ]
+   }
+  },
+  {
+   "id": "zoomit",
+   "name": "Sysinternals ZoomIt",
+   "aliases": [
+    "微软屏幕画笔放大镜"
+   ],
+   "category": "截图录屏与剪贴板",
+   "summary": "微软官方出品的单文件屏幕演示放大镜、屏幕实时手写画笔标注与全屏休息倒计时小工具，讲课汇报演示必备",
+   "tags": [
+    "屏幕演示放大镜",
+    "桌面实时画笔圈重点",
+    "会议倒计时器",
+    "轻量区域录屏",
+    "微软单文件绿软"
+   ],
+   "license_type": "免费软件",
+   "portable_available": true,
+   "homepage": "https://learn.microsoft.com/zh-cn/sysinternals/downloads/zoomit",
+   "download_url": "https://download.sysinternals.com/files/ZoomIt.zip",
+   "match": {
+    "exe_names": [
+     "ZoomIt64.exe",
+     "ZoomIt.exe"
+    ],
+    "bundle_ids": [],
+    "original_filenames": [
+     "ZoomIt.exe"
+    ],
+    "product_names": [
+     "Sysinternals ZoomIt",
+     "ZoomIt"
+    ],
+    "publisher_keywords": [
+     "Sysinternals",
+     "Microsoft"
+    ]
+   }
+  },
+  {
+   "id": "keyviz",
+   "name": "Keyviz",
+   "aliases": [
+    "按键可视化回显"
+   ],
+   "category": "截图录屏与剪贴板",
+   "summary": "高颜值开源的实时键盘快捷键与鼠标操作屏幕可视化回显工具，录制教程视频或直播演示时让观众看清每一步按键",
+   "tags": [
+    "屏幕实时显示按键",
+    "录教程显示快捷键",
+    "鼠标点击特效",
+    "高颜值按键回显",
+    "轻量开源"
+   ],
+   "license_type": "开源免费",
+   "portable_available": true,
+   "homepage": "https://keyviz.org/",
+   "download_url": "https://github.com/mulaRahul/keyviz/releases",
+   "match": {
+    "exe_names": [
+     "keyviz.exe"
+    ],
+    "bundle_ids": [],
+    "original_filenames": [
+     "keyviz.exe"
+    ],
+    "product_names": [
+     "keyviz",
+     "Keyviz"
+    ],
+    "publisher_keywords": [
+     "Rahul Mula"
+    ]
+   }
+  },
+  {
+   "id": "licecap",
+   "name": "LICEcap",
+   "aliases": [
+    "超轻量GIF录制"
+   ],
+   "category": "截图录屏与剪贴板",
+   "summary": "REAPER 音频团队出品的不足 500KB 极简透明框选 GIF 录制鼻祖小工具，拖动窗口框住哪里就录哪里，资源占用近乎为零",
+   "tags": [
+    "极简框选录GIF",
+    "超小单文件录动图",
+    "零卡顿高帧率GIF",
+    "拖动框录屏",
+    "老牌经典绿软"
+   ],
+   "license_type": "开源免费",
+   "portable_available": true,
+   "homepage": "https://www.cockos.com/licecap/",
+   "download_url": "https://www.cockos.com/licecap/",
+   "match": {
+    "exe_names": [
+     "licecap.exe"
+    ],
+    "bundle_ids": [],
+    "original_filenames": [
+     "licecap.exe"
+    ],
+    "product_names": [
+     "LICEcap"
+    ],
+    "publisher_keywords": [
+     "Cockos"
+    ]
+   }
+  },
+  {
+   "id": "jpegview",
+   "name": "JPEGView",
+   "aliases": [
+    "JPEGView64"
+   ],
+   "category": "影音与图像",
+   "summary": "不足 2 MB 的纯 C++ 超高速无边框看图绿软，看图同时可实时调节阴影高光、对比度、纠偏透视与锐化",
+   "tags": [
+    "无边框秒开大图",
+    "实时调色看图",
+    "单目录纯绿软",
+    "相机RAW快速预览",
+    "极低内存看图"
+   ],
+   "license_type": "开源免费",
+   "portable_available": true,
+   "homepage": "https://github.com/sylikc/jpegview",
+   "download_url": "https://github.com/sylikc/jpegview/releases",
+   "match": {
+    "exe_names": [
+     "JPEGView.exe"
+    ],
+    "bundle_ids": [],
+    "original_filenames": [
+     "JPEGView.exe"
+    ],
+    "product_names": [
+     "JPEGView"
+    ],
+    "publisher_keywords": []
+   }
+  },
+  {
+   "id": "xnview-mp",
+   "name": "XnView MP",
+   "aliases": [
+    "XnView增强版"
+   ],
+   "category": "影音与图像",
+   "summary": "支持 500+ 种图像格式的专业照片浏览器与批量管理中心，内置强大的批量格式转换、触点印样与元数据编辑功能",
+   "tags": [
+    "全能照片管理器",
+    "500种图片格式查看",
+    "图片批量加水印缩放",
+    "相机照片筛选评级",
+    "跨平台看图"
+   ],
+   "license_type": "个人免费",
+   "portable_available": true,
+   "homepage": "https://www.xnview.com/en/xnviewmp/",
+   "download_url": "https://www.xnview.com/en/xnviewmp/#downloads",
+   "match": {
+    "exe_names": [
+     "xnviewmp.exe"
+    ],
+    "bundle_ids": [],
+    "original_filenames": [
+     "xnviewmp.exe"
+    ],
+    "product_names": [
+     "XnView MP"
+    ],
+    "publisher_keywords": [
+     "XnSoft",
+     "Gougelet"
+    ]
+   }
+  },
+  {
+   "id": "faststone-image-viewer",
+   "name": "FastStone Image Viewer",
+   "aliases": [
+    "FSViewer"
+   ],
+   "category": "影音与图像",
+   "summary": "界面亲切直观的经典全屏看图与轻量修图工具，屏幕四边自动滑出目录树/参数栏，支持多图同屏放大细节对比",
+   "tags": [
+    "多张照片同屏对比细节",
+    "全屏看图快速裁切",
+    "红眼修复调色",
+    "批量转格式改名",
+    "便携绿软"
+   ],
+   "license_type": "个人免费",
+   "portable_available": true,
+   "homepage": "https://www.faststone.org/FSViewerDetail.htm",
+   "download_url": "https://www.faststone.org/FSViewerDownload.htm",
+   "match": {
+    "exe_names": [
+     "FSViewer.exe"
+    ],
+    "bundle_ids": [],
+    "original_filenames": [
+     "FSViewer.exe"
+    ],
+    "product_names": [
+     "FastStone Image Viewer"
+    ],
+    "publisher_keywords": [
+     "FastStone"
+    ]
+   }
+  },
+  {
+   "id": "caesium",
+   "name": "Caesium Image Compressor",
+   "aliases": [
+    "凯撒图片压缩"
+   ],
+   "category": "影音与图像",
+   "summary": "纯本地离线运行的开源高压缩率图片批量瘦身神器，肉眼几乎无损画质即可将 JPG/PNG/WebP 照片体积缩小 60%–80%",
+   "tags": [
+    "图片批量压缩体积",
+    "网页照片无损瘦身",
+    "JPG转WebP",
+    "纯离线不传云端防泄密",
+    "前后画质对比"
+   ],
+   "license_type": "开源免费",
+   "portable_available": true,
+   "homepage": "https://saerasoft.com/caesium",
+   "download_url": "https://github.com/Lymphatus/caesium-image-compressor/releases",
+   "match": {
+    "exe_names": [
+     "Caesium Image Compressor.exe",
+     "caesium.exe"
+    ],
+    "bundle_ids": [],
+    "original_filenames": [
+     "Caesium Image Compressor.exe"
+    ],
+    "product_names": [
+     "Caesium Image Compressor"
+    ],
+    "publisher_keywords": [
+     "SaeraSoft"
+    ]
+   }
+  },
+  {
+   "id": "upscayl",
+   "name": "Upscayl",
+   "aliases": [
+    "开源AI图片放大"
+   ],
+   "category": "影音与图像",
+   "summary": "利用本机显卡 Vulkan 算力纯离线运行的开源 AI 图像超分辨率放大工具，可将模糊老照片、网图或动漫插画清晰放大 4 倍",
+   "tags": [
+    "离线AI图片无损放大",
+    "模糊图片变清晰",
+    "老照片动漫超分",
+    "本地显卡运算零上传",
+    "批量放大图片"
+   ],
+   "license_type": "开源免费",
+   "portable_available": true,
+   "homepage": "https://upscayl.org/",
+   "download_url": "https://upscayl.org/download",
+   "match": {
+    "exe_names": [
+     "Upscayl.exe"
+    ],
+    "bundle_ids": [],
+    "original_filenames": [
+     "Upscayl.exe"
+    ],
+    "product_names": [
+     "Upscayl"
+    ],
+    "publisher_keywords": [
+     "Upscayl"
+    ]
+   }
+  },
+  {
+   "id": "krita",
+   "name": "Krita",
+   "aliases": [
+    "开源绘画软件"
+   ],
+   "category": "影音与图像",
+   "summary": "专业级开源数字绘画、插画创作与帧动画设计软件，内置海量压感笔刷引擎、防抖线条、环绕模式纹理与 PSD 兼容",
+   "tags": [
+    "开源数位板绘画",
+    "插画厚涂笔刷",
+    "逐帧手绘动画",
+    "免费PS绘画替代",
+    "无缝贴图绘制"
+   ],
+   "license_type": "开源免费",
+   "portable_available": true,
+   "homepage": "https://krita.org/zh-cn/",
+   "download_url": "https://krita.org/zh-cn/download/",
+   "match": {
+    "exe_names": [
+     "krita.exe"
+    ],
+    "bundle_ids": [],
+    "original_filenames": [
+     "krita.exe"
+    ],
+    "product_names": [
+     "Krita"
+    ],
+    "publisher_keywords": [
+     "Krita Foundation"
+    ]
+   }
+  },
+  {
+   "id": "inkscape",
+   "name": "Inkscape",
+   "aliases": [
+    "开源矢量绘图"
+   ],
+   "category": "影音与图像",
+   "summary": "业界标准的开源 SVG 矢量图形设计软件，适用于绘制高清缩放不失真的图标、Logo、科研论文矢量插图与排版转换",
+   "tags": [
+    "SVG矢量图编辑",
+    "Logo图标绘制",
+    "论文矢量插图修改",
+    "位图转矢量轮廓",
+    "开源AI替代"
+   ],
+   "license_type": "开源免费",
+   "portable_available": true,
+   "homepage": "https://inkscape.org/",
+   "download_url": "https://inkscape.org/release/",
+   "match": {
+    "exe_names": [
+     "inkscape.exe"
+    ],
+    "bundle_ids": [],
+    "original_filenames": [
+     "inkscape.exe"
+    ],
+    "product_names": [
+     "Inkscape"
+    ],
+    "publisher_keywords": [
+     "Inkscape"
+    ]
+   }
+  },
+  {
+   "id": "audacity",
+   "name": "Audacity",
+   "aliases": [
+    "开源音频剪辑"
+   ],
+   "category": "影音与图像",
+   "summary": "经典跨平台开源多轨音频录制与波形剪辑工具，支持环境底噪一键采样降噪、人声变速不变调、剪辑铃声与格式导出",
+   "tags": [
+    "录音剪辑降噪",
+    "音频波形裁剪",
+    "去掉录音背景噪音",
+    "歌曲伴奏提取剪切",
+    "开源音频编辑"
+   ],
+   "license_type": "开源免费",
+   "portable_available": true,
+   "homepage": "https://www.audacityteam.org/",
+   "download_url": "https://www.audacityteam.org/download/windows/",
+   "match": {
+    "exe_names": [
+     "Audacity.exe"
+    ],
+    "bundle_ids": [],
+    "original_filenames": [
+     "Audacity.exe"
+    ],
+    "product_names": [
+     "Audacity"
+    ],
+    "publisher_keywords": [
+     "Audacity"
+    ]
+   }
+  },
+  {
+   "id": "musicbee",
+   "name": "MusicBee",
+   "aliases": [
+    "本地音乐曲库管理"
+   ],
+   "category": "影音与图像",
+   "summary": "Windows 平台口碑极高的免费本地大型音乐库管理与高音质播放器，支持 WASAPI/ASIO 独占输出、自动歌词封面与播客",
+   "tags": [
+    "大型本地音乐库管理",
+    "高保真独占音频输出",
+    "自动匹配歌词专辑封面",
+    "无损音乐整理",
+    "便携模式支持"
+   ],
+   "license_type": "个人免费",
+   "portable_available": true,
+   "homepage": "https://getmusicbee.com/",
+   "download_url": "https://getmusicbee.com/downloads/",
+   "match": {
+    "exe_names": [
+     "MusicBee.exe"
+    ],
+    "bundle_ids": [],
+    "original_filenames": [
+     "MusicBee.exe"
+    ],
+    "product_names": [
+     "MusicBee"
+    ],
+    "publisher_keywords": [
+     "Steven Mayall"
+    ]
+   }
+  },
+  {
+   "id": "mediainfo",
+   "name": "MediaInfo",
+   "aliases": [
+    "视频参数编码查看器"
+   ],
+   "category": "影音与图像",
+   "summary": "一眼透视任意音视频文件真实编码规格的开源检测小工具，精准展示分辨率、帧率、HDR、真实码率、音轨与封装轨道信息",
+   "tags": [
+    "查看视频真实码率帧率",
+    "检验假4K视频参数",
+    "查看音频采样率位深",
+    "右键查看媒体编码",
+    "开源影音检测"
+   ],
+   "license_type": "开源免费",
+   "portable_available": true,
+   "homepage": "https://mediaarea.net/zh-CN/MediaInfo",
+   "download_url": "https://mediaarea.net/zh-CN/MediaInfo/Download/Windows",
+   "match": {
+    "exe_names": [
+     "MediaInfo.exe",
+     "MediaInfo_GUI.exe"
+    ],
+    "bundle_ids": [],
+    "original_filenames": [
+     "MediaInfo.exe"
+    ],
+    "product_names": [
+     "MediaInfo"
+    ],
+    "publisher_keywords": [
+     "MediaArea"
+    ]
+   }
+  },
+  {
+   "id": "mkvtoolnix",
+   "name": "MKVToolNix",
+   "aliases": [
+    "MKV无损混流封装"
+   ],
+   "category": "影音与图像",
+   "summary": "不重新编码、数秒内无损混流封装/增删 MKV 视频中多国音轨、外挂字幕、章节与封面的开源影视整理标准套件",
+   "tags": [
+    "视频无损内封字幕音轨",
+    "删除多余配音音轨",
+    "MP4无损转MKV",
+    "按章节无损分割视频",
+    "开源混流工具"
+   ],
+   "license_type": "开源免费",
+   "portable_available": true,
+   "homepage": "https://mkvtoolnix.download/",
+   "download_url": "https://mkvtoolnix.download/downloads.html#windows",
+   "match": {
+    "exe_names": [
+     "mkvtoolnix-gui.exe"
+    ],
+    "bundle_ids": [],
+    "original_filenames": [
+     "mkvtoolnix-gui.exe"
+    ],
+    "product_names": [
+     "MKVToolNix"
+    ],
+    "publisher_keywords": [
+     "Moritz Bunkus"
+    ]
+   }
+  },
+  {
+   "id": "subtitle-edit",
+   "name": "Subtitle Edit",
+   "aliases": [
+    "SE字幕编辑器"
+   ],
+   "category": "影音与图像",
+   "summary": "功能最完备的开源视频字幕时间轴制作、调轴校对与格式互转工具，内置音频波形可视化对轴与本地 Whisper 离线语音转字幕",
+   "tags": [
+    "字幕时间轴调整同步",
+    "ASS与SRT字幕互转",
+    "离线AI语音生成字幕",
+    "波形图精准打轴",
+    "双语字幕合并"
+   ],
+   "license_type": "开源免费",
+   "portable_available": true,
+   "homepage": "https://www.nikse.dk/subtitleedit",
+   "download_url": "https://github.com/SubtitleEdit/subtitleedit/releases",
+   "match": {
+    "exe_names": [
+     "SubtitleEdit.exe"
+    ],
+    "bundle_ids": [],
+    "original_filenames": [
+     "SubtitleEdit.exe"
+    ],
+    "product_names": [
+     "Subtitle Edit"
+    ],
+    "publisher_keywords": [
+     "Nikolaj Lynge Olsson"
+    ]
+   }
+  },
+  {
+   "id": "marktext",
+   "name": "MarkText",
+   "aliases": [
+    "开源Typora替代"
+   ],
+   "category": "文档与文本编辑",
+   "summary": "完全免费开源的实时预览所见即所得 Markdown 编辑器，界面清爽专注，支持数学公式 KaTeX、Mermaid 图表与源码模式切换",
+   "tags": [
+    "免费Typora开源平替",
+    "所见即所得Markdown",
+    "公式流程图笔记",
+    "极简沉浸写作",
+    "便携绿色版"
+   ],
+   "license_type": "开源免费",
+   "portable_available": true,
+   "homepage": "https://github.com/marktext/marktext",
+   "download_url": "https://github.com/marktext/marktext/releases",
+   "match": {
+    "exe_names": [
+     "MarkText.exe"
+    ],
+    "bundle_ids": [],
+    "original_filenames": [
+     "MarkText.exe"
+    ],
+    "product_names": [
+     "MarkText"
+    ],
+    "publisher_keywords": [
+     "MarkText"
+    ]
+   }
+  },
+  {
+   "id": "logseq",
+   "name": "Logseq",
+   "aliases": [
+    "大纲双链知识库"
+   ],
+   "category": "文档与文本编辑",
+   "summary": "本地 Markdown 文件优先的开源大纲式双链笔记与个人任务日志系统，特别适合每日闪念记录、学术 PDF 摘录批注与知识回溯",
+   "tags": [
+    "本地大纲双链笔记",
+    "每日工作日志管理",
+    "PDF阅读摘录双向跳转",
+    "纯本地MD文件存储",
+    "开源知识管理"
+   ],
+   "license_type": "开源免费",
+   "portable_available": false,
+   "homepage": "https://logseq.com/",
+   "download_url": "https://github.com/logseq/logseq/releases",
+   "match": {
+    "exe_names": [
+     "Logseq.exe"
+    ],
+    "bundle_ids": [],
+    "original_filenames": [
+     "Logseq.exe"
+    ],
+    "product_names": [
+     "Logseq"
+    ],
+    "publisher_keywords": [
+     "Logseq"
+    ]
+   }
+  },
+  {
+   "id": "siyuan",
+   "name": "思源笔记 (SiYuan)",
+   "aliases": [
+    "SiYuan Note"
+   ],
+   "category": "文档与文本编辑",
+   "summary": "隐私优先、100% 离线可用的开源块级双链个人知识管理系统，兼顾精细排版、SQL 聚合查询与本地完整数据掌控权",
+   "tags": [
+    "国产开源离线双链笔记",
+    "块级引用排版",
+    "本地知识库完全离线",
+    "网页剪藏整理",
+    "便携解压即用"
+   ],
+   "license_type": "开源免费",
+   "portable_available": true,
+   "homepage": "https://b3log.org/siyuan/",
+   "download_url": "https://b3log.org/siyuan/download.html",
+   "match": {
+    "exe_names": [
+     "SiYuan.exe"
+    ],
+    "bundle_ids": [],
+    "original_filenames": [
+     "SiYuan.exe"
+    ],
+    "product_names": [
+     "SiYuan",
+     "思源笔记"
+    ],
+    "publisher_keywords": [
+     "Yunnan Liandi",
+     "B3log"
+    ]
+   }
+  },
+  {
+   "id": "joplin",
+   "name": "Joplin",
+   "aliases": [
+    "Joplin Portable"
+   ],
+   "category": "文档与文本编辑",
+   "summary": "老牌成熟的开源跨平台 Markdown 笔记本与待办清单应用，支持完全离线使用或通过 WebDAV/本地目录端到端加密同步",
+   "tags": [
+    "开源印象笔记替代",
+    "WebDAV加密同步笔记",
+    "网页一键剪藏",
+    "多层级笔记本管理",
+    "支持单文件便携版"
+   ],
+   "license_type": "开源免费",
+   "portable_available": true,
+   "homepage": "https://joplinapp.org/",
+   "download_url": "https://joplinapp.org/help/install/",
+   "match": {
+    "exe_names": [
+     "Joplin.exe",
+     "JoplinPortable.exe"
+    ],
+    "bundle_ids": [],
+    "original_filenames": [
+     "Joplin.exe"
+    ],
+    "product_names": [
+     "Joplin"
+    ],
+    "publisher_keywords": [
+     "Laurent Cozic"
+    ]
+   }
+  },
+  {
+   "id": "okular",
+   "name": "Okular",
+   "aliases": [
+    "KDE开源PDF批注阅读"
+   ],
+   "category": "文档与文本编辑",
+   "summary": "KDE 社区出品的高性能开源通用文档阅读与深度批注工具，阅读大型学术 PDF 流畅锐利，高亮、手写、便签批注完全免费无水印",
+   "tags": [
+    "学术PDF高亮批注",
+    "免费无水印PDF标注",
+    "EPUB与DjVu阅读",
+    "区域表格文字复制",
+    "开源PDF阅读器"
+   ],
+   "license_type": "开源免费",
+   "portable_available": false,
+   "homepage": "https://okular.kde.org/zh-cn/",
+   "download_url": "https://okular.kde.org/zh-cn/download/",
+   "match": {
+    "exe_names": [
+     "okular.exe"
+    ],
+    "bundle_ids": [],
+    "original_filenames": [
+     "okular.exe"
+    ],
+    "product_names": [
+     "Okular"
+    ],
+    "publisher_keywords": [
+     "KDE"
+    ]
+   }
+  },
+  {
+   "id": "pdf-arranger",
+   "name": "PDF Arranger",
+   "aliases": [
+    "PDF页面可视化拼接拆分"
+   ],
+   "category": "文档与文本编辑",
+   "summary": "专注做一件事做到极致的开源轻量 PDF 页面可视化排版小工具：拖入多个 PDF 即可直观拖拽合并、删页、调换顺序、旋转与裁白边",
+   "tags": [
+    "PDF拖拽合并删页",
+    "调整PDF页面顺序",
+    "PDF裁剪白边旋转",
+    "纯离线无水印秒导出",
+    "便携绿色版"
+   ],
+   "license_type": "开源免费",
+   "portable_available": true,
+   "homepage": "https://github.com/pdfarranger/pdfarranger",
+   "download_url": "https://github.com/pdfarranger/pdfarranger/releases",
+   "match": {
+    "exe_names": [
+     "pdfarranger.exe"
+    ],
+    "bundle_ids": [],
+    "original_filenames": [
+     "pdfarranger.exe"
+    ],
+    "product_names": [
+     "PDF Arranger"
+    ],
+    "publisher_keywords": [
+     "pdfarranger"
+    ]
+   }
+  },
+  {
+   "id": "pdfgear",
+   "name": "PDFgear",
+   "aliases": [
+    "免费全功能PDF编辑"
+   ],
+   "category": "文档与文本编辑",
+   "summary": "完全免费无水印无页数限制的全功能本地 PDF 编辑器与格式转换器，直接修改 PDF 原生段落文字、填表签名及转 Word/Excel",
+   "tags": [
+    "直接编辑PDF内部文字",
+    "免费无水印PDF转Word",
+    "PDF合并压缩签名",
+    "无广告全免费",
+    "办公装机工具"
+   ],
+   "license_type": "免费软件",
+   "portable_available": false,
+   "homepage": "https://www.pdfgear.com/zh/",
+   "download_url": "https://www.pdfgear.com/zh/download/",
+   "match": {
+    "exe_names": [
+     "PDFgear.exe",
+     "PDFLauncher.exe"
+    ],
+    "bundle_ids": [],
+    "original_filenames": [
+     "PDFgear.exe"
+    ],
+    "product_names": [
+     "PDFgear"
+    ],
+    "publisher_keywords": [
+     "PDFgear"
+    ]
+   }
+  },
+  {
+   "id": "goldendict-ng",
+   "name": "GoldenDict-ng",
+   "aliases": [
+    "开源离线MDX词典"
+   ],
+   "category": "文档与文本编辑",
+   "summary": "新一代开源纯离线词典聚合查询与屏幕取词神器，兼容 MDX/MDICT、StarDict、DSL 等海量本地权威词库，断网秒查外文献",
+   "tags": [
+    "纯离线本地权威词典",
+    "兼容MDX海量词库",
+    "PDF阅读划词翻译",
+    "断网查单词专业术语",
+    "便携绿色词库"
+   ],
+   "license_type": "开源免费",
+   "portable_available": true,
+   "homepage": "https://xiaoyifang.github.io/goldendict-ng/",
+   "download_url": "https://github.com/xiaoyifang/goldendict-ng/releases",
+   "match": {
+    "exe_names": [
+     "GoldenDict.exe"
+    ],
+    "bundle_ids": [],
+    "original_filenames": [
+     "GoldenDict.exe"
+    ],
+    "product_names": [
+     "GoldenDict-ng",
+     "GoldenDict"
+    ],
+    "publisher_keywords": []
+   }
+  },
+  {
+   "id": "altsnap",
+   "name": "AltSnap",
+   "aliases": [
+    "AltDrag增强版"
+   ],
+   "category": "系统增强与桌面效率",
+   "summary": "仅约 400KB 的神级开源桌面效率小绿软：按住 Alt 键在窗口内部任意位置左键即可直接拖动窗口、右键就近调整大小、滚轮调透明度",
+   "tags": [
+    "按住Alt任意位置拖窗口",
+    "免瞄准边框缩放窗口",
+    "快速置顶调节窗口透明",
+    "Linux窗口手感移植",
+    "超小单文件绿软"
+   ],
+   "license_type": "开源免费",
+   "portable_available": true,
+   "homepage": "https://github.com/RamonUnch/AltSnap",
+   "download_url": "https://github.com/RamonUnch/AltSnap/releases",
+   "match": {
+    "exe_names": [
+     "AltSnap.exe"
+    ],
+    "bundle_ids": [],
+    "original_filenames": [
+     "AltSnap.exe"
+    ],
+    "product_names": [
+     "AltSnap"
+    ],
+    "publisher_keywords": [
+     "RamonUnch"
+    ]
+   }
+  },
+  {
+   "id": "everything-toolbar",
+   "name": "EverythingToolbar",
+   "aliases": [
+    "任务栏Everything搜索框"
+   ],
+   "category": "系统增强与桌面效率",
+   "summary": "将 Everything 的毫秒级全盘文件搜索框直接无缝嵌入 Windows 10/11 系统任务栏，无需切窗口即可按自定义筛选规则秒开文件",
+   "tags": [
+    "任务栏直接秒搜文件",
+    "Everything任务栏集成",
+    "替换Win11迟钝自带搜索",
+    "支持QuickLook空格预览",
+    "开源桌面增强"
+   ],
+   "license_type": "开源免费",
+   "portable_available": false,
+   "homepage": "https://github.com/srwi/EverythingToolbar",
+   "download_url": "https://github.com/srwi/EverythingToolbar/releases",
+   "match": {
+    "exe_names": [
+     "EverythingToolbar.Launcher.exe"
+    ],
+    "bundle_ids": [],
+    "original_filenames": [
+     "EverythingToolbar.Launcher.exe"
+    ],
+    "product_names": [
+     "EverythingToolbar"
+    ],
+    "publisher_keywords": [
+     "Stephan Rumswinkel"
+    ]
+   }
+  },
+  {
+   "id": "windhawk",
+   "name": "Windhawk",
+   "aliases": [
+    "Win11模块化定制神器"
+   ],
+   "category": "系统增强与桌面效率",
+   "summary": "面向 Windows 11 的模块化开源系统深度定制市场，一键安装透明任务栏、任务栏滚轮调音量、标签页中键关闭等数十款社区微调模块",
+   "tags": [
+    "Win11任务栏模块化改造",
+    "恢复任务栏高度与不合并",
+    "任务栏滚轮调系统音量",
+    "资源管理器微调",
+    "开源系统定制"
+   ],
+   "license_type": "开源免费",
+   "portable_available": true,
+   "homepage": "https://windhawk.net/",
+   "download_url": "https://windhawk.net/",
+   "match": {
+    "exe_names": [
+     "windhawk.exe"
+    ],
+    "bundle_ids": [],
+    "original_filenames": [
+     "windhawk.exe"
+    ],
+    "product_names": [
+     "Windhawk"
+    ],
+    "publisher_keywords": [
+     "Ramen Software"
+    ]
+   }
+  },
+  {
+   "id": "sizer",
+   "name": "Sizer",
+   "aliases": [
+    "窗口精确尺寸调整器"
+   ],
+   "category": "系统增强与桌面效率",
+   "summary": "录屏与前端设计必备的百 KB 单文件绿软：右键窗口边框即可一键将任意软件窗口精确缩放到 1920x1080、1280x720 等预设像素尺寸",
+   "tags": [
+    "精确指定窗口像素分辨率",
+    "录屏固定1080P窗口大小",
+    "网页响应式尺寸测试",
+    "超小单文件绿软",
+    "窗口居中对齐"
+   ],
+   "license_type": "个人免费",
+   "portable_available": true,
+   "homepage": "https://www.brianapps.net/sizer4/",
+   "download_url": "https://www.brianapps.net/sizer4/",
+   "match": {
+    "exe_names": [
+     "sizer.exe"
+    ],
+    "bundle_ids": [],
+    "original_filenames": [
+     "sizer.exe"
+    ],
+    "product_names": [
+     "Sizer"
+    ],
+    "publisher_keywords": [
+     "Brian Apps"
+    ]
+   }
+  },
+  {
+   "id": "pasteintofile",
+   "name": "PasteIntoFile",
+   "aliases": [
+    "剪贴板直接存为文件"
+   ],
+   "category": "系统增强与桌面效率",
+   "summary": "补齐 Windows 资源管理器直觉短板的开源小工具：复制一段文字或一张截图后，直接在任意文件夹空白处粘贴即可生成 .png 或 .txt 文件",
+   "tags": [
+    "剪贴板图片直接粘贴成文件",
+    "复制文字直接存为TXT",
+    "免开画图记事本中转保存",
+    "右键粘贴为文件",
+    "开源效率神器"
+   ],
+   "license_type": "开源免费",
+   "portable_available": true,
+   "homepage": "https://github.com/eltos/PasteIntoFile",
+   "download_url": "https://github.com/eltos/PasteIntoFile/releases",
+   "match": {
+    "exe_names": [
+     "PasteIntoFile.exe"
+    ],
+    "bundle_ids": [],
+    "original_filenames": [
+     "PasteIntoFile.exe"
+    ],
+    "product_names": [
+     "PasteIntoFile"
+    ],
+    "publisher_keywords": [
+     "eltos"
+    ]
+   }
+  },
+  {
+   "id": "rime-weasel",
+   "name": "Rime 小狼毫输入法",
+   "aliases": [
+    "Weasel",
+    "中州韵小狼毫"
+   ],
+   "category": "系统增强与桌面效率",
+   "summary": "100% 纯本地离线运行、绝不联网上传任何击键词库的开源神级定制输入法引擎，可自由搭载雾凇拼音、五笔、双拼等高质量开源方案",
+   "tags": [
+    "纯离线零联网隐私输入法",
+    "雾凇拼音双拼五笔定制",
+    "绝不窃取上传打字隐私",
+    "极速响应零弹窗广告",
+    "开源输入法引擎"
+   ],
+   "license_type": "开源免费",
+   "portable_available": false,
+   "homepage": "https://rime.im/",
+   "download_url": "https://rime.im/download/",
+   "match": {
+    "exe_names": [
+     "WeaselDeployer.exe",
+     "WeaselServer.exe"
+    ],
+    "bundle_ids": [],
+    "original_filenames": [
+     "WeaselDeployer.exe"
+    ],
+    "product_names": [
+     "小狼毫输入法",
+     "Weasel"
+    ],
+    "publisher_keywords": [
+     "式恕堂",
+     "Rime"
+    ]
+   }
+  },
+  {
+   "id": "espanso",
+   "name": "Espanso",
+   "aliases": [
+    "开源TextExpander平替"
+   ],
+   "category": "系统增强与桌面效率",
+   "summary": "纯本地配置驱动的跨平台开源文本片段自动展开器，输入简短触发词（如 `:mail`、`:date`）在任意软件中瞬间自动替换为完整模板或动态日期",
+   "tags": [
+    "快捷短语自动展开输入",
+    "常用邮箱地址客服话术秒输",
+    "动态插入当前日期时间",
+    "纯离线YAML文本配置",
+    "跨平台效率"
+   ],
+   "license_type": "开源免费",
+   "portable_available": true,
+   "homepage": "https://espanso.org/",
+   "download_url": "https://espanso.org/install/",
+   "match": {
+    "exe_names": [
+     "espanso.exe",
+     "espansod.exe"
+    ],
+    "bundle_ids": [],
+    "original_filenames": [
+     "espanso.exe"
+    ],
+    "product_names": [
+     "Espanso"
+    ],
+    "publisher_keywords": [
+     "Federico Terzi"
+    ]
+   }
+  },
+  {
+   "id": "deskpins",
+   "name": "DeskPins",
+   "aliases": [
+    "桌面窗口置顶图钉"
+   ],
+   "category": "系统增强与桌面效率",
+   "summary": "经典永流传的几百 KB 窗口置顶图钉小工具，从托盘拖出一枚小红图钉钉在任意窗口标题栏即可让其始终最前置顶显示",
+   "tags": [
+    "任意窗口置顶最前",
+    "图钉置顶计算器参考图",
+    "百KB极简经典绿软",
+    "快捷键一键置顶",
+    "零内存负担"
+   ],
+   "license_type": "开源免费",
+   "portable_available": true,
+   "homepage": "https://efotinis.neocities.org/deskpins/",
+   "download_url": "https://efotinis.neocities.org/deskpins/",
+   "match": {
+    "exe_names": [
+     "deskpins.exe"
+    ],
+    "bundle_ids": [],
+    "original_filenames": [
+     "deskpins.exe"
+    ],
+    "product_names": [
+     "DeskPins"
+    ],
+    "publisher_keywords": [
+     "Elias Fotinis"
+    ]
+   }
+  },
+  {
+   "id": "fancontrol",
+   "name": "FanControl",
+   "aliases": [
+    "机箱风扇静音温控神器"
+   ],
+   "category": "硬件检测与启动盘",
+   "summary": "GitHub 超高口碑的免费高度模块化主板与显卡风扇温控曲线自定义神器，可绑定 CPU+GPU 最高温度联动调速，静音与散热兼得",
+   "tags": [
+    "机箱CPU显卡风扇精准调速",
+    "静音温控曲线自定义",
+    "CPU显卡混合温度联动风扇",
+    "免进BIOS桌面调转速",
+    "绿色便携版"
+   ],
+   "license_type": "个人免费",
+   "portable_available": true,
+   "homepage": "https://getfancontrol.com/",
+   "download_url": "https://github.com/Rem0o/FanControl.Releases/releases",
+   "match": {
+    "exe_names": [
+     "FanControl.exe"
+    ],
+    "bundle_ids": [],
+    "original_filenames": [
+     "FanControl.exe"
+    ],
+    "product_names": [
+     "FanControl"
+    ],
+    "publisher_keywords": [
+     "Remi Mercier"
+    ]
+   }
+  },
+  {
+   "id": "occt",
+   "name": "OCCT",
+   "aliases": [
+    "电源CPU显存全能烤机"
+   ],
+   "category": "硬件检测与启动盘",
+   "summary": "装机排障权威的全能硬件满载压力烤机与报错监测工具，支持 CPU、内存、3D 显卡、显存及电源 (Power) 极限负载测试并精确捕获 WHEA 错误",
+   "tags": [
+    "整机电源满载烤机测试",
+    "排查莫名重启黑屏蓝屏",
+    "显存坏块报错测试",
+    "CPU降压超频稳定性验证",
+    "单文件免安装"
+   ],
+   "license_type": "个人免费",
+   "portable_available": true,
+   "homepage": "https://www.ocbase.com/",
+   "download_url": "https://www.ocbase.com/download",
+   "match": {
+    "exe_names": [
+     "OCCT.exe"
+    ],
+    "bundle_ids": [],
+    "original_filenames": [
+     "OCCT.exe"
+    ],
+    "product_names": [
+     "OCCT"
+    ],
+    "publisher_keywords": [
+     "OCBASE"
+    ]
+   }
+  },
+  {
+   "id": "balena-etcher",
+   "name": "balenaEtcher",
+   "aliases": [
+    "Etcher镜像烧录"
+   ],
+   "category": "硬件检测与启动盘",
+   "summary": "傻瓜式三步带自动写入校验的开源跨平台 Linux / 树莓派 SD 卡与 USB 系统镜像烧录工具，自动屏蔽本机系统硬盘防止误格式化",
+   "tags": [
+    "树莓派SD卡写系统镜像",
+    "Linux启动U盘烧录",
+    "写盘自动校验防损坏",
+    "防误格本机硬盘保护",
+    "开源写盘工具"
+   ],
+   "license_type": "开源免费",
+   "portable_available": true,
+   "homepage": "https://etcher.balena.io/",
+   "download_url": "https://etcher.balena.io/#download-etcher",
+   "match": {
+    "exe_names": [
+     "balenaEtcher.exe"
+    ],
+    "bundle_ids": [],
+    "original_filenames": [
+     "balenaEtcher.exe"
+    ],
+    "product_names": [
+     "balenaEtcher"
+    ],
+    "publisher_keywords": [
+     "Balena"
+    ]
+   }
+  },
+  {
+   "id": "as-ssd-benchmark",
+   "name": "AS SSD Benchmark",
+   "aliases": [
+    "SSD 4K对齐检测跑分"
+   ],
+   "category": "硬件检测与启动盘",
+   "summary": "小巧经典的单文件固态硬盘测速与状态快检绿软，左上角直接以绿色 OK 标明硬盘是否已开启 AHCI/NVMe 驱动与 4K 扇区对齐",
+   "tags": [
+    "检查SSD是否4K对齐",
+    "固态硬盘读写综合打分",
+    "单文件免安装秒开",
+    "新电脑新硬盘快速验机",
+    "老牌测速绿软"
+   ],
+   "license_type": "免费软件",
+   "portable_available": true,
+   "homepage": "https://www.alex-is.de/",
+   "download_url": "https://www.techspot.com/downloads/6014-as-ssd-benchmark.html",
+   "match": {
+    "exe_names": [
+     "AS SSD Benchmark.exe"
+    ],
+    "bundle_ids": [],
+    "original_filenames": [
+     "AS SSD Benchmark.exe"
+    ],
+    "product_names": [
+     "AS SSD Benchmark"
+    ],
+    "publisher_keywords": [
+     "Alex Intelligent Software"
+    ]
+   }
+  },
+  {
+   "id": "usbdeview",
+   "name": "USBDeview",
+   "aliases": [
+    "NirSoft USB设备历史查看"
+   ],
+   "category": "硬件检测与启动盘",
+   "summary": "传奇绿软作者 NirSoft 出品的百 KB 单文件 USB 设备透视工具，列出当前及历史插过的所有 U 盘/外设序列号、供电电流、USB 协议版本并支持安全卸载旧驱动",
+   "tags": [
+    "查看USB接口协议速率与供电",
+    "查询历史插拔U盘记录",
+    "清理冲突失效USB外设驱动",
+    "百KB单文件绿软",
+    "硬件接口排障"
+   ],
+   "license_type": "个人免费",
+   "portable_available": true,
+   "homepage": "https://www.nirsoft.net/utils/usb_devices_view.html",
+   "download_url": "https://www.nirsoft.net/utils/usb_devices_view.html",
+   "match": {
+    "exe_names": [
+     "USBDeview.exe"
+    ],
+    "bundle_ids": [],
+    "original_filenames": [
+     "USBDeview.exe"
+    ],
+    "product_names": [
+     "USBDeview"
+    ],
+    "publisher_keywords": [
+     "NirSoft"
+    ]
+   }
+  },
+  {
+   "id": "batteryinfoview",
+   "name": "BatteryInfoView",
+   "aliases": [
+    "笔记本电池损耗率查询"
+   ],
+   "category": "硬件检测与启动盘",
+   "summary": "NirSoft 出品的超小单文件笔记本电池深度体检绿软，精确读取出厂设计容量、当前满充容量、电池健康损耗百分比及实时充放电瓦数",
+   "tags": [
+    "查笔记本电池健康度损耗率",
+    "查看实时充电放电功率瓦数",
+    "二手笔记本验机查电池",
+    "百KB单文件免安装",
+    "充放电日志记录"
+   ],
+   "license_type": "个人免费",
+   "portable_available": true,
+   "homepage": "https://www.nirsoft.net/utils/battery_information_view.html",
+   "download_url": "https://www.nirsoft.net/utils/battery_information_view.html",
+   "match": {
+    "exe_names": [
+     "BatteryInfoView.exe"
+    ],
+    "bundle_ids": [],
+    "original_filenames": [
+     "BatteryInfoView.exe"
+    ],
+    "product_names": [
+     "BatteryInfoView"
+    ],
+    "publisher_keywords": [
+     "NirSoft"
+    ]
+   }
+  },
+  {
+   "id": "simplewall",
+   "name": "simplewall",
+   "aliases": [
+    "轻量禁止软件联网防火墙"
+   ],
+   "category": "进程诊断与网络工具",
+   "summary": "仅约 800KB 的硬核开源轻量级 Windows 底层过滤平台 (WFP) 防火墙管理工具，默认或按名单一键彻底切断流氓软件的后台偷偷联网",
+   "tags": [
+    "禁止指定单机软件联网",
+    "拦截流氓软件后台上传弹窗",
+    "轻量WFP底层防火墙控制",
+    "新程序联网实时弹窗拦截",
+    "便携绿色模式"
+   ],
+   "license_type": "开源免费",
+   "portable_available": true,
+   "homepage": "https://github.com/henrypp/simplewall",
+   "download_url": "https://github.com/henrypp/simplewall/releases",
+   "match": {
+    "exe_names": [
+     "simplewall.exe"
+    ],
+    "bundle_ids": [],
+    "original_filenames": [
+     "simplewall.exe"
+    ],
+    "product_names": [
+     "simplewall"
+    ],
+    "publisher_keywords": [
+     "Henry++"
+    ]
+   }
+  },
+  {
+   "id": "openark",
+   "name": "OpenArk",
+   "aliases": [
+    "开源反内核ARK诊断工具"
+   ],
+   "category": "进程诊断与网络工具",
+   "summary": "开源免费的 Windows 反内核木马、进程/线程/DLL/句柄查看与文件强力解锁一体式安全诊断工具箱，单文件免安装即点即用",
+   "tags": [
+    "查看进程内核驱动钩子",
+    "解除被占用无法删除的文件",
+    "排查隐藏木马进程自启",
+    "单文件开源ARK工具",
+    "安全应急响应"
+   ],
+   "license_type": "开源免费",
+   "portable_available": true,
+   "homepage": "https://openark.blackint3.com/",
+   "download_url": "https://github.com/BlackINT3/OpenArk/releases",
+   "match": {
+    "exe_names": [
+     "OpenArk64.exe",
+     "OpenArk32.exe"
+    ],
+    "bundle_ids": [],
+    "original_filenames": [
+     "OpenArk64.exe"
+    ],
+    "product_names": [
+     "OpenArk"
+    ],
+    "publisher_keywords": [
+     "BlackINT3"
+    ]
+   }
+  },
+  {
+   "id": "dependencies",
+   "name": "Dependencies",
+   "aliases": [
+    "现代版Dependency Walker",
+    "查缺失DLL"
+   ],
+   "category": "进程诊断与网络工具",
+   "summary": "经典 Dependency Walker 的现代开源重写版，当某个绿色软件报“找不到由于缺少某某 .dll 无法启动”时，拖入即可层层定位缺失哪个运行库",
+   "tags": [
+    "排查exe缺少哪个DLL打不开",
+    "分析PE程序动态库依赖树",
+    "解决0xc000007b启动报错",
+    "开发打包依赖核查",
+    "单目录开源绿软"
+   ],
+   "license_type": "开源免费",
+   "portable_available": true,
+   "homepage": "https://github.com/lucasg/Dependencies",
+   "download_url": "https://github.com/lucasg/Dependencies/releases",
+   "match": {
+    "exe_names": [
+     "DependenciesGui.exe"
+    ],
+    "bundle_ids": [],
+    "original_filenames": [
+     "DependenciesGui.exe"
+    ],
+    "product_names": [
+     "Dependencies"
+    ],
+    "publisher_keywords": [
+     "lucasg"
+    ]
+   }
+  },
+  {
+   "id": "sniffnet",
+   "name": "Sniffnet",
+   "aliases": [
+    "Rust可视化流量监控"
+   ],
+   "category": "进程诊断与网络工具",
+   "summary": "Rust 编写的界面直观优雅的跨平台开源实时网络流量仪表盘，无需深奥抓包知识即可一眼看清本机正在和哪些国家 IP、域名及应用产生流量",
+   "tags": [
+    "可视化实时联网流量监控",
+    "查看电脑后台连了哪些IP国家",
+    "异常偷跑流量一眼发现",
+    "Rust极低资源占用",
+    "高颜值网络仪表盘"
+   ],
+   "license_type": "开源免费",
+   "portable_available": true,
+   "homepage": "https://sniffnet.net/",
+   "download_url": "https://sniffnet.net/#download",
+   "match": {
+    "exe_names": [
+     "sniffnet.exe"
+    ],
+    "bundle_ids": [],
+    "original_filenames": [
+     "sniffnet.exe"
+    ],
+    "product_names": [
+     "Sniffnet"
+    ],
+    "publisher_keywords": [
+     "GyulyVGC"
+    ]
+   }
+  },
+  {
+   "id": "currports",
+   "name": "CurrPorts",
+   "aliases": [
+    "NirSoft端口连接查看"
+   ],
+   "category": "进程诊断与网络工具",
+   "summary": "NirSoft 出品的百 KB 单文件实时 TCP/UDP 端口连接查看器，列出每个端口对应的本地软件路径、远程 IP，并支持右键直接切断可疑连接",
+   "tags": [
+    "单文件快速查端口被谁占用",
+    "右键强制断开程序异常TCP连接",
+    "高亮标记新建网络连接",
+    "百KB免安装运维必备",
+    "导出连接报告"
+   ],
+   "license_type": "个人免费",
+   "portable_available": true,
+   "homepage": "https://www.nirsoft.net/utils/cports.html",
+   "download_url": "https://www.nirsoft.net/utils/cports.html",
+   "match": {
+    "exe_names": [
+     "cports.exe"
+    ],
+    "bundle_ids": [],
+    "original_filenames": [
+     "cports.exe"
+    ],
+    "product_names": [
+     "CurrPorts"
+    ],
+    "publisher_keywords": [
+     "NirSoft"
+    ]
+   }
+  },
+  {
+   "id": "tabby",
+   "name": "Tabby",
+   "aliases": [
+    "Terminus开源SSH终端"
+   ],
+   "category": "进程诊断与网络工具",
+   "summary": "界面高度现代化的开源跨平台终端与 SSH / Telnet / 串口连接客户端，内置直觉式 SFTP 文件传输面板、分屏标签与命令历史记忆",
+   "tags": [
+    "高颜值SSH远程服务器终端",
+    "内置SFTP拖拽上传下载",
+    "COM串口硬件调试终端",
+    "PowerShell多标签美化终端",
+    "支持便携版"
+   ],
+   "license_type": "开源免费",
+   "portable_available": true,
+   "homepage": "https://tabby.sh/",
+   "download_url": "https://github.com/Eugeny/tabby/releases",
+   "match": {
+    "exe_names": [
+     "Tabby.exe"
+    ],
+    "bundle_ids": [],
+    "original_filenames": [
+     "Tabby.exe"
+    ],
+    "product_names": [
+     "Tabby"
+    ],
+    "publisher_keywords": [
+     "Eugeny"
+    ]
+   }
+  },
+  {
+   "id": "rustdesk",
+   "name": "RustDesk",
+   "aliases": [
+    "开源单文件远程协助"
+   ],
+   "category": "进程诊断与网络工具",
+   "summary": "开箱即用、支持单文件免安装直接运行且可完全自建私有中继服务器的开源远程桌面协助神器，不限速无商业强制登录套路",
+   "tags": [
+    "开源免费远程桌面控制",
+    "单文件免安装发给家人远程帮修",
+    "支持自建私有内网中继服务器",
+    "远程文件高速互传",
+    "ToDesk向日葵开源替代"
+   ],
+   "license_type": "开源免费",
+   "portable_available": true,
+   "homepage": "https://rustdesk.com/zh/",
+   "download_url": "https://github.com/rustdesk/rustdesk/releases",
+   "match": {
+    "exe_names": [
+     "rustdesk.exe"
+    ],
+    "bundle_ids": [],
+    "original_filenames": [
+     "rustdesk.exe"
+    ],
+    "product_names": [
+     "RustDesk"
+    ],
+    "publisher_keywords": [
+     "RustDesk"
+    ]
+   }
+  },
+  {
+   "id": "winmtr",
+   "name": "WinMTR",
+   "aliases": [
+    "路由追踪丢包测试"
+   ],
+   "category": "进程诊断与网络工具",
+   "summary": "将 Ping 与 Traceroute 合二为一的开源单文件网络链路排障神器，持续统计到达目标服务器每一跳路由节点的延迟与丢包率百分比",
+   "tags": [
+    "排查宽带游戏跳Ping丢包节点",
+    "路由追踪每跳丢包率统计",
+    "服务器网络质量测试",
+    "单文件免安装秒开",
+    "运维网络诊断"
+   ],
+   "license_type": "开源免费",
+   "portable_available": true,
+   "homepage": "https://github.com/White-Tiger/WinMTR",
+   "download_url": "https://github.com/White-Tiger/WinMTR/releases",
+   "match": {
+    "exe_names": [
+     "WinMTR.exe",
+     "WinMTR64.exe"
+    ],
+    "bundle_ids": [],
+    "original_filenames": [
+     "WinMTR.exe"
+    ],
+    "product_names": [
+     "WinMTR"
+    ],
+    "publisher_keywords": []
+   }
+  },
+  {
+   "id": "devtoys",
+   "name": "DevToys",
+   "aliases": [
+    "开发者离线瑞士军刀"
+   ],
+   "category": "开发与数据调试",
+   "summary": "号称“开发者的离线瑞士军刀”：纯本地一站式集合 JSON 格式化、JWT 解码、时间戳转换、Base64/URL 编解码、正则测试与哈希比对，杜绝把敏感配置粘到在线网站泄密",
+   "tags": [
+    "离线JSON格式化校验",
+    "Base64与时间戳本地转换",
+    "JWT令牌离线解码防泄密",
+    "正则表达式实时高亮测试",
+    "开发日常离线百宝箱"
+   ],
+   "license_type": "开源免费",
+   "portable_available": true,
+   "homepage": "https://devtoys.app/",
+   "download_url": "https://devtoys.app/download",
+   "match": {
+    "exe_names": [
+     "DevToys.exe"
+    ],
+    "bundle_ids": [],
+    "original_filenames": [
+     "DevToys.exe"
+    ],
+    "product_names": [
+     "DevToys"
+    ],
+    "publisher_keywords": [
+     "DevToys"
+    ]
+   }
+  },
+  {
+   "id": "dbeaver",
+   "name": "DBeaver Community",
+   "aliases": [
+    "开源全能数据库管理"
+   ],
+   "category": "开发与数据调试",
+   "summary": "全球最受欢迎的开源通用数据库图形化管理客户端，一套工具通吃 MySQL、PostgreSQL、SQLite、Oracle、SQL Server、ClickHouse 与 DuckDB",
+   "tags": [
+    "全能数据库可视化客户端",
+    "连接MySQL与PostgreSQL",
+    "生成ER表关系图与导数据",
+    "SQL智能补全查询",
+    "支持免安装ZIP便携包"
+   ],
+   "license_type": "开源免费",
+   "portable_available": true,
+   "homepage": "https://dbeaver.io/",
+   "download_url": "https://dbeaver.io/download/",
+   "match": {
+    "exe_names": [
+     "dbeaver.exe"
+    ],
+    "bundle_ids": [],
+    "original_filenames": [
+     "dbeaver.exe"
+    ],
+    "product_names": [
+     "DBeaver"
+    ],
+    "publisher_keywords": [
+     "DBeaver"
+    ]
+   }
+  },
+  {
+   "id": "sqlitebrowser",
+   "name": "DB Browser for SQLite",
+   "aliases": [
+    "SQLiteBrowser",
+    "查看本地db数据库文件"
+   ],
+   "category": "开发与数据调试",
+   "summary": "轻量零配置的开源 SQLite 本地数据库文件（.db / .sqlite / .sqlite3）可视化浏览器与表格编辑器，像看 Excel 一样直接查看修改软件本地数据库",
+   "tags": [
+    "直接打开查看.db与.sqlite文件",
+    "可视化编辑本地SQLite表格",
+    "免搭服务双击即查数据",
+    "导出SQL与CSV数据",
+    "支持绿色便携版"
+   ],
+   "license_type": "开源免费",
+   "portable_available": true,
+   "homepage": "https://sqlitebrowser.org/",
+   "download_url": "https://sqlitebrowser.org/dl/",
+   "match": {
+    "exe_names": [
+     "DB Browser for SQLite.exe"
+    ],
+    "bundle_ids": [],
+    "original_filenames": [
+     "DB Browser for SQLite.exe"
+    ],
+    "product_names": [
+     "DB Browser for SQLite"
+    ],
+    "publisher_keywords": [
+     "DB Browser for SQLite"
+    ]
+   }
+  },
+  {
+   "id": "heidisql",
+   "name": "HeidiSQL",
+   "aliases": [
+    "轻量开源MySQL管理"
+   ],
+   "category": "开发与数据调试",
+   "summary": "纯原生编写、启动快如闪电且内存占用极小的开源数据库客户端，管理 MySQL / MariaDB / PostgreSQL / SQL Server / SQLite 极其轻快顺手",
+   "tags": [
+    "超轻量秒开MySQL客户端",
+    "Navicat免费开源轻量替代",
+    "跨库表结构数据同步导出",
+    "SSH隧道直连数据库",
+    "官方单目录便携版"
+   ],
+   "license_type": "开源免费",
+   "portable_available": true,
+   "homepage": "https://www.heidisql.com/",
+   "download_url": "https://www.heidisql.com/download.php",
+   "match": {
+    "exe_names": [
+     "heidisql.exe"
+    ],
+    "bundle_ids": [],
+    "original_filenames": [
+     "heidisql.exe"
+    ],
+    "product_names": [
+     "HeidiSQL"
+    ],
+    "publisher_keywords": [
+     "Ansgar Becker"
+    ]
+   }
+  },
+  {
+   "id": "bruno",
+   "name": "Bruno",
+   "aliases": [
+    "纯本地开源API调试器"
+   ],
+   "category": "开发与数据调试",
+   "summary": "颠覆云端绑架潮流的纯离线本地文件优先开源 API 接口调试客户端，接口集合直接以纯文本保存在本地文件夹并用 Git 协同，绝不强制注册登录",
+   "tags": [
+    "纯离线开源Postman平替",
+    "不强制登录不上传接口密钥",
+    "API接口集合直接Git版本管理",
+    "REST与GraphQL接口调试",
+    "轻量便携版"
+   ],
+   "license_type": "开源免费",
+   "portable_available": true,
+   "homepage": "https://www.usebruno.com/",
+   "download_url": "https://www.usebruno.com/downloads",
+   "match": {
+    "exe_names": [
+     "Bruno.exe"
+    ],
+    "bundle_ids": [],
+    "original_filenames": [
+     "Bruno.exe"
+    ],
+    "product_names": [
+     "Bruno"
+    ],
+    "publisher_keywords": [
+     "Anoop M D",
+     "Bruno"
+    ]
+   }
+  },
+  {
+   "id": "hxd",
+   "name": "HxD Hex Editor",
+   "aliases": [
+    "极速十六进制编辑器"
+   ],
+   "category": "开发与数据调试",
+   "summary": "极致性能的经典免费十六进制二进制文件、物理磁盘扇区与进程内存编辑器，秒开数十 GB 的超大二进制镜像文件依然丝滑零卡顿",
+   "tags": [
+    "秒开超大二进制十六进制文件",
+    "查看修改文件头Magic字节",
+    "磁盘扇区与内存二进制查看",
+    "二进制文件逐字节对比校验",
+    "官方绿色便携版"
+   ],
+   "license_type": "个人免费",
+   "portable_available": true,
+   "homepage": "https://mh-nexus.de/en/hxd/",
+   "download_url": "https://mh-nexus.de/en/downloads.php?product=HxD20",
+   "match": {
+    "exe_names": [
+     "HxD.exe",
+     "HxD64.exe"
+    ],
+    "bundle_ids": [],
+    "original_filenames": [
+     "HxD.exe"
+    ],
+    "product_names": [
+     "HxD Hex Editor",
+     "HxD"
+    ],
+    "publisher_keywords": [
+     "Maël Hörz"
+    ]
+   }
+  },
+  {
+   "id": "imhex",
+   "name": "ImHex",
+   "aliases": [
+    "现代逆向十六进制分析器"
+   ],
+   "category": "开发与数据调试",
+   "summary": "面向逆向工程与二进制协议分析的现代开源十六进制编辑器，支持用类 C 模式语言彩色高亮解析文件结构体、计算信息熵分布与内置反汇编视图",
+   "tags": [
+    "二进制结构体彩色解析查看",
+    "逆向工程固件二进制分析",
+    "内置文件格式模板解析",
+    "计算文件加密压缩熵图",
+    "官方免安装便携版"
+   ],
+   "license_type": "开源免费",
+   "portable_available": true,
+   "homepage": "https://imhex.werwolv.net/",
+   "download_url": "https://github.com/WerWolv/ImHex/releases",
+   "match": {
+    "exe_names": [
+     "imhex-gui.exe",
+     "imhex.exe"
+    ],
+    "bundle_ids": [],
+    "original_filenames": [
+     "imhex-gui.exe"
+    ],
+    "product_names": [
+     "ImHex"
+    ],
+    "publisher_keywords": [
+     "WerWolv"
+    ]
+   }
+  },
+  {
+   "id": "zeal",
+   "name": "Zeal",
+   "aliases": [
+    "离线API开发文档浏览器"
+   ],
+   "category": "开发与数据调试",
+   "summary": "100% 纯离线编程 API 开发文档速查浏览器（macOS Dash 的开源 Windows/Linux 对标版），一键下载 200+ 种语言框架离线文档集，断网按快捷键秒查函数",
+   "tags": [
+    "纯离线编程API文档速查",
+    "断网查Python/Rust/C++/MDN文档",
+    "Windows版开源Dash替代",
+    "全局热键秒呼出查函数",
+    "官方绿色便携版"
+   ],
+   "license_type": "开源免费",
+   "portable_available": true,
+   "homepage": "https://zealdocs.org/",
+   "download_url": "https://zealdocs.org/download.html",
+   "match": {
+    "exe_names": [
+     "zeal.exe"
+    ],
+    "bundle_ids": [],
+    "original_filenames": [
+     "zeal.exe"
+    ],
+    "product_names": [
+     "Zeal"
+    ],
+    "publisher_keywords": [
+     "Oleg Shparber",
+     "Zeal"
+    ]
+   }
+  },
+  {
+   "id": "gitextensions",
+   "name": "Git Extensions",
+   "aliases": [
+    "开源Git图形界面"
+   ],
+   "category": "开发与数据调试",
+   "summary": "功能极其扎实纯粹的 Windows 开源免费 Git 图形化版本控制客户端，提交历史分支图清晰直观、交互式变基与冲突解决顺手零套路",
+   "tags": [
+    "免费开源Git图形客户端",
+    "清晰查看Git分支提交树",
+    "可视化暂存变基与解冲突",
+    "与资源管理器及VS集成",
+    "支持绿色便携包"
+   ],
+   "license_type": "开源免费",
+   "portable_available": true,
+   "homepage": "https://gitextensions.github.io/",
+   "download_url": "https://github.com/gitextensions/gitextensions/releases",
+   "match": {
+    "exe_names": [
+     "GitExtensions.exe"
+    ],
+    "bundle_ids": [],
+    "original_filenames": [
+     "GitExtensions.exe"
+    ],
+    "product_names": [
+     "Git Extensions"
+    ],
+    "publisher_keywords": [
+     "Git Extensions"
+    ]
+   }
+  },
+  {
+   "id": "veracrypt",
+   "name": "VeraCrypt",
+   "aliases": [
+    "TrueCrypt继任磁盘加密"
+   ],
+   "category": "安全加密与备份同步",
+   "summary": "全球公认安全审计最严格的开源磁盘加密标准工具（TrueCrypt 正统继任者），可创建加密虚拟磁盘文件（挂载成盘符使用，卸载即彻底锁死）或加密整个移动硬盘",
+   "tags": [
+    "创建高强度加密虚拟保险盘",
+    "加密整个U盘与移动硬盘",
+    "敏感证件合同纯本地军工级加密",
+    "支持隐藏加密卷防胁迫",
+    "支持便携旅行模式"
+   ],
+   "license_type": "开源免费",
+   "portable_available": true,
+   "homepage": "https://www.veracrypt.fr/",
+   "download_url": "https://www.veracrypt.fr/en/Downloads.html",
+   "match": {
+    "exe_names": [
+     "VeraCrypt.exe"
+    ],
+    "bundle_ids": [],
+    "original_filenames": [
+     "VeraCrypt.exe"
+    ],
+    "product_names": [
+     "VeraCrypt"
+    ],
+    "publisher_keywords": [
+     "IDRIX"
+    ]
+   }
+  },
+  {
+   "id": "cryptomator",
+   "name": "Cryptomator",
+   "aliases": [
+    "网盘本地加密保险箱"
+   ],
+   "category": "安全加密与备份同步",
+   "summary": "专为百度网盘/OneDrive/阿里云盘等云存储设计的开源本地透明加密保险库：文件在您本机逐个完成 AES 加密后再同步上网盘，网盘服务商永远无法窥探内容",
+   "tags": [
+    "网盘同步前本地透明加密",
+    "防止网盘扫描和谐或隐私泄露",
+    "挂载为本地虚拟盘无感读写",
+    "开源经独立密码学审计",
+    "支持便携版"
+   ],
+   "license_type": "开源免费",
+   "portable_available": true,
+   "homepage": "https://cryptomator.org/",
+   "download_url": "https://cryptomator.org/downloads/",
+   "match": {
+    "exe_names": [
+     "Cryptomator.exe"
+    ],
+    "bundle_ids": [],
+    "original_filenames": [
+     "Cryptomator.exe"
+    ],
+    "product_names": [
+     "Cryptomator"
+    ],
+    "publisher_keywords": [
+     "Skymatic"
+    ]
+   }
+  },
+  {
+   "id": "picocrypt",
+   "name": "Picocrypt",
+   "aliases": [
+    "单文件拖拽文件加密器"
+   ],
+   "category": "安全加密与备份同步",
+   "summary": "体积极小、采用现代 XChaCha20 + Argon2id 顶级密码学算法的开源单文件拖拽加密小工具，无需建复杂容器，把任意文件拖进去设密码秒变加密包",
+   "tags": [
+    "单文件极简拖拽加密解密",
+    "重要压缩包备份加高强度密码",
+    "自带Reed-Solomon抗磁盘损坏恢复",
+    "几MB单文件免安装随身带",
+    "开源现代密码学"
+   ],
+   "license_type": "开源免费",
+   "portable_available": true,
+   "homepage": "https://github.com/Picocrypt/Picocrypt",
+   "download_url": "https://github.com/Picocrypt/Picocrypt/releases",
+   "match": {
+    "exe_names": [
+     "Picocrypt.exe"
+    ],
+    "bundle_ids": [],
+    "original_filenames": [
+     "Picocrypt.exe"
+    ],
+    "product_names": [
+     "Picocrypt"
+    ],
+    "publisher_keywords": [
+     "Evan Su",
+     "Picocrypt"
+    ]
+   }
+  },
+  {
+   "id": "syncthing",
+   "name": "Syncthing / SyncTrayzor",
+   "aliases": [
+    "SyncTrayzor",
+    "P2P多设备文件夹同步"
+   ],
+   "category": "安全加密与备份同步",
+   "summary": "去中心化点对点开源文件夹实时双向/单向同步神器，无需购买任何公网云盘，在家中台式机、公司笔记本、NAS 与安卓手机间通过加密直连自动实时同步目录",
+   "tags": [
+    "多台电脑手机去中心化实时同步",
+    "不经过第三方云盘无限容量同步",
+    "Obsidian本地笔记多端免费同步",
+    "局域网满速直连增量传输",
+    "单文件开源无服务端"
+   ],
+   "license_type": "开源免费",
+   "portable_available": true,
+   "homepage": "https://syncthing.net/",
+   "download_url": "https://syncthing.net/downloads/",
+   "match": {
+    "exe_names": [
+     "syncthing.exe",
+     "SyncTrayzor.exe"
+    ],
+    "bundle_ids": [],
+    "original_filenames": [
+     "syncthing.exe",
+     "SyncTrayzor.exe"
+    ],
+    "product_names": [
+     "Syncthing",
+     "SyncTrayzor"
+    ],
+    "publisher_keywords": [
+     "Syncthing"
+    ]
+   }
+  },
+  {
+   "id": "duplicati",
+   "name": "Duplicati",
+   "aliases": [
+    "开源定时增量加密备份"
+   ],
+   "category": "安全加密与备份同步",
+   "summary": "支持块级增量去重与客户端 AES-256 加密的开源自动化定时备份系统，可将重要工作目录按计划增量加密备份到移动硬盘、NAS (SFTP/SMB) 或对象存储",
+   "tags": [
+    "重要工作资料定时自动增量备份",
+    "块级去重节省数倍备份空间",
+    "备份前本地加密上传NAS或云桶",
+    "随时按历史时间点还原旧版本",
+    "开源数据防丢"
+   ],
+   "license_type": "开源免费",
+   "portable_available": true,
+   "homepage": "https://duplicati.com/",
+   "download_url": "https://duplicati.com/download",
+   "match": {
+    "exe_names": [
+     "Duplicati.GUI.TrayIcon.exe"
+    ],
+    "bundle_ids": [],
+    "original_filenames": [
+     "Duplicati.GUI.TrayIcon.exe"
+    ],
+    "product_names": [
+     "Duplicati"
+    ],
+    "publisher_keywords": [
+     "Duplicati"
+    ]
+   }
+  },
+  {
+   "id": "kleopatra",
+   "name": "Gpg4win (Kleopatra)",
+   "aliases": [
+    "GPG证书管理与签名校验"
+   ],
+   "category": "安全加密与备份同步",
+   "summary": "Windows 官方标准 OpenPGP 非对称公私钥加密与数字签名证书管理套件，用于生成 GPG 密钥对、对敏感文件加密以及校验下载软件的 `.asc/.sig` 官方签名防篡改",
+   "tags": [
+    "校验下载软件PGP数字签名防篡改",
+    "生成管理GPG公私钥证书",
+    "Git提交GPG签名认证",
+    "公钥非对称加密机密文件",
+    "开源密码学标准套件"
+   ],
+   "license_type": "开源免费",
+   "portable_available": false,
+   "homepage": "https://www.gpg4win.org/",
+   "download_url": "https://www.gpg4win.org/download.html",
+   "match": {
+    "exe_names": [
+     "kleopatra.exe"
+    ],
+    "bundle_ids": [],
+    "original_filenames": [
+     "kleopatra.exe"
+    ],
+    "product_names": [
+     "Kleopatra",
+     "Gpg4win"
+    ],
+    "publisher_keywords": [
+     "g10 Code",
+     "Gpg4win"
+    ]
+   }
+  },
+  {
+   "id": "ente-auth",
+   "name": "Ente Auth",
+   "aliases": [
+    "桌面开源2FA二步验证器"
+   ],
+   "category": "安全加密与备份同步",
+   "summary": "颜值与安全性兼备的开源两步验证码（2FA / TOTP）桌面与跨端管理器，支持 100% 纯离线不注册账号本地使用及随时明文/加密导出全部验证码种子备份",
+   "tags": [
+    "电脑桌面直接查看复制2FA验证码",
+    "支持纯离线免账号使用TOTP",
+    "随时无锁定导出备份二步验证密钥",
+    "Google Authenticator开源替代",
+    "防手机丢失锁死账号"
+   ],
+   "license_type": "开源免费",
+   "portable_available": true,
+   "homepage": "https://ente.io/auth/",
+   "download_url": "https://github.com/ente-io/ente/releases",
+   "match": {
+    "exe_names": [
+     "auth.exe",
+     "Ente Auth.exe"
+    ],
+    "bundle_ids": [],
+    "original_filenames": [
+     "auth.exe"
+    ],
+    "product_names": [
+     "Ente Auth"
+    ],
+    "publisher_keywords": [
+     "Ente"
+    ]
+   }
+  },
+  {
+   "id": "blender",
+   "name": "Blender",
+   "aliases": [],
+   "category": "影音与图像",
+   "summary": "开源免费的专业级 3D 建模、雕刻、渲染、动画与视频合成全能创作套件，Cycles/EEVEE 双渲染引擎媲美商业软件",
+   "tags": [
+    "3D建模渲染",
+    "开源C4D替代",
+    "角色雕刻动画",
+    "产品渲染出图",
+    "视频合成剪辑"
+   ],
+   "license_type": "开源免费",
+   "portable_available": true,
+   "homepage": "https://www.blender.org/",
+   "download_url": "https://www.blender.org/download/",
+   "match": {
+    "exe_names": [
+     "blender.exe"
+    ],
+    "bundle_ids": [],
+    "original_filenames": [
+     "blender.exe"
+    ],
+    "product_names": [
+     "Blender"
+    ],
+    "publisher_keywords": []
+   }
+  },
+  {
+   "id": "kdenlive",
+   "name": "Kdenlive",
+   "aliases": [],
+   "category": "影音与图像",
+   "summary": "KDE 社区出品的开源多轨非线性视频剪辑软件，支持代理剪辑、关键帧特效、语音识别生成字幕与丰富转场，免费无水印",
+   "tags": [
+    "开源视频剪辑",
+    "多轨非线编辑",
+    "免费无水印导出",
+    "关键帧特效转场",
+    "语音自动生成字幕"
+   ],
+   "license_type": "开源免费",
+   "portable_available": true,
+   "homepage": "https://kdenlive.org/",
+   "download_url": "https://kdenlive.org/download/",
+   "match": {
+    "exe_names": [
+     "kdenlive.exe"
+    ],
+    "bundle_ids": [],
+    "original_filenames": [
+     "kdenlive.exe"
+    ],
+    "product_names": [
+     "Kdenlive"
+    ],
+    "publisher_keywords": []
+   }
+  },
+  {
+   "id": "shotcut",
+   "name": "Shotcut",
+   "aliases": [],
+   "category": "影音与图像",
+   "summary": "轻量跨平台开源视频剪辑器，基于 FFmpeg 原生支持数百种音视频格式免转码导入，提供时间线剪辑、滤镜调色与 4K 导出",
+   "tags": [
+    "轻量开源视频剪辑",
+    "免转码直接剪辑",
+    "视频滤镜调色",
+    "4K视频导出",
+    "便携免安装"
+   ],
+   "license_type": "开源免费",
+   "portable_available": true,
+   "homepage": "https://shotcut.org/",
+   "download_url": "https://shotcut.org/download/",
+   "match": {
+    "exe_names": [
+     "shotcut.exe"
+    ],
+    "bundle_ids": [],
+    "original_filenames": [
+     "shotcut.exe"
+    ],
+    "product_names": [
+     "Shotcut"
+    ],
+    "publisher_keywords": []
+   }
+  },
+  {
+   "id": "davinci-resolve",
+   "name": "DaVinci Resolve",
+   "aliases": [],
+   "category": "影音与图像",
+   "summary": "好莱坞级专业调色、剪辑、Fusion 特效与 Fairlight 音频后期一体化软件，免费版功能已足够绝大多数个人创作者使用",
+   "tags": [
+    "专业视频调色",
+    "影视级剪辑",
+    "免费版功能强大",
+    "特效合成",
+    "音频后期混音"
+   ],
+   "license_type": "免费增值",
+   "portable_available": false,
+   "homepage": "https://www.blackmagicdesign.com/cn/products/davinciresolve",
+   "download_url": "https://www.blackmagicdesign.com/cn/products/davinciresolve",
+   "match": {
+    "exe_names": [
+     "Resolve.exe"
+    ],
+    "bundle_ids": [],
+    "original_filenames": [
+     "Resolve.exe"
+    ],
+    "product_names": [
+     "DaVinci Resolve"
+    ],
+    "publisher_keywords": []
+   }
+  },
+  {
+   "id": "darktable",
+   "name": "darktable",
+   "aliases": [],
+   "category": "影音与图像",
+   "summary": "开源专业 RAW 照片冲印与非破坏性后期管理软件，提供场景参考色彩管线、局部蒙版与镜头校正，是 Lightroom 的开源替代",
+   "tags": [
+    "RAW照片后期",
+    "开源Lightroom替代",
+    "非破坏性调色",
+    "相机照片管理",
+    "镜头畸变校正"
+   ],
+   "license_type": "开源免费",
+   "portable_available": false,
+   "homepage": "https://www.darktable.org/",
+   "download_url": "https://www.darktable.org/install/",
+   "match": {
+    "exe_names": [
+     "darktable.exe"
+    ],
+    "bundle_ids": [],
+    "original_filenames": [
+     "darktable.exe"
+    ],
+    "product_names": [
+     "darktable"
+    ],
+    "publisher_keywords": []
+   }
+  },
+  {
+   "id": "digikam",
+   "name": "digiKam",
+   "aliases": [],
+   "category": "影音与图像",
+   "summary": "KDE 出品的开源海量照片资产管理系统，支持人脸识别分组、标签评级、地图浏览拍摄地点与重复照片查找",
+   "tags": [
+    "海量照片整理",
+    "人脸识别分类",
+    "照片标签评级",
+    "地图浏览拍摄地点",
+    "开源相册管理"
+   ],
+   "license_type": "开源免费",
+   "portable_available": false,
+   "homepage": "https://www.digikam.org/",
+   "download_url": "https://www.digikam.org/download/",
+   "match": {
+    "exe_names": [
+     "digikam.exe"
+    ],
+    "bundle_ids": [],
+    "original_filenames": [
+     "digikam.exe"
+    ],
+    "product_names": [
+     "digiKam"
+    ],
+    "publisher_keywords": []
+   }
+  },
+  {
+   "id": "zotero",
+   "name": "Zotero",
+   "aliases": [],
+   "category": "文档与文本编辑",
+   "summary": "开源免费的学术文献管理与引用工具，一键抓取论文元数据与 PDF，内置阅读批注，并在 Word/LibreOffice 中自动生成参考文献",
+   "tags": [
+    "论文文献管理",
+    "参考文献自动生成",
+    "PDF阅读批注",
+    "学术写作必备",
+    "开源EndNote替代"
+   ],
+   "license_type": "开源免费",
+   "portable_available": false,
+   "homepage": "https://www.zotero.org/",
+   "download_url": "https://www.zotero.org/download/",
+   "match": {
+    "exe_names": [
+     "zotero.exe"
+    ],
+    "bundle_ids": [],
+    "original_filenames": [
+     "zotero.exe"
+    ],
+    "product_names": [
+     "Zotero"
+    ],
+    "publisher_keywords": []
+   }
+  },
+  {
+   "id": "libreoffice",
+   "name": "LibreOffice",
+   "aliases": [],
+   "category": "文档与文本编辑",
+   "summary": "最成熟的开源免费办公套件，包含文字处理、电子表格、演示文稿与绘图，兼容 Word/Excel/PowerPoint 格式并可直接导出 PDF",
+   "tags": [
+    "开源免费办公套件",
+    "兼容Word与Excel",
+    "演示文稿制作",
+    "一键导出PDF",
+    "微软Office替代"
+   ],
+   "license_type": "开源免费",
+   "portable_available": false,
+   "homepage": "https://zh-cn.libreoffice.org/",
+   "download_url": "https://zh-cn.libreoffice.org/download/libreoffice/",
+   "match": {
+    "exe_names": [
+     "soffice.exe"
+    ],
+    "bundle_ids": [],
+    "original_filenames": [
+     "soffice.exe"
+    ],
+    "product_names": [
+     "LibreOffice"
+    ],
+    "publisher_keywords": []
+   }
+  },
+  {
+   "id": "rpi-imager",
+   "name": "Raspberry Pi Imager",
+   "aliases": [],
+   "category": "硬件检测与启动盘",
+   "summary": "树莓派官方系统镜像烧录工具，可预设 Wi-Fi、SSH 与用户名，也能将本地任意 .img 镜像写入 SD 卡或 U 盘",
+   "tags": [
+    "树莓派系统烧录",
+    "SD卡写镜像",
+    "预配置WiFi与SSH",
+    "官方写盘工具",
+    "开源跨平台"
+   ],
+   "license_type": "开源免费",
+   "portable_available": false,
+   "homepage": "https://www.raspberrypi.com/software/",
+   "download_url": "https://www.raspberrypi.com/software/",
+   "match": {
+    "exe_names": [
+     "rpi-imager.exe"
+    ],
+    "bundle_ids": [],
+    "original_filenames": [
+     "rpi-imager.exe"
+    ],
+    "product_names": [
+     "Raspberry Pi Imager"
+    ],
+    "publisher_keywords": []
+   }
+  }
+ ]
+}
