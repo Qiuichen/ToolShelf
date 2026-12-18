@@ -28,6 +28,8 @@ struct AppStateInner {
     user_dict: Option<DictFile>,
     dict: DictionaryEngine,
     apps: Vec<AppItem>,
+    /// Memory-only unlocked master password for SiteVault (never written to disk)
+    vault_master_password: Option<String>,
 }
 
 impl AppStateInner {
@@ -1083,6 +1085,120 @@ fn bt_diag_hosts_apply(content: String) -> Result<String, String> {
     builtin_tools::sys_diag::apply_system_hosts(&content)
 }
 
+#[tauri::command]
+fn bt_vault_load(
+    state: State<'_, SharedState>,
+) -> Result<builtin_tools::site_vault::SiteVaultPayload, String> {
+    let guard = state.lock().map_err(|_| "状态锁异常".to_string())?;
+    Ok(builtin_tools::site_vault::build_vault_payload(
+        &guard.storage.data_dir,
+        guard.vault_master_password.as_deref(),
+    ))
+}
+
+#[tauri::command]
+fn bt_vault_unlock(
+    master_password: String,
+    state: State<'_, SharedState>,
+) -> Result<builtin_tools::site_vault::SiteVaultPayload, String> {
+    let mut guard = state.lock().map_err(|_| "状态锁异常".to_string())?;
+    builtin_tools::site_vault::verify_master_password(&guard.storage.data_dir, &master_password)?;
+    guard.vault_master_password = Some(master_password);
+    Ok(builtin_tools::site_vault::build_vault_payload(
+        &guard.storage.data_dir,
+        guard.vault_master_password.as_deref(),
+    ))
+}
+
+#[tauri::command]
+fn bt_vault_lock(
+    state: State<'_, SharedState>,
+) -> Result<builtin_tools::site_vault::SiteVaultPayload, String> {
+    let mut guard = state.lock().map_err(|_| "状态锁异常".to_string())?;
+    guard.vault_master_password = None;
+    Ok(builtin_tools::site_vault::build_vault_payload(
+        &guard.storage.data_dir,
+        None,
+    ))
+}
+
+#[tauri::command]
+fn bt_vault_set_master(
+    new_master_password: Option<String>,
+    state: State<'_, SharedState>,
+) -> Result<builtin_tools::site_vault::SiteVaultPayload, String> {
+    let mut guard = state.lock().map_err(|_| "状态锁异常".to_string())?;
+    let trimmed = new_master_password
+        .map(|s| s.trim().to_string())
+        .filter(|s| !s.is_empty());
+    builtin_tools::site_vault::set_or_change_master_password(
+        &guard.storage.data_dir,
+        guard.vault_master_password.as_deref(),
+        trimmed.as_deref(),
+    )?;
+    guard.vault_master_password = trimmed;
+    Ok(builtin_tools::site_vault::build_vault_payload(
+        &guard.storage.data_dir,
+        guard.vault_master_password.as_deref(),
+    ))
+}
+
+#[tauri::command]
+fn bt_vault_save_cred(
+    site_id: String,
+    username: String,
+    password: String,
+    note: String,
+    state: State<'_, SharedState>,
+) -> Result<builtin_tools::site_vault::SiteVaultPayload, String> {
+    let guard = state.lock().map_err(|_| "状态锁异常".to_string())?;
+    builtin_tools::site_vault::save_site_credential(
+        &guard.storage.data_dir,
+        guard.vault_master_password.as_deref(),
+        &site_id,
+        username,
+        password,
+        note,
+    )
+}
+
+#[tauri::command]
+fn bt_vault_add_site(
+    name: String,
+    category: String,
+    url: String,
+    description: String,
+    state: State<'_, SharedState>,
+) -> Result<builtin_tools::site_vault::SiteVaultPayload, String> {
+    let guard = state.lock().map_err(|_| "状态锁异常".to_string())?;
+    builtin_tools::site_vault::add_custom_site(
+        &guard.storage.data_dir,
+        guard.vault_master_password.as_deref(),
+        name,
+        category,
+        url,
+        description,
+    )
+}
+
+#[tauri::command]
+fn bt_vault_del_site(
+    site_id: String,
+    state: State<'_, SharedState>,
+) -> Result<builtin_tools::site_vault::SiteVaultPayload, String> {
+    let guard = state.lock().map_err(|_| "状态锁异常".to_string())?;
+    builtin_tools::site_vault::delete_custom_site(
+        &guard.storage.data_dir,
+        guard.vault_master_password.as_deref(),
+        &site_id,
+    )
+}
+
+#[tauri::command]
+fn bt_vault_gen_password(len: usize) -> String {
+    builtin_tools::site_vault::generate_strong_password(len)
+}
+
 fn main() {
     let storage = StorageManager::init();
     let config = storage.load_config();
@@ -1096,6 +1212,7 @@ fn main() {
         user_dict,
         dict,
         apps,
+        vault_master_password: None,
     }));
 
     tauri::Builder::default()
@@ -1141,6 +1258,14 @@ fn main() {
             bt_glossary_list,
             bt_glossary_save,
             bt_glossary_delete,
+            bt_vault_load,
+            bt_vault_unlock,
+            bt_vault_lock,
+            bt_vault_set_master,
+            bt_vault_save_cred,
+            bt_vault_add_site,
+            bt_vault_del_site,
+            bt_vault_gen_password,
             bt_save_list,
             bt_save_add_custom,
             bt_save_create_snapshot,

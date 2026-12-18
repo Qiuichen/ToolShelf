@@ -4,6 +4,7 @@ pub mod glossary;
 pub mod image_tool;
 pub mod pdf_tool;
 pub mod qr_tool;
+pub mod site_vault;
 pub mod sys_diag;
 
 use std::path::PathBuf;

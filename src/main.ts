@@ -772,10 +772,14 @@ document.addEventListener("click", async (ev) => {
           state.builtinModal.qrSvg = await api.btQrSvg(state.builtinModal.qrText);
         } else if (bid === "builtin:cmd_shelf") {
           state.builtinModal.cmdList = await api.btCmdList();
-          state.builtinModal.glossaryList = await api.btGlossaryList();
           if (!state.builtinModal.cmdSelectedId && state.builtinModal.cmdList.length > 0) {
             state.builtinModal.cmdSelectedId = state.builtinModal.cmdList[0].id;
           }
+        } else if (bid === "builtin:glossary") {
+          state.builtinModal.glossaryList = await api.btGlossaryList();
+        } else if (bid === "builtin:site_vault") {
+          state.builtinModal.vault = await api.btVaultLoad();
+          state.builtinModal.vaultShowPwd = false;
         } else if (bid === "builtin:save_shelf") {
           state.builtinModal.saveTargets = await api.btSaveList();
         } else if (bid === "builtin:path_guard") {
@@ -1050,11 +1054,146 @@ document.addEventListener("click", async (ev) => {
       break;
     }
 
-    // 6. CmdShelf & Glossary
-    case "bt-cmd-subtab": {
-      state.builtinModal.cmdSubTab =
-        actionEl.getAttribute("data-subtab") === "glossary" ? "glossary" : "templates";
+    // 6. CmdShelf & Glossary & SiteVault
+    case "bt-vault-cat": {
+      state.builtinModal.vaultCat = actionEl.getAttribute("data-cat") || "全部";
       renderApp();
+      break;
+    }
+    case "bt-vault-toggle-only-cred": {
+      state.builtinModal.vaultOnlyWithCred = !state.builtinModal.vaultOnlyWithCred;
+      renderApp();
+      break;
+    }
+    case "bt-vault-select": {
+      const id = actionEl.getAttribute("data-id") || "";
+      if (id && id !== state.builtinModal.vaultSelectedId) {
+        state.builtinModal.vaultSelectedId = id;
+        state.builtinModal.vaultShowPwd = false;
+        renderApp();
+      }
+      break;
+    }
+    case "bt-vault-toggle-pwd": {
+      const curPass = (document.getElementById("bt-vault-cred-pass") as HTMLInputElement | null)?.value;
+      const curUser = (document.getElementById("bt-vault-cred-user") as HTMLInputElement | null)?.value;
+      const curNote = (document.getElementById("bt-vault-cred-note") as HTMLTextAreaElement | null)?.value;
+      const sel = state.builtinModal.vault?.sites.find((s) => s.id === state.builtinModal.vaultSelectedId);
+      if (sel) {
+        if (curPass !== undefined) sel.password = curPass;
+        if (curUser !== undefined) sel.username = curUser;
+        if (curNote !== undefined) sel.note = curNote;
+      }
+      state.builtinModal.vaultShowPwd = !state.builtinModal.vaultShowPwd;
+      renderApp();
+      break;
+    }
+    case "bt-vault-gen-pwd": {
+      const generated = await api.btVaultGenPassword(16);
+      const passEl = document.getElementById("bt-vault-cred-pass") as HTMLInputElement | null;
+      if (passEl) {
+        passEl.value = generated;
+        passEl.type = "text";
+      }
+      const sel = state.builtinModal.vault?.sites.find((s) => s.id === state.builtinModal.vaultSelectedId);
+      if (sel) sel.password = generated;
+      state.builtinModal.vaultShowPwd = true;
+      renderApp();
+      showToast("已离线生成 16 位高强度随机密码（记得点击加密保存）");
+      break;
+    }
+    case "bt-vault-save-cred": {
+      const id = actionEl.getAttribute("data-id") || "";
+      const username = (document.getElementById("bt-vault-cred-user") as HTMLInputElement | null)?.value ?? "";
+      const password = (document.getElementById("bt-vault-cred-pass") as HTMLInputElement | null)?.value ?? "";
+      const note = (document.getElementById("bt-vault-cred-note") as HTMLTextAreaElement | null)?.value ?? "";
+      try {
+        state.builtinModal.vault = await api.btVaultSaveCred(id, username, password, note);
+        renderApp();
+        showToast("已通过 AES-256-GCM 加密保存至本地密码箱");
+      } catch (err) {
+        showToast(String(err));
+      }
+      break;
+    }
+    case "bt-vault-clear-cred": {
+      const id = actionEl.getAttribute("data-id") || "";
+      try {
+        state.builtinModal.vault = await api.btVaultSaveCred(id, "", "", "");
+        renderApp();
+        showToast("已清空该网站的保存凭据");
+      } catch (err) {
+        showToast(String(err));
+      }
+      break;
+    }
+    case "bt-vault-toggle-add": {
+      state.builtinModal.vaultAddSiteOpen = !state.builtinModal.vaultAddSiteOpen;
+      renderApp();
+      break;
+    }
+    case "bt-vault-save-site": {
+      const name = (document.getElementById("bt-vault-new-name") as HTMLInputElement | null)?.value ?? "";
+      const category = (document.getElementById("bt-vault-new-cat") as HTMLSelectElement | null)?.value ?? "自定义网站";
+      const url = (document.getElementById("bt-vault-new-url") as HTMLInputElement | null)?.value ?? "";
+      const description = (document.getElementById("bt-vault-new-desc") as HTMLInputElement | null)?.value ?? "";
+      try {
+        state.builtinModal.vault = await api.btVaultAddSite(name, category, url, description);
+        state.builtinModal.vaultAddSiteOpen = false;
+        state.builtinModal.vaultCat = category;
+        const added = state.builtinModal.vault.sites[state.builtinModal.vault.sites.length - 1];
+        if (added) state.builtinModal.vaultSelectedId = added.id;
+        renderApp();
+        showToast(`已添加网站：${name}`);
+      } catch (err) {
+        showToast(String(err));
+      }
+      break;
+    }
+    case "bt-vault-del-site": {
+      const id = actionEl.getAttribute("data-id") || "";
+      try {
+        state.builtinModal.vault = await api.btVaultDelSite(id);
+        renderApp();
+        showToast("已删除自定义网站");
+      } catch (err) {
+        showToast(String(err));
+      }
+      break;
+    }
+    case "bt-vault-toggle-master-panel": {
+      state.builtinModal.vaultMasterPanelOpen = !state.builtinModal.vaultMasterPanelOpen;
+      renderApp();
+      break;
+    }
+    case "bt-vault-save-master": {
+      const pwd = (document.getElementById("bt-vault-new-master") as HTMLInputElement | null)?.value ?? "";
+      try {
+        state.builtinModal.vault = await api.btVaultSetMaster(pwd.trim() ? pwd.trim() : null);
+        state.builtinModal.vaultMasterPanelOpen = false;
+        renderApp();
+        showToast(pwd.trim() ? "已启用本地主密码 AES-256 锁定保护" : "已切回本机快捷加密模式");
+      } catch (err) {
+        showToast(String(err));
+      }
+      break;
+    }
+    case "bt-vault-unlock": {
+      const pwd = (document.getElementById("bt-vault-unlock-input") as HTMLInputElement | null)?.value ?? "";
+      try {
+        state.builtinModal.vault = await api.btVaultUnlock(pwd);
+        renderApp();
+        showToast("本地加密密码箱已解锁");
+      } catch (err) {
+        showToast(String(err));
+      }
+      break;
+    }
+    case "bt-vault-lock": {
+      state.builtinModal.vault = await api.btVaultLock();
+      state.builtinModal.vaultShowPwd = false;
+      renderApp();
+      showToast("密码箱已立即锁定");
       break;
     }
     case "bt-cmd-group": {
@@ -1761,6 +1900,9 @@ document.addEventListener("input", (ev) => {
     renderApp();
   } else if (el.id === "bt-gloss-search") {
     state.builtinModal.glossarySearch = el.value;
+    renderApp();
+  } else if (el.id === "bt-vault-search") {
+    state.builtinModal.vaultSearch = el.value;
     renderApp();
   } else if (el.classList.contains("bt-cmd-var-input")) {
     const k = el.getAttribute("data-var-key");

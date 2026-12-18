@@ -161,12 +161,14 @@ export type AtlasStatusFilter = "all" | "downloaded" | "undownloaded";
 export type AtlasSortMode = "grouped" | "lit_first" | "custom";
 
 export type BuiltinToolId =
+  | "builtin:cmd_shelf"
+  | "builtin:site_vault"
+  | "builtin:glossary"
   | "builtin:pdf"
   | "builtin:image"
   | "builtin:file_tidy"
   | "builtin:diff"
   | "builtin:qr_rmb"
-  | "builtin:cmd_shelf"
   | "builtin:save_shelf"
   | "builtin:path_guard";
 
@@ -222,6 +224,26 @@ export interface GlossaryItem {
   url: string;
   url_label: string;
   is_custom: boolean;
+}
+
+export interface SiteEntry {
+  id: string;
+  name: string;
+  category: string;
+  url: string;
+  description: string;
+  is_custom: boolean;
+  has_credential: boolean;
+  username: string;
+  password: string;
+  note: string;
+  updated_at: string;
+}
+
+export interface SiteVaultPayload {
+  locked: boolean;
+  has_master_password: boolean;
+  sites: SiteEntry[];
 }
 
 export interface SaveTarget {

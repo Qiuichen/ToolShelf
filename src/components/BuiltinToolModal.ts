@@ -10,6 +10,7 @@ import type {
   PathHealthReport,
   PdfFileInfo,
   SaveTarget,
+  SiteVaultPayload,
   SnapshotFile,
   TidyOp,
   TidyOptions,
@@ -44,18 +45,27 @@ export interface BuiltinToolModalState {
   qrSvg: string;
   rmbInput: string;
   tsInput: string;
-  // 6. CmdShelf + Glossary
-  cmdSubTab: "templates" | "glossary";
+  // 6. CmdShelf
   cmdList: CmdTemplate[];
   cmdGroup: string;
   cmdSearch: string;
   cmdSelectedId: string;
   cmdVars: Record<string, string>;
   cmdAddOpen: boolean;
+  // 6b. Glossary (Independent)
   glossaryList: GlossaryItem[];
   glossaryCat: string;
   glossarySearch: string;
   glossaryAddOpen: boolean;
+  // 6c. SiteVault (Independent Websites + Encrypted Password Manager)
+  vault: SiteVaultPayload | null;
+  vaultCat: string;
+  vaultSearch: string;
+  vaultOnlyWithCred: boolean;
+  vaultSelectedId: string;
+  vaultShowPwd: boolean;
+  vaultAddSiteOpen: boolean;
+  vaultMasterPanelOpen: boolean;
   // 7. SaveShelf
   saveTargets: SaveTarget[];
   saveExpandedId: string | null;
@@ -101,7 +111,6 @@ export function createInitialBuiltinState(): BuiltinToolModalState {
     qrSvg: "",
     rmbInput: "12345.67",
     tsInput: String(Math.floor(Date.now() / 1000)),
-    cmdSubTab: "templates",
     cmdList: [],
     cmdGroup: "全部",
     cmdSearch: "",
@@ -112,6 +121,14 @@ export function createInitialBuiltinState(): BuiltinToolModalState {
     glossaryCat: "全部",
     glossarySearch: "",
     glossaryAddOpen: false,
+    vault: null,
+    vaultCat: "全部",
+    vaultSearch: "",
+    vaultOnlyWithCred: false,
+    vaultSelectedId: "nexusmods",
+    vaultShowPwd: false,
+    vaultAddSiteOpen: false,
+    vaultMasterPanelOpen: false,
     saveTargets: [],
     saveExpandedId: null,
     saveSnapshots: [],
@@ -265,7 +282,13 @@ export function renderBuiltinToolModal(st: BuiltinToolModalState): string {
       body = renderQrRmbBody(st);
       break;
     case "builtin:cmd_shelf":
-      body = renderCmdShelfBody(st);
+      body = renderTemplatesTab(st);
+      break;
+    case "builtin:site_vault":
+      body = renderSiteVaultBody(st);
+      break;
+    case "builtin:glossary":
+      body = renderGlossaryTab(st);
       break;
     case "builtin:save_shelf":
       body = renderSaveShelfBody(st);
@@ -633,42 +656,6 @@ function renderQrRmbBody(st: BuiltinToolModalState): string {
   `;
 }
 
-function renderCmdShelfBody(st: BuiltinToolModalState): string {
-  return `
-    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;border-bottom:1px solid var(--border-color);padding-bottom:8px;">
-      <div style="display:flex;gap:6px;">
-        <button
-          class="view-tab-btn ${st.cmdSubTab === "templates" ? "active" : ""}"
-          style="border:1px solid var(--border-color);"
-          data-action="bt-cmd-subtab"
-          data-subtab="templates"
-        >
-          📋 模板与命令库 (${st.cmdList.length})
-        </button>
-        <button
-          class="view-tab-btn ${st.cmdSubTab === "glossary" ? "active" : ""}"
-          style="border:1px solid var(--border-color);"
-          data-action="bt-cmd-subtab"
-          data-subtab="glossary"
-        >
-          📖 名词解释、翻译与权威网站 (${st.glossaryList.length})
-        </button>
-      </div>
-      ${
-        st.cmdSubTab === "templates"
-          ? `<button class="btn btn-sm btn-primary" data-action="bt-cmd-toggle-add">
-              ${ICONS.plus}<span>${st.cmdAddOpen ? "取消新增" : "新增模板"}</span>
-            </button>`
-          : `<button class="btn btn-sm btn-primary" data-action="bt-gloss-toggle-add">
-              ${ICONS.plus}<span>${st.glossaryAddOpen ? "取消新增" : "收藏名词/网站"}</span>
-            </button>`
-      }
-    </div>
-
-    ${st.cmdSubTab === "templates" ? renderTemplatesTab(st) : renderGlossaryTab(st)}
-  `;
-}
-
 function renderTemplatesTab(st: BuiltinToolModalState): string {
   const groups = [
     "全部",
@@ -697,24 +684,27 @@ function renderTemplatesTab(st: BuiltinToolModalState): string {
   const rendered = selected ? renderTemplateString(selected.template, st.cmdVars) : "";
 
   return `
-    <div style="display:flex;gap:8px;align-items:center;margin-bottom:8px;flex-wrap:wrap;">
+    <div style="display:flex;gap:8px;align-items:center;margin-bottom:10px;flex-wrap:wrap;">
       <input
         id="bt-cmd-search"
         class="form-control"
-        style="max-width:250px;"
+        style="max-width:260px;"
         placeholder="搜索模板（如 增值税、XLOOKUP、周报、Git、FFmpeg）..."
         value="${escapeHtml(st.cmdSearch)}"
       />
-      <div style="display:flex;gap:5px;flex-wrap:wrap;flex:1;">
-        ${groups
-          .map(
-            (g) =>
-              `<button class="capsule-btn ${st.cmdGroup === g ? "active" : ""}" data-action="bt-cmd-group" data-group="${escapeHtml(
-                g
-              )}">${escapeHtml(g)}</button>`
-          )
-          .join("")}
-      </div>
+      <button class="btn btn-sm btn-primary" style="margin-left:auto;" data-action="bt-cmd-toggle-add">
+        ${ICONS.plus}<span>${st.cmdAddOpen ? "取消新增" : "新增自定义模板"}</span>
+      </button>
+    </div>
+    <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:10px;">
+      ${groups
+        .map(
+          (g) =>
+            `<button class="capsule-btn ${st.cmdGroup === g ? "active" : ""}" data-action="bt-cmd-group" data-group="${escapeHtml(
+              g
+            )}">${escapeHtml(g)}</button>`
+        )
+        .join("")}
     </div>
 
     ${
@@ -858,20 +848,23 @@ function renderGlossaryTab(st: BuiltinToolModalState): string {
       <input
         id="bt-gloss-search"
         class="form-control"
-        style="max-width:260px;"
+        style="max-width:270px;"
         placeholder="搜英文缩写或中文词（如 EXIF、ROI、专票、DNS、MCP）..."
         value="${escapeHtml(st.glossarySearch)}"
       />
-      <div style="display:flex;gap:5px;flex-wrap:wrap;flex:1;">
-        ${cats
-          .map(
-            (c) =>
-              `<button class="capsule-btn ${st.glossaryCat === c ? "active" : ""}" data-action="bt-gloss-cat" data-cat="${escapeHtml(
-                c
-              )}">${escapeHtml(c)}</button>`
-          )
-          .join("")}
-      </div>
+      <button class="btn btn-sm btn-primary" style="margin-left:auto;" data-action="bt-gloss-toggle-add">
+        ${ICONS.plus}<span>${st.glossaryAddOpen ? "取消新增" : "新增名词解释"}</span>
+      </button>
+    </div>
+    <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:10px;">
+      ${cats
+        .map(
+          (c) =>
+            `<button class="capsule-btn ${st.glossaryCat === c ? "active" : ""}" data-action="bt-gloss-cat" data-cat="${escapeHtml(
+              c
+            )}">${escapeHtml(c)}</button>`
+        )
+        .join("")}
     </div>
 
     ${
@@ -964,6 +957,299 @@ function renderGlossaryTab(st: BuiltinToolModalState): string {
               )
               .join("")
       }
+    </div>
+  `;
+}
+
+function renderSiteVaultBody(st: BuiltinToolModalState): string {
+  const vault = st.vault;
+  if (!vault) {
+    return `<div class="empty-state">正在加载本地加密网站密码箱...</div>`;
+  }
+
+  // Master password lock screen
+  if (vault.locked) {
+    const savedCount = vault.sites.filter((s) => s.has_credential).length;
+    return `
+      <div style="max-width:380px;margin:34px auto;text-align:center;">
+        <div style="width:52px;height:52px;border-radius:14px;background:var(--accent-soft);color:var(--accent);display:inline-flex;align-items:center;justify-content:center;margin-bottom:12px;">
+          ${ICONS.shield}
+        </div>
+        <h3 style="font-size:16px;margin-bottom:6px;">本地 AES-256 密码箱已锁定</h3>
+        <p style="font-size:12.5px;color:var(--text-secondary);margin-bottom:16px;">
+          当前已加密托管 <strong>${savedCount}</strong> 个网站的登录凭据，请输入您的本地主密码解锁（纯离线校验，绝不联网）。
+        </p>
+        <div style="display:flex;gap:8px;">
+          <input id="bt-vault-unlock-input" class="form-control" type="password" placeholder="输入主密码..." />
+          <button class="btn btn-primary" data-action="bt-vault-unlock">解锁</button>
+        </div>
+      </div>
+    `;
+  }
+
+  const cats = ["全部", "游戏与Mod", "开源与开发", "软件与安全", "AI与工具", "设计与效率", "自定义网站"];
+  const q = st.vaultSearch.trim().toLowerCase();
+  const savedCount = vault.sites.filter((s) => s.has_credential).length;
+  const filtered = vault.sites.filter((s) => {
+    if (st.vaultOnlyWithCred && !s.has_credential) return false;
+    if (st.vaultCat !== "全部" && s.category !== st.vaultCat) return false;
+    if (!q) return true;
+    return [s.name, s.category, s.url, s.description, s.username, s.note]
+      .join(" ")
+      .toLowerCase()
+      .includes(q);
+  });
+
+  const selected =
+    filtered.find((s) => s.id === st.vaultSelectedId) ?? filtered[0] ?? null;
+
+  return `
+    <div style="display:flex;gap:8px;align-items:center;margin-bottom:8px;flex-wrap:wrap;">
+      <input
+        id="bt-vault-search"
+        class="form-control"
+        style="max-width:240px;"
+        placeholder="搜网站名或网址（如 N网、GitHub、SteamDB）..."
+        value="${escapeHtml(st.vaultSearch)}"
+      />
+      <button
+        class="capsule-btn check-toggle ${st.vaultOnlyWithCred ? "active" : ""}"
+        data-action="bt-vault-toggle-only-cred"
+      >
+        🔑 仅看已存账号 (${savedCount})
+      </button>
+      <div style="margin-left:auto;display:flex;gap:6px;">
+        <button class="btn btn-sm" data-action="bt-vault-toggle-master-panel">
+          🔒 ${vault.has_master_password ? "主密码设置" : "设主密码锁"}
+        </button>
+        ${
+          vault.has_master_password
+            ? `<button class="btn btn-sm" data-action="bt-vault-lock">立即上锁</button>`
+            : ""
+        }
+        <button class="btn btn-sm btn-primary" data-action="bt-vault-toggle-add">
+          ${ICONS.plus}<span>${st.vaultAddSiteOpen ? "取消" : "添加网站"}</span>
+        </button>
+      </div>
+    </div>
+
+    <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:10px;">
+      ${cats
+        .map(
+          (c) =>
+            `<button class="capsule-btn ${st.vaultCat === c ? "active" : ""}" data-action="bt-vault-cat" data-cat="${escapeHtml(
+              c
+            )}">${escapeHtml(c)}</button>`
+        )
+        .join("")}
+    </div>
+
+    ${
+      st.vaultMasterPanelOpen
+        ? `
+      <div class="info-kv-box" style="border-color:var(--accent);">
+        <div class="form-label">
+          <span>本地 AES-256-GCM 加密主密码设置（留空点击保存则切回本机快捷加密免输模式）</span>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:6px;">
+          <input id="bt-vault-new-master" class="form-control" type="password" placeholder="输入新的主密码（留空则取消主密码）..." />
+          <button class="btn btn-primary" data-action="bt-vault-save-master">应用设置</button>
+        </div>
+      </div>
+    `
+        : ""
+    }
+
+    ${
+      st.vaultAddSiteOpen
+        ? `
+      <div class="info-kv-box" style="border-color:var(--accent);">
+        <div style="display:grid;grid-template-columns:1fr 140px;gap:8px;margin-bottom:8px;">
+          <input id="bt-vault-new-name" class="form-control" placeholder="网站名称（如：B站 / Pixiv / 公司后台）" />
+          <select id="bt-vault-new-cat" class="form-control">
+            <option value="自定义网站">自定义网站</option>
+            <option value="游戏与Mod">游戏与Mod</option>
+            <option value="开源与开发">开源与开发</option>
+            <option value="软件与安全">软件与安全</option>
+            <option value="AI与工具">AI与工具</option>
+            <option value="设计与效率">设计与效率</option>
+          </select>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr auto;gap:8px;">
+          <input id="bt-vault-new-url" class="form-control" placeholder="网址（https://...）" />
+          <input id="bt-vault-new-desc" class="form-control" placeholder="一句话简介（可选）" />
+          <button class="btn btn-primary" data-action="bt-vault-save-site">添加</button>
+        </div>
+      </div>
+    `
+        : ""
+    }
+
+    <div style="display:grid;grid-template-columns:285px 1fr;gap:12px;">
+      <div data-scroll-preserve="vault-list" style="max-height:400px;overflow-y:auto;padding-right:3px;">
+        ${
+          filtered.length === 0
+            ? `<div style="padding:20px;text-align:center;color:var(--text-muted);">未找到匹配网站</div>`
+            : filtered
+                .map(
+                  (s) => `
+          <div
+            class="bt-list-item"
+            style="cursor:pointer;${
+              selected?.id === s.id
+                ? "border-color:var(--accent);background:var(--bg-selected);"
+                : ""
+            }"
+            data-action="bt-vault-select"
+            data-id="${escapeHtml(s.id)}"
+          >
+            <div style="min-width:0;flex:1;">
+              <div style="display:flex;align-items:center;gap:5px;">
+                <span style="font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${highlightText(
+                  s.name,
+                  st.vaultSearch
+                )}</span>
+                ${
+                  s.has_credential
+                    ? `<span class="pill pill-atlas-linked" title="已保存加密账号/密码">🔑</span>`
+                    : ""
+                }
+              </div>
+              <div style="font-size:11px;color:var(--text-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:2px;">
+                ${escapeHtml(s.category)} · ${escapeHtml(s.url.replace(/^https?:\/\//, ""))}
+              </div>
+            </div>
+            <button
+              class="icon-act-btn"
+              data-action="open-url"
+              data-url="${escapeHtml(s.url)}"
+              title="在浏览器打开 ${escapeHtml(s.name)}"
+            >${ICONS.globe}</button>
+          </div>
+        `
+                )
+                .join("")
+        }
+      </div>
+
+      <div data-scroll-preserve="vault-detail" style="max-height:400px;overflow-y:auto;padding-right:4px;">
+        ${
+          selected
+            ? `
+          <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:8px;">
+            <div>
+              <div style="display:flex;align-items:center;gap:6px;">
+                <strong style="font-size:15px;">${escapeHtml(selected.name)}</strong>
+                <span class="pill" style="background:var(--bg-subtle);color:var(--text-secondary);">${escapeHtml(
+                  selected.category
+                )}</span>
+              </div>
+              <div style="font-size:12px;color:var(--text-secondary);margin-top:3px;">
+                ${escapeHtml(selected.description)}
+              </div>
+            </div>
+            <div style="display:flex;gap:5px;flex-shrink:0;">
+              <button class="btn btn-sm btn-primary" data-action="open-url" data-url="${escapeHtml(
+                selected.url
+              )}">${ICONS.globe}<span>打开网站</span></button>
+              <button class="btn btn-sm" data-action="copy-url" data-url="${escapeHtml(
+                selected.url
+              )}" title="复制网址">${ICONS.copy}</button>
+              ${
+                selected.is_custom
+                  ? `<button class="btn btn-sm" style="color:var(--danger);" data-action="bt-vault-del-site" data-id="${escapeHtml(
+                      selected.id
+                    )}">删站</button>`
+                  : ""
+              }
+            </div>
+          </div>
+
+          <div class="info-kv-box" style="border-color:rgba(0,122,255,0.28);">
+            <div class="form-label" style="margin-bottom:8px;">
+              <span>🔑 专属本地加密账号密码（AES-256-GCM 密文存于 data/site_vault.enc.json）</span>
+              ${
+                selected.updated_at
+                  ? `<span style="font-weight:400;color:var(--text-muted);">更新于 ${escapeHtml(
+                      selected.updated_at
+                    )}</span>`
+                  : ""
+              }
+            </div>
+
+            <div class="form-group">
+              <label class="form-label"><span>登录账号 / 邮箱 / 用户名</span></label>
+              <div style="display:flex;gap:6px;">
+                <input
+                  id="bt-vault-cred-user"
+                  class="form-control"
+                  type="text"
+                  placeholder="输入该网站的登录邮箱或用户名..."
+                  value="${escapeHtml(selected.username)}"
+                />
+                <button
+                  class="btn btn-sm"
+                  data-action="copy-url"
+                  data-url="${escapeHtml(selected.username)}"
+                  ${!selected.username ? "disabled" : ""}
+                >复制账号</button>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label"><span>登录密码</span></label>
+              <div style="display:flex;gap:6px;">
+                <input
+                  id="bt-vault-cred-pass"
+                  class="form-control"
+                  type="${st.vaultShowPwd ? "text" : "password"}"
+                  placeholder="输入或右侧一键生成强密码..."
+                  value="${escapeHtml(selected.password)}"
+                />
+                <button class="btn btn-sm" data-action="bt-vault-toggle-pwd">
+                  ${st.vaultShowPwd ? "隐藏" : "显示"}
+                </button>
+                <button class="btn btn-sm" data-action="bt-vault-gen-pwd" title="离线随机生成 16 位高强度密码">
+                  🎲 生成
+                </button>
+                <button
+                  class="btn btn-sm"
+                  data-action="copy-url"
+                  data-url="${escapeHtml(selected.password)}"
+                  ${!selected.password ? "disabled" : ""}
+                >复制密码</button>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label"><span>2FA 恢复码 / 绑定方式 / 备注</span></label>
+              <textarea
+                id="bt-vault-cred-note"
+                class="form-control"
+                style="min-height:66px;"
+                placeholder="例如：Google 账号快捷登录 / 2FA 备用恢复码 / 会员到期日..."
+              >${escapeHtml(selected.note)}</textarea>
+            </div>
+
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <button
+                class="btn btn-sm"
+                style="color:var(--danger);"
+                data-action="bt-vault-clear-cred"
+                data-id="${escapeHtml(selected.id)}"
+                ${!selected.has_credential ? "disabled" : ""}
+              >清空此站凭据</button>
+              <button
+                class="btn btn-primary"
+                data-action="bt-vault-save-cred"
+                data-id="${escapeHtml(selected.id)}"
+              >加密保存账号密码</button>
+            </div>
+          </div>
+        `
+            : `<div class="empty-state">请从左侧选择一个网站</div>`
+        }
+      </div>
     </div>
   `;
 }

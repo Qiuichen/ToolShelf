@@ -13,6 +13,7 @@ import type {
   PdfFileInfo,
   PortableRemoveMode,
   SaveTarget,
+  SiteVaultPayload,
   SnapshotFile,
   TidyOp,
   TidyOptions,
@@ -183,6 +184,50 @@ export const api = {
   },
   btGlossaryDelete(id: string): Promise<GlossaryItem[]> {
     return invoke<GlossaryItem[]>("bt_glossary_delete", { id });
+  },
+  btVaultLoad(): Promise<SiteVaultPayload> {
+    return invoke<SiteVaultPayload>("bt_vault_load");
+  },
+  btVaultUnlock(masterPassword: string): Promise<SiteVaultPayload> {
+    return invoke<SiteVaultPayload>("bt_vault_unlock", { masterPassword });
+  },
+  btVaultLock(): Promise<SiteVaultPayload> {
+    return invoke<SiteVaultPayload>("bt_vault_lock");
+  },
+  btVaultSetMaster(newMasterPassword: string | null): Promise<SiteVaultPayload> {
+    return invoke<SiteVaultPayload>("bt_vault_set_master", { newMasterPassword });
+  },
+  btVaultSaveCred(
+    siteId: string,
+    username: string,
+    password: string,
+    note: string
+  ): Promise<SiteVaultPayload> {
+    return invoke<SiteVaultPayload>("bt_vault_save_cred", {
+      siteId,
+      username,
+      password,
+      note,
+    });
+  },
+  btVaultAddSite(
+    name: string,
+    category: string,
+    url: string,
+    description: string
+  ): Promise<SiteVaultPayload> {
+    return invoke<SiteVaultPayload>("bt_vault_add_site", {
+      name,
+      category,
+      url,
+      description,
+    });
+  },
+  btVaultDelSite(siteId: string): Promise<SiteVaultPayload> {
+    return invoke<SiteVaultPayload>("bt_vault_del_site", { siteId });
+  },
+  btVaultGenPassword(len = 16): Promise<string> {
+    return invoke<string>("bt_vault_gen_password", { len });
   },
   btSaveList(): Promise<SaveTarget[]> {
     return invoke<SaveTarget[]>("bt_save_list");
