@@ -4,20 +4,31 @@ import type {
   AppConfig,
   BootstrapPayload,
   CmdTemplate,
+  FileCryptoResult,
+  FileHashResult,
   FolderDeleteCheck,
   GlossaryItem,
   HostsProfile,
   ImageCompressReport,
   ListeningPort,
+  LocalSearchResponse,
+  MachineDnaDiffResult,
+  MachineDnaExportResult,
+  MachineDnaSnapshot,
+  MicroPlugin,
   PathHealthReport,
   PdfFileInfo,
   PortableRemoveMode,
   SaveTarget,
+  ShelfItem,
+  ShelfTransferResult,
   SiteVaultPayload,
   SnapshotFile,
   TidyOp,
   TidyOptions,
   UpdateOverridesInput,
+  WorkflowDef,
+  WorkflowRunResult,
 } from "./types";
 
 export const api = {
@@ -201,13 +212,15 @@ export const api = {
     siteId: string,
     username: string,
     password: string,
-    note: string
+    note: string,
+    totpSecret = ""
   ): Promise<SiteVaultPayload> {
     return invoke<SiteVaultPayload>("bt_vault_save_cred", {
       siteId,
       username,
       password,
       note,
+      totpSecret,
     });
   },
   btVaultAddSite(
@@ -228,6 +241,112 @@ export const api = {
   },
   btVaultGenPassword(len = 16): Promise<string> {
     return invoke<string>("bt_vault_gen_password", { len });
+  },
+  btVaultExportTsvault(): Promise<string | null> {
+    return invoke<string | null>("bt_vault_export_tsvault");
+  },
+  btVaultImportTsvault(): Promise<SiteVaultPayload | null> {
+    return invoke<SiteVaultPayload | null>("bt_vault_import_tsvault");
+  },
+  // ==================== v3.0 Crypto & Hash ====================
+  btPickAnyFiles(title?: string): Promise<string[]> {
+    return invoke<string[]>("bt_pick_any_files", { title: title ?? null });
+  },
+  btFileHash(paths: string[]): Promise<FileHashResult[]> {
+    return invoke<FileHashResult[]>("bt_file_hash", { paths });
+  },
+  btFileEncrypt(inputPath: string, password: string): Promise<FileCryptoResult> {
+    return invoke<FileCryptoResult>("bt_file_encrypt", { inputPath, password });
+  },
+  btFileDecrypt(inputPath: string, password: string): Promise<FileCryptoResult> {
+    return invoke<FileCryptoResult>("bt_file_decrypt", { inputPath, password });
+  },
+  // ==================== v3.0 Local Search ====================
+  btSearchDirsGet(): Promise<string[]> {
+    return invoke<string[]>("bt_search_dirs_get");
+  },
+  btSearchDirsSave(dirs: string[]): Promise<string[]> {
+    return invoke<string[]>("bt_search_dirs_save", { dirs });
+  },
+  btLocalSearch(
+    query: string,
+    searchContent: boolean,
+    searchPdf: boolean
+  ): Promise<LocalSearchResponse> {
+    return invoke<LocalSearchResponse>("bt_local_search", {
+      query,
+      searchContent,
+      searchPdf,
+    });
+  },
+  btOpenLocalPath(path: string, revealParent = false): Promise<void> {
+    return invoke<void>("bt_open_local_path", { path, revealParent });
+  },
+  // ==================== v3.0 Dynamic Drop Shelf ====================
+  btShelfList(): Promise<ShelfItem[]> {
+    return invoke<ShelfItem[]>("bt_shelf_list");
+  },
+  btShelfAdd(paths: string[]): Promise<ShelfItem[]> {
+    return invoke<ShelfItem[]>("bt_shelf_add", { paths });
+  },
+  btShelfRemove(id: string): Promise<ShelfItem[]> {
+    return invoke<ShelfItem[]>("bt_shelf_remove", { id });
+  },
+  btShelfClear(): Promise<ShelfItem[]> {
+    return invoke<ShelfItem[]>("bt_shelf_clear");
+  },
+  btShelfTransfer(ids: string[], moveFiles: boolean): Promise<ShelfTransferResult | null> {
+    return invoke<ShelfTransferResult | null>("bt_shelf_transfer", { ids, moveFiles });
+  },
+  btShelfZip(ids: string[]): Promise<ShelfTransferResult | null> {
+    return invoke<ShelfTransferResult | null>("bt_shelf_zip", { ids });
+  },
+  // ==================== v3.0 Workflows ====================
+  btWfList(): Promise<WorkflowDef[]> {
+    return invoke<WorkflowDef[]>("bt_wf_list");
+  },
+  btWfSave(workflow: WorkflowDef): Promise<WorkflowDef[]> {
+    return invoke<WorkflowDef[]>("bt_wf_save", { workflow });
+  },
+  btWfDelete(id: string): Promise<WorkflowDef[]> {
+    return invoke<WorkflowDef[]>("bt_wf_delete", { id });
+  },
+  btWfTogglePin(id: string): Promise<WorkflowDef[]> {
+    return invoke<WorkflowDef[]>("bt_wf_toggle_pin", { id });
+  },
+  btWfRun(
+    workflowId: string,
+    inputFiles: string[],
+    runtimePassword?: string | null
+  ): Promise<WorkflowRunResult> {
+    return invoke<WorkflowRunResult>("bt_wf_run", {
+      workflowId,
+      inputFiles,
+      runtimePassword: runtimePassword ?? null,
+    });
+  },
+  // ==================== v3.0 Machine DNA ====================
+  btDnaPreview(): Promise<MachineDnaSnapshot> {
+    return invoke<MachineDnaSnapshot>("bt_dna_preview");
+  },
+  btDnaExport(includeVault: boolean): Promise<MachineDnaExportResult | null> {
+    return invoke<MachineDnaExportResult | null>("bt_dna_export", { includeVault });
+  },
+  btDnaDiffDialog(): Promise<MachineDnaDiffResult | null> {
+    return invoke<MachineDnaDiffResult | null>("bt_dna_diff_dialog");
+  },
+  // ==================== v3.0 Micro-Plugins ====================
+  btPluginsList(): Promise<MicroPlugin[]> {
+    return invoke<MicroPlugin[]>("bt_plugins_list");
+  },
+  btPluginsSave(plugin: MicroPlugin): Promise<MicroPlugin[]> {
+    return invoke<MicroPlugin[]>("bt_plugins_save", { plugin });
+  },
+  btPluginsImportDialog(): Promise<MicroPlugin[] | null> {
+    return invoke<MicroPlugin[] | null>("bt_plugins_import_dialog");
+  },
+  btPluginsDelete(id: string): Promise<MicroPlugin[]> {
+    return invoke<MicroPlugin[]>("bt_plugins_delete", { id });
   },
   btSaveList(): Promise<SaveTarget[]> {
     return invoke<SaveTarget[]>("bt_save_list");

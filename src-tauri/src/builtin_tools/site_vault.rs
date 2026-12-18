@@ -29,6 +29,12 @@ pub struct SiteEntry {
     #[serde(default)]
     pub note: String,
     #[serde(default)]
+    pub totp_secret: String,
+    #[serde(default)]
+    pub totp_code: String,
+    #[serde(default)]
+    pub totp_remaining: u64,
+    #[serde(default)]
     pub updated_at: String,
 }
 
@@ -37,6 +43,8 @@ struct StoredCredential {
     username: String,
     password: String,
     note: String,
+    #[serde(default)]
+    totp_secret: String,
     updated_at: String,
 }
 
@@ -342,10 +350,19 @@ pub fn build_vault_payload(
                 cred_ids.iter().any(|id| id == &s.id)
             } else {
                 creds_map.get(&s.id).is_some_and(|c| {
-                    !c.username.is_empty() || !c.password.is_empty() || !c.note.is_empty()
+                    !c.username.is_empty()
+                        || !c.password.is_empty()
+                        || !c.note.is_empty()
+                        || !c.totp_secret.is_empty()
                 })
             };
             let c = creds_map.get(&s.id);
+            let secret_str = c.map(|x| x.totp_secret.clone()).unwrap_or_default();
+            let (totp_code, totp_remaining) = if !locked && !secret_str.trim().is_empty() {
+                compute_totp_now(&secret_str).unwrap_or_default()
+            } else {
+                (String::new(), 0)
+            };
             SiteEntry {
                 id: s.id,
                 name: s.name,
@@ -357,6 +374,9 @@ pub fn build_vault_payload(
                 username: c.map(|x| x.username.clone()).unwrap_or_default(),
                 password: c.map(|x| x.password.clone()).unwrap_or_default(),
                 note: c.map(|x| x.note.clone()).unwrap_or_default(),
+                totp_secret: secret_str,
+                totp_code,
+                totp_remaining,
                 updated_at: c.map(|x| x.updated_at.clone()).unwrap_or_default(),
             }
         })
@@ -414,6 +434,7 @@ pub fn save_site_credential(
     username: String,
     password: String,
     note: String,
+    totp_secret: String,
 ) -> Result<SiteVaultPayload, String> {
     let vf = load_vault_file(data_dir);
     let (secret, has_master, mut creds) = match vf {
@@ -435,8 +456,12 @@ pub fn save_site_credential(
     let u = username.trim().to_string();
     let p = password.trim().to_string();
     let n = note.trim().to_string();
+    let t = totp_secret.trim().replace(' ', "").to_uppercase();
+    if !t.is_empty() && decode_base32(&t).is_none() {
+        return Err("2FA TOTP 密钥格式不正确，应为 Base32 字符（A-Z、2-7）".to_string());
+    }
 
-    if u.is_empty() && p.is_empty() && n.is_empty() {
+    if u.is_empty() && p.is_empty() && n.is_empty() && t.is_empty() {
         creds.remove(site_id);
     } else {
         creds.insert(
@@ -445,6 +470,7 @@ pub fn save_site_credential(
                 username: u,
                 password: p,
                 note: n,
+                totp_secret: t,
                 updated_at: now_datetime_str(),
             },
         );
@@ -511,4 +537,198 @@ pub fn generate_strong_password(len: usize) -> String {
     rnd.into_iter()
         .map(|b| CHARSET[(b as usize) % CHARSET.len()] as char)
         .collect()
+}
+
+// ==================== Pure-Rust RFC 6238 TOTP (HMAC-SHA1 + Base32) ====================
+
+fn decode_base32(input: &str) -> Option<Vec<u8>> {
+    let clean: String = input
+        .chars()
+        .filter(|c| !c.is_whitespace() && *c != '-' && *c != '=')
+        .map(|c| c.to_ascii_uppercase())
+        .collect();
+    if clean.is_empty() {
+        return None;
+    }
+    let mut out = Vec::with_capacity(clean.len() * 5 / 8);
+    let mut buf: u32 = 0;
+    let mut bits: u32 = 0;
+    for ch in clean.bytes() {
+        let val: u32 = match ch {
+            b'A'..=b'Z' => (ch - b'A') as u32,
+            b'2'..=b'7' => (ch - b'2' + 26) as u32,
+            _ => return None,
+        };
+        buf = (buf << 5) | val;
+        bits += 5;
+        if bits >= 8 {
+            bits -= 8;
+            out.push(((buf >> bits) & 0xff) as u8);
+        }
+    }
+    Some(out)
+}
+
+fn sha1_digest(data: &[u8]) -> [u8; 20] {
+    let mut h0: u32 = 0x67452301;
+    let mut h1: u32 = 0xEFCDAB89;
+    let mut h2: u32 = 0x98BADCFE;
+    let mut h3: u32 = 0x10325476;
+    let mut h4: u32 = 0xC3D2E1F0;
+
+    let bit_len = (data.len() as u64).wrapping_mul(8);
+    let mut msg = data.to_vec();
+    msg.push(0x80);
+    while (msg.len() % 64) != 56 {
+        msg.push(0);
+    }
+    msg.extend_from_slice(&bit_len.to_be_bytes());
+
+    for chunk in msg.chunks_exact(64) {
+        let mut w = [0u32; 80];
+        for i in 0..16 {
+            w[i] = u32::from_be_bytes([
+                chunk[i * 4],
+                chunk[i * 4 + 1],
+                chunk[i * 4 + 2],
+                chunk[i * 4 + 3],
+            ]);
+        }
+        for i in 16..80 {
+            w[i] = (w[i - 3] ^ w[i - 8] ^ w[i - 14] ^ w[i - 16]).rotate_left(1);
+        }
+        let (mut a, mut b, mut c, mut d, mut e) = (h0, h1, h2, h3, h4);
+        for (i, &wi) in w.iter().enumerate() {
+            let (f, k) = match i {
+                0..=19 => ((b & c) | ((!b) & d), 0x5A827999u32),
+                20..=39 => (b ^ c ^ d, 0x6ED9EBA1u32),
+                40..=59 => ((b & c) | (b & d) | (c & d), 0x8F1BBCDCu32),
+                _ => (b ^ c ^ d, 0xCA62C1D6u32),
+            };
+            let temp = a
+                .rotate_left(5)
+                .wrapping_add(f)
+                .wrapping_add(e)
+                .wrapping_add(k)
+                .wrapping_add(wi);
+            e = d;
+            d = c;
+            c = b.rotate_left(30);
+            b = a;
+            a = temp;
+        }
+        h0 = h0.wrapping_add(a);
+        h1 = h1.wrapping_add(b);
+        h2 = h2.wrapping_add(c);
+        h3 = h3.wrapping_add(d);
+        h4 = h4.wrapping_add(e);
+    }
+
+    let mut out = [0u8; 20];
+    out[0..4].copy_from_slice(&h0.to_be_bytes());
+    out[4..8].copy_from_slice(&h1.to_be_bytes());
+    out[8..12].copy_from_slice(&h2.to_be_bytes());
+    out[12..16].copy_from_slice(&h3.to_be_bytes());
+    out[16..20].copy_from_slice(&h4.to_be_bytes());
+    out
+}
+
+fn hmac_sha1(key: &[u8], msg: &[u8]) -> [u8; 20] {
+    let mut k = [0u8; 64];
+    if key.len() > 64 {
+        let h = sha1_digest(key);
+        k[..20].copy_from_slice(&h);
+    } else {
+        k[..key.len()].copy_from_slice(key);
+    }
+    let mut ipad = [0x36u8; 64];
+    let mut opad = [0x5cu8; 64];
+    for i in 0..64 {
+        ipad[i] ^= k[i];
+        opad[i] ^= k[i];
+    }
+    let mut inner = Vec::with_capacity(64 + msg.len());
+    inner.extend_from_slice(&ipad);
+    inner.extend_from_slice(msg);
+    let inner_hash = sha1_digest(&inner);
+
+    let mut outer = Vec::with_capacity(64 + 20);
+    outer.extend_from_slice(&opad);
+    outer.extend_from_slice(&inner_hash);
+    sha1_digest(&outer)
+}
+
+pub fn compute_totp_now(base32_secret: &str) -> Option<(String, u64)> {
+    let key = decode_base32(base32_secret)?;
+    let now = SystemTime::now()
+        .duration_since(UNIX_EPOCH)
+        .unwrap_or_default()
+        .as_secs();
+    let step = now / 30;
+    let remaining = 30 - (now % 30);
+    let hash = hmac_sha1(&key, &step.to_be_bytes());
+    let offset = (hash[19] & 0x0f) as usize;
+    let bin_code = (((hash[offset] & 0x7f) as u32) << 24)
+        | ((hash[offset + 1] as u32) << 16)
+        | ((hash[offset + 2] as u32) << 8)
+        | (hash[offset + 3] as u32);
+    let otp = bin_code % 1_000_000;
+    Some((format!("{:06}", otp), remaining))
+}
+
+// ==================== Portable Encrypted .tsvault Export / Import ====================
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+struct TsVaultBundle {
+    format: String,
+    exported_at: String,
+    vault: Option<EncryptedVaultFile>,
+    custom_sites: Vec<CustomSiteRecord>,
+}
+
+pub fn export_tsvault(data_dir: &Path, target_path: &Path) -> Result<String, String> {
+    let vault = load_vault_file(data_dir);
+    let custom_sites: Vec<CustomSiteRecord> = fs::read_to_string(custom_sites_path(data_dir))
+        .ok()
+        .and_then(|s| serde_json::from_str(&s).ok())
+        .unwrap_or_default();
+    let bundle = TsVaultBundle {
+        format: "toolshelf-vault-v1".to_string(),
+        exported_at: now_datetime_str(),
+        vault,
+        custom_sites,
+    };
+    let json = serde_json::to_string_pretty(&bundle).map_err(|e| e.to_string())?;
+    fs::write(target_path, json).map_err(|e| format!("写入 .tsvault 失败: {}", e))?;
+    Ok(target_path.to_string_lossy().to_string())
+}
+
+pub fn import_tsvault(
+    data_dir: &Path,
+    source_path: &Path,
+    unlocked_master: Option<&str>,
+) -> Result<SiteVaultPayload, String> {
+    let raw = fs::read_to_string(source_path).map_err(|e| format!("读取 .tsvault 失败: {}", e))?;
+    let bundle: TsVaultBundle =
+        serde_json::from_str(&raw).map_err(|_| "文件不是有效的 ToolShelf .tsvault 密文备份".to_string())?;
+    if bundle.format != "toolshelf-vault-v1" {
+        return Err("不支持的 .tsvault 版本格式".to_string());
+    }
+    if let Some(vf) = bundle.vault {
+        save_vault_file(data_dir, &vf)?;
+    }
+    if !bundle.custom_sites.is_empty() {
+        let mut existing: Vec<CustomSiteRecord> = fs::read_to_string(custom_sites_path(data_dir))
+            .ok()
+            .and_then(|s| serde_json::from_str(&s).ok())
+            .unwrap_or_default();
+        for s in bundle.custom_sites {
+            if !existing.iter().any(|e| e.id == s.id) {
+                existing.push(s);
+            }
+        }
+        let json = serde_json::to_string_pretty(&existing).map_err(|e| e.to_string())?;
+        fs::write(custom_sites_path(data_dir), json).map_err(|e| e.to_string())?;
+    }
+    Ok(build_vault_payload(data_dir, unlocked_master))
 }

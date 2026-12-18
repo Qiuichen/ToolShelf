@@ -6,75 +6,88 @@ export interface HeaderBarProps {
   myToolsCount: number;
   atlasLitCount: number;
   atlasTotalCount: number;
+  shelfCount: number;
+  focusMode: string;
   searchQuery: string;
   isScanning: boolean;
   theme: string;
   exportMenuOpen: boolean;
 }
 
+const FOCUS_LABELS: Record<string, string> = {
+  all: "✨ 全部模式",
+  office: "💼 专注办公",
+  gaming: "🎮 游戏娱乐",
+  dev: "💻 开发调试",
+};
+
 export function renderHeaderBar(props: HeaderBarProps): string {
+  const showInlineFilter = props.activeView === "my_tools" || props.activeView === "atlas";
   const placeholder =
     props.activeView === "my_tools"
-      ? "搜索本机工具名、简介、厂商或路径... (Ctrl+F)"
-      : "搜索工具名或需求场景，如“C盘清理”、“贴图”、“批量改名”... (Ctrl+F)";
+      ? "筛选本机工具名、简介、厂商或路径... (Ctrl+F)"
+      : "筛选图鉴工具名或需求场景... (Ctrl+F)";
 
   return `
     <header class="header-bar">
-      <div class="brand-title" title="ToolShelf 纯离线小工具整理与图鉴管理器">
+      <div class="brand-title" data-action="switch-view" data-view="home" style="cursor:pointer" title="返回 ToolShelf v3.0 主页工作台">
         ${ICONS.logo}
         <span>ToolShelf</span>
+        <span class="brand-ver-pill">3.0</span>
       </div>
 
-      <div class="view-tabs" role="tablist">
-        <button
-          class="view-tab-btn ${props.activeView === "my_tools" ? "active" : ""}"
-          data-action="switch-view"
-          data-view="my_tools"
-          role="tab"
-        >
-          ${ICONS.list}
-          <span>我的工具</span>
-          <span class="tab-count">${props.myToolsCount}</span>
+      ${
+        showInlineFilter
+          ? `
+        <div class="search-box">
+          <span class="search-icon">${ICONS.search}</span>
+          <input
+            id="global-search-input"
+            class="search-input"
+            type="text"
+            value="${escapeHtml(props.searchQuery)}"
+            placeholder="${escapeHtml(placeholder)}"
+            autocomplete="off"
+            spellcheck="false"
+          />
+          ${
+            props.searchQuery
+              ? `<button class="search-clear-btn" data-action="clear-search" title="清空筛选 (Esc)">${ICONS.close}</button>`
+              : ""
+          }
+        </div>
+      `
+          : `
+        <button class="spotlight-pill-btn" data-action="open-spotlight" title="随时按 Ctrl+K 呼出全局 Spotlight 搜索">
+          <span class="search-icon">${ICONS.search}</span>
+          <span class="spotlight-pill-text">Spotlight 全局秒搜软件、密码、2FA、模板与指令…</span>
+          <kbd class="kbd-hint">Ctrl+K</kbd>
         </button>
-        <button
-          class="view-tab-btn ${props.activeView === "atlas" ? "active" : ""}"
-          data-action="switch-view"
-          data-view="atlas"
-          role="tab"
-        >
-          ${ICONS.atlas}
-          <span>小工具图鉴</span>
-          <span class="tab-count">${props.atlasLitCount}/${props.atlasTotalCount}</span>
-        </button>
-      </div>
-
-      <div class="search-box">
-        <span class="search-icon">${ICONS.search}</span>
-        <input
-          id="global-search-input"
-          class="search-input"
-          type="text"
-          value="${escapeHtml(props.searchQuery)}"
-          placeholder="${escapeHtml(placeholder)}"
-          autocomplete="off"
-          spellcheck="false"
-        />
-        ${
-          props.searchQuery
-            ? `<button class="search-clear-btn" data-action="clear-search" title="清空搜索 (Esc)">${ICONS.close}</button>`
-            : ""
-        }
-      </div>
+      `
+      }
 
       <div class="header-actions">
+        ${
+          showInlineFilter
+            ? `<button class="btn" data-action="open-spotlight" title="呼出全局 Spotlight (Ctrl+K)">⌘K <span>秒搜</span></button>`
+            : ""
+        }
+        <button
+          class="btn focus-pill-btn ${props.focusMode !== "all" ? "focus-active" : ""}"
+          data-action="cycle-focus-mode"
+          title="点击切换工作区场景模式（办公 / 游戏 / 开发 / 全部）"
+        >
+          <span>${FOCUS_LABELS[props.focusMode] || "✨ 全部模式"}</span>
+        </button>
+
         <button
           class="btn btn-primary ${props.isScanning ? "spin" : ""}"
           data-action="scan-now"
           ${props.isScanning ? "disabled" : ""}
-          title="重新扫描系统注册表与便携工具目录"
+          title="重新扫描系统已装软件与绿色便携目录"
         >
           ${ICONS.refresh}
-          <span>${props.isScanning ? "扫描中..." : "立即扫描"}</span>
+          <span>${props.isScanning ? "扫描中…" : "扫描"}</span>
         </button>
 
         <button
@@ -83,28 +96,25 @@ export function renderHeaderBar(props: HeaderBarProps): string {
           title="手动选择或直接拖入 .exe / .lnk 快捷方式添加工具"
         >
           ${ICONS.plus}
-          <span>添加工具</span>
-        </button>
-
-        <button class="btn" data-action="open-settings" title="管理便携扫描目录、递归深度与黑名单">
-          ${ICONS.settings}
-          <span>扫描设置</span>
-        </button>
-
-        <button class="btn" data-action="import-dict" title="导入外部离线工具特征字典 (.json)">
-          ${ICONS.importDict}
-          <span>导入字典</span>
+          <span>添加</span>
         </button>
 
         <div class="dropdown-wrap">
-          <button class="btn" data-action="toggle-export-menu" title="导出重装系统必备软件清单">
+          <button class="btn" data-action="toggle-export-menu" title="导入字典、导出清单与备份">
             ${ICONS.exportFile}
-            <span>导出清单 ▾</span>
+            <span>更多 ▾</span>
           </button>
           ${
             props.exportMenuOpen
               ? `
             <div class="dropdown-menu">
+              <button class="dropdown-item" data-action="open-settings">
+                <span>扫描与托盘设置…</span>
+              </button>
+              <button class="dropdown-item" data-action="import-dict">
+                <span>导入外部离线字典 (.json)</span>
+              </button>
+              <div class="dropdown-divider"></div>
               <button class="dropdown-item" data-action="export-format" data-format="md">
                 <span>导出 Markdown 表格 (.md)</span>
                 <small style="color:var(--text-muted)">按分类</small>
@@ -119,7 +129,7 @@ export function renderHeaderBar(props: HeaderBarProps): string {
               </button>
               <div class="dropdown-divider"></div>
               <button class="dropdown-item" data-action="restore-backup">
-                <span>从 JSON 备份恢复备注/关联...</span>
+                <span>从 JSON 备份恢复备注/关联…</span>
               </button>
             </div>
           `

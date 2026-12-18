@@ -211,10 +211,23 @@ pub struct AppConfig {
     /// Quick toggle in Tool Atlas: show only owned/lit tools (+ built-in tools)
     #[serde(default)]
     pub atlas_only_owned: bool,
+    /// Active Focus Mode: "all" | "office" | "gaming" | "dev"
+    #[serde(default = "default_focus_mode")]
+    pub focus_mode: String,
+    /// User-pinned app IDs per focus mode (for 1-click launch group)
+    #[serde(default)]
+    pub focus_groups: std::collections::HashMap<String, Vec<String>>,
+    /// Hide window to system tray when clicking close button
+    #[serde(default)]
+    pub minimize_to_tray: bool,
 }
 
 fn default_pinned_state() -> String {
     "expanded".to_string()
+}
+
+fn default_focus_mode() -> String {
+    "all".to_string()
 }
 
 impl Default for AppConfig {
@@ -229,6 +242,9 @@ impl Default for AppConfig {
             builtin_pinned_state: "expanded".to_string(),
             atlas_custom_order: Vec::new(),
             atlas_only_owned: false,
+            focus_mode: "all".to_string(),
+            focus_groups: std::collections::HashMap::new(),
+            minimize_to_tray: false,
         }
     }
 }

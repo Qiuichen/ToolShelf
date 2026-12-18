@@ -7,7 +7,10 @@ import {
   renderBuiltinToolModal,
 } from "./components/BuiltinToolModal";
 import { type DrawerTarget, renderDetailDrawer } from "./components/DetailDrawer";
+import { type DnaPluginsState, renderDnaPluginsView } from "./components/DnaPluginsView";
 import { renderHeaderBar } from "./components/HeaderBar";
+import { renderHomeDashboard } from "./components/HomeDashboard";
+import { type LocalSearchState, renderLocalSearchView } from "./components/LocalSearchView";
 import {
   DEFAULT_BLACKLIST_PATTERNS,
   type SettingsDraft,
@@ -15,6 +18,13 @@ import {
   renderSettingsModal,
 } from "./components/SettingsModal";
 import { renderSidebar } from "./components/Sidebar";
+import {
+  type SpotlightResult,
+  type SpotlightState,
+  buildSpotlightResults,
+  renderSpotlightModal,
+} from "./components/SpotlightModal";
+import { renderStudioView } from "./components/StudioView";
 import { type ContextMenuState, renderToolList } from "./components/ToolList";
 import {
   type MissingFileModalState,
@@ -22,6 +32,11 @@ import {
   renderMissingFileModal,
   renderUninstallModal,
 } from "./components/UninstallModal";
+import {
+  STEP_TEMPLATES,
+  type WorkflowsViewState,
+  renderWorkflowsView,
+} from "./components/WorkflowsView";
 import { escapeHtml } from "./icons";
 import type {
   ActiveView,
@@ -33,6 +48,7 @@ import type {
   BuiltinToolId,
   PortableRemoveMode,
   ScanReport,
+  ShelfItem,
   SourceFilter,
   StorageInfo,
 } from "./types";
@@ -71,6 +87,13 @@ interface UIState {
   builtinModal: BuiltinToolModalState;
   draggingCardId: string | null;
 
+  // v3.0 Workspace States
+  shelfItems: ShelfItem[];
+  spotlight: SpotlightState;
+  workflows: WorkflowsViewState;
+  localSearch: LocalSearchState;
+  dnaPlugins: DnaPluginsState;
+
   toasts: Array<{ id: number; message: string }>;
 }
 
@@ -88,6 +111,9 @@ const state: UIState = {
     builtin_pinned_state: "expanded",
     atlas_custom_order: [],
     atlas_only_owned: false,
+    focus_mode: "all",
+    focus_groups: {},
+    minimize_to_tray: false,
   },
   storage: {
     data_dir: "./data",
@@ -96,7 +122,7 @@ const state: UIState = {
   categories: [],
   scanReport: null,
 
-  activeView: "my_tools",
+  activeView: "home",
   mySearchQuery: "",
   atlasSearchQuery: "",
 
@@ -120,9 +146,130 @@ const state: UIState = {
   settingsDraft: null,
   builtinModal: createInitialBuiltinState(),
   draggingCardId: null,
+  shelfItems: [],
+  spotlight: {
+    open: false,
+    query: "",
+    selectedIndex: 0,
+  },
+  workflows: {
+    list: [],
+    selectedId: null,
+    editing: null,
+    inputFiles: [],
+    runtimePassword: "",
+    running: false,
+    lastResult: null,
+  },
+  localSearch: {
+    dirs: [],
+    query: "",
+    searchContent: true,
+    searchPdf: true,
+    searching: false,
+    result: null,
+  },
+  dnaPlugins: {
+    tab: "dna",
+    dnaPreview: null,
+    includeVault: true,
+    diffResult: null,
+    plugins: [],
+    activePluginId: null,
+    editingPlugin: null,
+  },
 
   toasts: [],
 };
+
+let clipboardClearTimer: number | null = null;
+function copySecretWithAutoClear(val: string, label = "密文/验证码"): void {
+  if (!val) return;
+  void navigator.clipboard.writeText(val);
+  showToast(`已安全复制${label}（30 秒后自动清空剪贴板）`);
+  if (clipboardClearTimer !== null) window.clearTimeout(clipboardClearTimer);
+  clipboardClearTimer = window.setTimeout(() => {
+    void navigator.clipboard.writeText("").catch(() => {});
+  }, 30_000);
+}
+
+function generateToolStackPoster(): void {
+  const visibleApps = state.apps.filter((a) => !a.hidden && !a.is_runtime);
+  const lit = state.atlas.filter((a) => a.is_downloaded);
+  const pct = state.atlas.length ? Math.round((lit.length / state.atlas.length) * 100) : 0;
+
+  const canvas = document.createElement("canvas");
+  const W = 960;
+  const H = 640;
+  canvas.width = W;
+  canvas.height = H;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return;
+
+  const grad = ctx.createLinearGradient(0, 0, W, H);
+  grad.addColorStop(0, "#0f172a");
+  grad.addColorStop(0.55, "#111827");
+  grad.addColorStop(1, "#0b2545");
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, W, H);
+
+  const rad = ctx.createRadialGradient(W - 140, 120, 20, W - 140, 120, 320);
+  rad.addColorStop(0, "rgba(0,122,255,0.32)");
+  rad.addColorStop(1, "rgba(0,122,255,0)");
+  ctx.fillStyle = rad;
+  ctx.fillRect(0, 0, W, H);
+
+  ctx.fillStyle = "#ffffff";
+  ctx.font = "700 34px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
+  ctx.fillText("My ToolShelf Stack", 48, 76);
+
+  ctx.fillStyle = "rgba(255,255,255,0.68)";
+  ctx.font = "400 16px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
+  const host = state.dnaPlugins.dnaPreview?.machine_name || "Desktop Workstation";
+  ctx.fillText(
+    `${host}  ·  100% 纯离线本地整理  ·  已收录 ${visibleApps.length} 款工具  ·  图鉴点亮 ${lit.length}/${state.atlas.length} (${pct}%)`,
+    48,
+    110
+  );
+
+  const sampleNames = (lit.length > 0 ? lit.map((x) => x.entry.name) : visibleApps.map((x) => x.name)).slice(0, 28);
+  let x = 48;
+  let y = 165;
+  ctx.font = "600 14px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
+  for (const name of sampleNames) {
+    const label = name.length > 18 ? `${name.slice(0, 17)}…` : name;
+    const tw = ctx.measureText(label).width + 28;
+    if (x + tw > W - 48) {
+      x = 48;
+      y += 46;
+      if (y > H - 100) break;
+    }
+    ctx.fillStyle = "rgba(255,255,255,0.10)";
+    ctx.beginPath();
+    ctx.roundRect(x, y, tw, 34, 10);
+    ctx.fill();
+    ctx.strokeStyle = "rgba(255,255,255,0.18)";
+    ctx.lineWidth = 1;
+    ctx.stroke();
+    ctx.fillStyle = "#f8fafc";
+    ctx.fillText(label, x + 14, y + 22);
+    x += tw + 10;
+  }
+
+  ctx.fillStyle = "rgba(255,255,255,0.45)";
+  ctx.font = "400 13px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
+  ctx.fillText(
+    "Generated offline by ToolShelf v3.0 · github.com/Qiuichen/ToolShelf（不含任何密码或个人隐私）",
+    48,
+    H - 34
+  );
+
+  const link = document.createElement("a");
+  link.download = "ToolShelf-MyStack-Poster.png";
+  link.href = canvas.toDataURL("image/png");
+  link.click();
+  showToast("已导出苹果风「我的工具栈」高清海报 PNG（已自动脱敏）");
+}
 
 let toastSeq = 1;
 
@@ -186,6 +333,9 @@ function syncSettingsDraftFromDom(): void {
   const hideRtEl = document.getElementById(
     "settings-hide-runtimes"
   ) as HTMLInputElement | null;
+  const trayEl = document.getElementById(
+    "settings-minimize-tray"
+  ) as HTMLInputElement | null;
   const blEl = document.getElementById(
     "settings-blacklist-textarea"
   ) as HTMLTextAreaElement | null;
@@ -194,6 +344,7 @@ function syncSettingsDraftFromDom(): void {
   if (floodEl)
     state.settingsDraft.max_exes_per_dir = Math.max(5, Number(floodEl.value) || 15);
   if (hideRtEl) state.settingsDraft.hide_runtimes = hideRtEl.checked;
+  if (trayEl) state.settingsDraft.minimize_to_tray = trayEl.checked;
   if (blEl) state.settingsDraft.blacklist_text = blEl.value;
 }
 
@@ -237,6 +388,66 @@ function renderApp(): void {
   const selectedAppId =
     state.drawerTarget?.kind === "app" ? state.drawerTarget.appId : null;
 
+  const spotlightResults: SpotlightResult[] = state.spotlight.open
+    ? buildSpotlightResults(
+        state.spotlight.query,
+        state.apps,
+        state.atlas,
+        state.builtinModal.vault,
+        state.workflows.list,
+        state.builtinModal.cmdList,
+        state.builtinModal.glossaryList
+      )
+    : [];
+
+  let mainCanvasHtml = "";
+  if (!state.initialized) {
+    mainCanvasHtml = `<div class="empty-state"><h3>正在离线扫描本机工具并加载 ToolShelf v3.0 工作台...</h3><p>100% 本地解析，不发起任何网络请求</p></div>`;
+  } else if (state.activeView === "home") {
+    mainCanvasHtml = renderHomeDashboard({
+      apps: state.apps,
+      atlas: state.atlas,
+      focusMode: state.config.focus_mode || "all",
+      shelfItems: state.shelfItems,
+      workflows: state.workflows.list,
+      vault: state.builtinModal.vault,
+      dragHovering: state.dragHovering,
+    });
+  } else if (state.activeView === "my_tools") {
+    mainCanvasHtml = renderToolList({
+      apps: state.apps,
+      hideRuntimes: state.config.hide_runtimes,
+      sourceFilter: state.sourceFilter,
+      selectedCategory: state.selectedMyCategory,
+      searchQuery: state.mySearchQuery,
+      selectedAppId,
+      contextMenu: state.contextMenu,
+      floodSummary,
+    });
+  } else if (state.activeView === "atlas") {
+    mainCanvasHtml = renderAtlasView({
+      atlas: state.atlas,
+      categories: state.categories,
+      selectedCategory: state.selectedAtlasCategory,
+      statusFilter: state.atlasStatusFilter,
+      onlyOwned: state.config.atlas_only_owned,
+      onlyOpenSource: state.atlasOnlyOpenSource,
+      onlyPortable: state.atlasOnlyPortable,
+      sortMode: state.atlasSortMode,
+      customOrder: state.config.atlas_custom_order,
+      builtinPinnedState: state.config.builtin_pinned_state || "expanded",
+      searchQuery: state.atlasSearchQuery,
+    });
+  } else if (state.activeView === "workflows") {
+    mainCanvasHtml = renderWorkflowsView(state.workflows, state.shelfItems);
+  } else if (state.activeView === "studio") {
+    mainCanvasHtml = renderStudioView();
+  } else if (state.activeView === "search") {
+    mainCanvasHtml = renderLocalSearchView(state.localSearch);
+  } else if (state.activeView === "dna_plugins") {
+    mainCanvasHtml = renderDnaPluginsView(state.dnaPlugins);
+  }
+
   root.innerHTML = `
     <div class="app-shell">
       ${renderHeaderBar({
@@ -244,6 +455,8 @@ function renderApp(): void {
         myToolsCount: visibleMyCount,
         atlasLitCount,
         atlasTotalCount: state.atlas.length,
+        shelfCount: state.shelfItems.length,
+        focusMode: state.config.focus_mode || "all",
         searchQuery: getCurrentSearchQuery(),
         isScanning: state.isScanning,
         theme: state.config.theme,
@@ -262,37 +475,13 @@ function renderApp(): void {
           selectedAtlasCategory: state.selectedAtlasCategory,
           categories: state.categories,
           storage: state.storage,
+          shelfCount: state.shelfItems.length,
+          workflowsCount: state.workflows.list.length,
+          pluginsCount: state.dnaPlugins.plugins.length,
         })}
 
         <main class="main-canvas">
-          ${
-            !state.initialized
-              ? `<div class="empty-state"><h3>正在离线扫描本机工具并加载小工具图鉴...</h3><p>100% 本地解析，不发起任何网络请求</p></div>`
-              : state.activeView === "my_tools"
-              ? renderToolList({
-                  apps: state.apps,
-                  hideRuntimes: state.config.hide_runtimes,
-                  sourceFilter: state.sourceFilter,
-                  selectedCategory: state.selectedMyCategory,
-                  searchQuery: state.mySearchQuery,
-                  selectedAppId,
-                  contextMenu: state.contextMenu,
-                  floodSummary,
-                })
-              : renderAtlasView({
-                  atlas: state.atlas,
-                  categories: state.categories,
-                  selectedCategory: state.selectedAtlasCategory,
-                  statusFilter: state.atlasStatusFilter,
-                  onlyOwned: state.config.atlas_only_owned,
-                  onlyOpenSource: state.atlasOnlyOpenSource,
-                  onlyPortable: state.atlasOnlyPortable,
-                  sortMode: state.atlasSortMode,
-                  customOrder: state.config.atlas_custom_order,
-                  builtinPinnedState: state.config.builtin_pinned_state || "expanded",
-                  searchQuery: state.atlasSearchQuery,
-                })
-          }
+          ${mainCanvasHtml}
         </main>
       </div>
 
@@ -307,6 +496,7 @@ function renderApp(): void {
       ${renderMissingFileModal(state.missingFileModal)}
       ${renderSettingsModal(state.settingsDraft, state.storage)}
       ${renderBuiltinToolModal(state.builtinModal)}
+      ${renderSpotlightModal(state.spotlight, spotlightResults)}
 
       ${
         state.dragHovering
@@ -499,6 +689,7 @@ async function saveSettingsInternal(triggerScan: boolean): Promise<void> {
     max_scan_depth: draft.max_scan_depth,
     max_exes_per_dir: draft.max_exes_per_dir,
     hide_runtimes: draft.hide_runtimes,
+    minimize_to_tray: draft.minimize_to_tray,
     exe_blacklist: blacklist,
   };
 
@@ -566,7 +757,558 @@ document.addEventListener("click", async (ev) => {
         state.drawerTarget = null;
         state.contextMenu = null;
         renderApp();
+        if (v === "dna_plugins" && !state.dnaPlugins.dnaPreview) {
+          void Promise.all([api.btDnaPreview(), api.btPluginsList()]).then(([dna, plugs]) => {
+            state.dnaPlugins.dnaPreview = dna;
+            state.dnaPlugins.plugins = plugs;
+            renderApp();
+          });
+        } else if (v === "search" && state.localSearch.dirs.length === 0) {
+          void api.btSearchDirsGet().then((dirs) => {
+            state.localSearch.dirs = dirs;
+            renderApp();
+          });
+        }
       }
+      break;
+    }
+
+    case "open-spotlight": {
+      state.spotlight = { open: true, query: "", selectedIndex: 0 };
+      renderApp();
+      window.setTimeout(() => document.getElementById("spotlight-search-input")?.focus(), 20);
+      if (state.builtinModal.cmdList.length === 0) {
+        void api.btCmdList().then((list) => { state.builtinModal.cmdList = list; });
+      }
+      if (state.builtinModal.glossaryList.length === 0) {
+        void api.btGlossaryList().then((list) => { state.builtinModal.glossaryList = list; });
+      }
+      break;
+    }
+
+    case "close-spotlight": {
+      if ((ev.target as HTMLElement | null)?.closest("[data-stop-prop]")) break;
+      state.spotlight.open = false;
+      renderApp();
+      break;
+    }
+
+    case "spotlight-pick": {
+      const idx = Number(actionEl.getAttribute("data-index") || "0");
+      await executeSpotlightIndex(idx);
+      break;
+    }
+
+    case "set-focus-mode": {
+      const mode = actionEl.getAttribute("data-mode") || "all";
+      state.config = { ...state.config, focus_mode: mode };
+      renderApp();
+      void api.saveSettings(state.config);
+      break;
+    }
+
+    case "cycle-focus-mode": {
+      const modes = ["all", "office", "gaming", "dev"];
+      const cur = modes.indexOf(state.config.focus_mode || "all");
+      const next = modes[(cur + 1) % modes.length];
+      state.config = { ...state.config, focus_mode: next };
+      renderApp();
+      void api.saveSettings(state.config);
+      break;
+    }
+
+    case "copy-secret": {
+      const val = actionEl.getAttribute("data-val") || "";
+      copySecretWithAutoClear(val);
+      break;
+    }
+
+    case "copy-text": {
+      const val = actionEl.getAttribute("data-val") || "";
+      if (val) {
+        void navigator.clipboard.writeText(val);
+        showToast("已复制到剪贴板");
+      }
+      break;
+    }
+
+    case "open-local-path": {
+      const p = actionEl.getAttribute("data-path") || "";
+      if (p) {
+        try {
+          await api.btOpenLocalPath(p, false);
+        } catch (err) {
+          showToast(String(err));
+        }
+      }
+      break;
+    }
+
+    case "reveal-local-path": {
+      const p = actionEl.getAttribute("data-path") || "";
+      if (p) {
+        try {
+          await api.btOpenLocalPath(p, true);
+        } catch (err) {
+          showToast(String(err));
+        }
+      }
+      break;
+    }
+
+    // ==================== Dynamic Drop Island (灵动暂存岛) ====================
+    case "shelf-add-files": {
+      try {
+        const picked = await api.btPickAnyFiles("选择文件加入灵动暂存岛");
+        if (picked.length > 0) {
+          state.shelfItems = await api.btShelfAdd(picked);
+          renderApp();
+          showToast(`已暂存 ${picked.length} 个文件到灵动岛`);
+        }
+      } catch (err) {
+        showToast(String(err));
+      }
+      break;
+    }
+    case "shelf-remove": {
+      const id = actionEl.getAttribute("data-id") || "";
+      state.shelfItems = await api.btShelfRemove(id);
+      renderApp();
+      break;
+    }
+    case "shelf-clear": {
+      state.shelfItems = await api.btShelfClear();
+      renderApp();
+      showToast("已清空灵动暂存岛（原文件未受任何影响）");
+      break;
+    }
+    case "shelf-copy-to": {
+      try {
+        const res = await api.btShelfTransfer([], false);
+        if (res) showToast(res.summary);
+      } catch (err) {
+        showToast(String(err));
+      }
+      break;
+    }
+    case "shelf-move-to": {
+      try {
+        const res = await api.btShelfTransfer([], true);
+        if (res) {
+          state.shelfItems = await api.btShelfList();
+          renderApp();
+          showToast(res.summary);
+        }
+      } catch (err) {
+        showToast(String(err));
+      }
+      break;
+    }
+    case "shelf-zip": {
+      try {
+        const res = await api.btShelfZip([]);
+        if (res) showToast(res.summary);
+      } catch (err) {
+        showToast(String(err));
+      }
+      break;
+    }
+    case "shelf-hash-all": {
+      const files = state.shelfItems.filter((i) => !i.is_dir && i.exists).map((i) => i.path);
+      if (files.length === 0) break;
+      state.builtinModal.activeTool = "builtin:crypto_lock";
+      state.builtinModal.cryptoTab = "hash";
+      state.builtinModal.busy = true;
+      renderApp();
+      try {
+        state.builtinModal.cryptoHashResults = await api.btFileHash(files);
+      } catch (err) {
+        showToast(String(err));
+      }
+      state.builtinModal.busy = false;
+      renderApp();
+      break;
+    }
+    case "shelf-send-wf": {
+      const wfId = actionEl.getAttribute("data-wf") || "";
+      const files = state.shelfItems.filter((i) => !i.is_dir && i.exists).map((i) => i.path);
+      state.workflows.selectedId = wfId;
+      state.workflows.inputFiles = files;
+      state.activeView = "workflows";
+      renderApp();
+      showToast(`已将暂存岛 ${files.length} 个文件送入快捷指令，点击「立即执行」即可运行`);
+      break;
+    }
+    case "shelf-import-exes": {
+      const exes = state.shelfItems.filter((i) => i.file_kind === "executable" && i.exists).map((i) => i.path);
+      if (exes.length === 0) break;
+      try {
+        const [payload, added] = await api.addDroppedFiles(exes);
+        applyPayload(payload);
+        renderApp();
+        showToast(`已将 ${added} 款程序收录到「我的工具」`);
+      } catch (err) {
+        showToast(String(err));
+      }
+      break;
+    }
+    case "home-run-wf": {
+      const wfId = actionEl.getAttribute("data-id") || "";
+      const shelfFiles = state.shelfItems.filter((i) => !i.is_dir && i.exists).map((i) => i.path);
+      state.workflows.selectedId = wfId;
+      if (shelfFiles.length > 0) {
+        state.workflows.inputFiles = shelfFiles;
+      }
+      state.activeView = "workflows";
+      renderApp();
+      break;
+    }
+
+    // ==================== Workflows (快捷指令) ====================
+    case "wf-select": {
+      state.workflows.selectedId = actionEl.getAttribute("data-id");
+      state.workflows.lastResult = null;
+      renderApp();
+      break;
+    }
+    case "wf-toggle-pin": {
+      const id = actionEl.getAttribute("data-id") || "";
+      state.workflows.list = await api.btWfTogglePin(id);
+      renderApp();
+      break;
+    }
+    case "wf-delete": {
+      const id = actionEl.getAttribute("data-id") || "";
+      state.workflows.list = await api.btWfDelete(id);
+      state.workflows.selectedId = state.workflows.list[0]?.id ?? null;
+      renderApp();
+      showToast("已删除自定义快捷指令");
+      break;
+    }
+    case "wf-new": {
+      state.workflows.editing = {
+        id: "",
+        name: "",
+        icon: "⚡",
+        description: "",
+        pinned: true,
+        is_builtin: false,
+        steps: [],
+      };
+      renderApp();
+      break;
+    }
+    case "wf-edit": {
+      const id = actionEl.getAttribute("data-id") || "";
+      const target = state.workflows.list.find((w) => w.id === id);
+      if (target) {
+        state.workflows.editing = JSON.parse(JSON.stringify(target));
+        renderApp();
+      }
+      break;
+    }
+    case "wf-edit-cancel": {
+      state.workflows.editing = null;
+      renderApp();
+      break;
+    }
+    case "wf-ed-add-step": {
+      if (!state.workflows.editing) break;
+      syncWfEditorMeta();
+      const kind = actionEl.getAttribute("data-kind") || "";
+      const tpl = STEP_TEMPLATES.find((t) => t.kind === kind);
+      if (tpl) {
+        state.workflows.editing.steps.push({
+          kind: tpl.kind,
+          label: tpl.label,
+          params: { ...tpl.defaultParams },
+        });
+        renderApp();
+      }
+      break;
+    }
+    case "wf-ed-rm-step": {
+      if (!state.workflows.editing) break;
+      syncWfEditorMeta();
+      const idx = Number(actionEl.getAttribute("data-idx") || "-1");
+      if (idx >= 0) {
+        state.workflows.editing.steps.splice(idx, 1);
+        renderApp();
+      }
+      break;
+    }
+    case "wf-ed-save": {
+      if (!state.workflows.editing) break;
+      syncWfEditorMeta();
+      try {
+        state.workflows.list = await api.btWfSave(state.workflows.editing);
+        state.workflows.selectedId = state.workflows.list[0]?.id ?? null;
+        state.workflows.editing = null;
+        renderApp();
+        showToast("已保存离线快捷指令");
+      } catch (err) {
+        showToast(String(err));
+      }
+      break;
+    }
+    case "wf-pick-files": {
+      const picked = await api.btPickAnyFiles("选择输入文件以运行快捷指令");
+      if (picked.length > 0) {
+        state.workflows.inputFiles = picked;
+        renderApp();
+      }
+      break;
+    }
+    case "wf-use-shelf": {
+      state.workflows.inputFiles = state.shelfItems
+        .filter((i) => !i.is_dir && i.exists)
+        .map((i) => i.path);
+      renderApp();
+      break;
+    }
+    case "wf-clear-files": {
+      state.workflows.inputFiles = [];
+      renderApp();
+      break;
+    }
+    case "wf-run": {
+      const id = actionEl.getAttribute("data-id") || "";
+      const pwdEl = document.getElementById("wf-runtime-pwd") as HTMLInputElement | null;
+      if (pwdEl) state.workflows.runtimePassword = pwdEl.value;
+      state.workflows.running = true;
+      renderApp();
+      try {
+        state.workflows.lastResult = await api.btWfRun(
+          id,
+          state.workflows.inputFiles,
+          state.workflows.runtimePassword || null
+        );
+        showToast("快捷指令流水线执行完成！");
+      } catch (err) {
+        showToast(String(err));
+      }
+      state.workflows.running = false;
+      renderApp();
+      break;
+    }
+
+    // ==================== Local Search (本地秒搜) ====================
+    case "ls-add-dir": {
+      const folder = await api.pickScanFolder();
+      if (folder) {
+        state.localSearch.dirs = await api.btSearchDirsSave([...state.localSearch.dirs, folder]);
+        renderApp();
+      }
+      break;
+    }
+    case "ls-remove-dir": {
+      const idx = Number(actionEl.getAttribute("data-idx") || "-1");
+      if (idx >= 0) {
+        const next = [...state.localSearch.dirs];
+        next.splice(idx, 1);
+        state.localSearch.dirs = await api.btSearchDirsSave(next);
+        renderApp();
+      }
+      break;
+    }
+    case "ls-run": {
+      await runLocalSearchNow();
+      break;
+    }
+    case "ls-stage-file": {
+      const p = actionEl.getAttribute("data-path") || "";
+      if (p) {
+        state.shelfItems = await api.btShelfAdd([p]);
+        renderApp();
+        showToast("已将该文件暂存到主页「灵动暂存岛」");
+      }
+      break;
+    }
+
+    // ==================== Machine DNA & Micro-Plugins ====================
+    case "dp-tab": {
+      const tab = (actionEl.getAttribute("data-tab") as "dna" | "plugins") || "dna";
+      state.dnaPlugins.tab = tab;
+      renderApp();
+      break;
+    }
+    case "dna-export": {
+      try {
+        const res = await api.btDnaExport(state.dnaPlugins.includeVault);
+        if (res) showToast(res.summary);
+      } catch (err) {
+        showToast(String(err));
+      }
+      break;
+    }
+    case "dna-poster": {
+      generateToolStackPoster();
+      break;
+    }
+    case "dna-diff-pick": {
+      try {
+        const diff = await api.btDnaDiffDialog();
+        if (diff) {
+          state.dnaPlugins.diffResult = diff;
+          renderApp();
+          showToast(`对比完成：本机缺失 ${diff.missing_on_this_pc.length} 款工具`);
+        }
+      } catch (err) {
+        showToast(String(err));
+      }
+      break;
+    }
+    case "dna-copy-script": {
+      if (state.dnaPlugins.diffResult?.restore_script) {
+        void navigator.clipboard.writeText(state.dnaPlugins.diffResult.restore_script);
+        showToast("已复制跨机补齐脚本到剪贴板");
+      }
+      break;
+    }
+    case "plug-select": {
+      state.dnaPlugins.activePluginId = actionEl.getAttribute("data-id");
+      renderApp();
+      break;
+    }
+    case "plug-import": {
+      try {
+        const list = await api.btPluginsImportDialog();
+        if (list) {
+          state.dnaPlugins.plugins = list;
+          renderApp();
+          showToast("微插件导入成功！");
+        }
+      } catch (err) {
+        showToast(String(err));
+      }
+      break;
+    }
+    case "plug-new": {
+      state.dnaPlugins.editingPlugin = {
+        id: "",
+        name: "",
+        icon: "🧩",
+        category: "自定义插件",
+        version: "1.0.0",
+        author: "我",
+        description: "",
+        html: `<!doctype html><html><head><meta charset="utf-8"><style>body{font-family:-apple-system,sans-serif;padding:16px;}</style></head><body><h3>我的离线微插件</h3><p>在这里编写纯离线 HTML/JS 工具</p></body></html>`,
+        file_path: "",
+      };
+      renderApp();
+      break;
+    }
+    case "plug-edit": {
+      const id = actionEl.getAttribute("data-id") || "";
+      const p = state.dnaPlugins.plugins.find((x) => x.id === id);
+      if (p) {
+        state.dnaPlugins.editingPlugin = { ...p };
+        renderApp();
+      }
+      break;
+    }
+    case "plug-edit-cancel": {
+      state.dnaPlugins.editingPlugin = null;
+      renderApp();
+      break;
+    }
+    case "plug-ed-save": {
+      if (!state.dnaPlugins.editingPlugin) break;
+      const p = state.dnaPlugins.editingPlugin;
+      p.icon = (document.getElementById("plug-ed-icon") as HTMLInputElement | null)?.value || "🧩";
+      p.name = (document.getElementById("plug-ed-name") as HTMLInputElement | null)?.value || "";
+      p.category = (document.getElementById("plug-ed-cat") as HTMLInputElement | null)?.value || "自定义";
+      p.description = (document.getElementById("plug-ed-desc") as HTMLInputElement | null)?.value || "";
+      p.html = (document.getElementById("plug-ed-html") as HTMLTextAreaElement | null)?.value || "";
+      try {
+        state.dnaPlugins.plugins = await api.btPluginsSave(p);
+        state.dnaPlugins.activePluginId = p.id || state.dnaPlugins.plugins[0]?.id || null;
+        state.dnaPlugins.editingPlugin = null;
+        renderApp();
+        showToast("已保存并加载微插件");
+      } catch (err) {
+        showToast(String(err));
+      }
+      break;
+    }
+    case "plug-delete": {
+      const id = actionEl.getAttribute("data-id") || "";
+      try {
+        state.dnaPlugins.plugins = await api.btPluginsDelete(id);
+        state.dnaPlugins.activePluginId = state.dnaPlugins.plugins[0]?.id ?? null;
+        renderApp();
+        showToast("微插件已安全移入回收站");
+      } catch (err) {
+        showToast(String(err));
+      }
+      break;
+    }
+
+    // ==================== Crypto & Hash Builtin Tool ====================
+    case "bt-crypto-tab": {
+      const tab = (actionEl.getAttribute("data-tab") as "hash" | "lock") || "hash";
+      state.builtinModal.cryptoTab = tab;
+      renderApp();
+      break;
+    }
+    case "bt-crypto-pick-hash": {
+      const picked = await api.btPickAnyFiles("选择要计算 MD5 / SHA-256 的文件");
+      if (picked.length > 0) {
+        state.builtinModal.busy = true;
+        renderApp();
+        try {
+          state.builtinModal.cryptoHashResults = await api.btFileHash(picked);
+        } catch (err) {
+          showToast(String(err));
+        }
+        state.builtinModal.busy = false;
+        renderApp();
+      }
+      break;
+    }
+    case "bt-crypto-pick-lock": {
+      const picked = await api.btPickAnyFiles("选择要加密或解密的文件");
+      if (picked.length > 0) {
+        state.builtinModal.cryptoTargetFile = picked[0];
+        state.builtinModal.cryptoResult = null;
+        renderApp();
+      }
+      break;
+    }
+    case "bt-crypto-encrypt": {
+      const pwd = (document.getElementById("bt-crypto-pwd") as HTMLInputElement | null)?.value ?? "";
+      state.builtinModal.cryptoPassword = pwd;
+      state.builtinModal.busy = true;
+      renderApp();
+      try {
+        state.builtinModal.cryptoResult = await api.btFileEncrypt(
+          state.builtinModal.cryptoTargetFile,
+          pwd
+        );
+        showToast("文件已通过 AES-256-GCM 离线加密！");
+      } catch (err) {
+        showToast(String(err));
+      }
+      state.builtinModal.busy = false;
+      renderApp();
+      break;
+    }
+    case "bt-crypto-decrypt": {
+      const pwd = (document.getElementById("bt-crypto-pwd") as HTMLInputElement | null)?.value ?? "";
+      state.builtinModal.cryptoPassword = pwd;
+      state.builtinModal.busy = true;
+      renderApp();
+      try {
+        state.builtinModal.cryptoResult = await api.btFileDecrypt(
+          state.builtinModal.cryptoTargetFile,
+          pwd
+        );
+        showToast("文件已解密还原！");
+      } catch (err) {
+        showToast(String(err));
+      }
+      state.builtinModal.busy = false;
+      renderApp();
       break;
     }
 
@@ -1107,8 +1849,9 @@ document.addEventListener("click", async (ev) => {
       const username = (document.getElementById("bt-vault-cred-user") as HTMLInputElement | null)?.value ?? "";
       const password = (document.getElementById("bt-vault-cred-pass") as HTMLInputElement | null)?.value ?? "";
       const note = (document.getElementById("bt-vault-cred-note") as HTMLTextAreaElement | null)?.value ?? "";
+      const totpSecret = (document.getElementById("bt-vault-cred-totp") as HTMLInputElement | null)?.value ?? "";
       try {
-        state.builtinModal.vault = await api.btVaultSaveCred(id, username, password, note);
+        state.builtinModal.vault = await api.btVaultSaveCred(id, username, password, note, totpSecret);
         renderApp();
         showToast("已通过 AES-256-GCM 加密保存至本地密码箱");
       } catch (err) {
@@ -1119,9 +1862,31 @@ document.addEventListener("click", async (ev) => {
     case "bt-vault-clear-cred": {
       const id = actionEl.getAttribute("data-id") || "";
       try {
-        state.builtinModal.vault = await api.btVaultSaveCred(id, "", "", "");
+        state.builtinModal.vault = await api.btVaultSaveCred(id, "", "", "", "");
         renderApp();
         showToast("已清空该网站的保存凭据");
+      } catch (err) {
+        showToast(String(err));
+      }
+      break;
+    }
+    case "bt-vault-export": {
+      try {
+        const out = await api.btVaultExportTsvault();
+        if (out) showToast(`已导出加密密码箱备份：${out}`);
+      } catch (err) {
+        showToast(String(err));
+      }
+      break;
+    }
+    case "bt-vault-import": {
+      try {
+        const res = await api.btVaultImportTsvault();
+        if (res) {
+          state.builtinModal.vault = res;
+          renderApp();
+          showToast("已成功导入 .tsvault 密文备份");
+        }
       } catch (err) {
         showToast(String(err));
       }
@@ -1836,8 +2601,58 @@ document.addEventListener("contextmenu", (ev) => {
   }
 });
 
-// Global keyboard shortcuts: Ctrl+F focuses search bar, Esc closes modals/drawer/search
-document.addEventListener("keydown", (ev) => {
+// Global keyboard shortcuts: Ctrl+K Spotlight, Ctrl+F focus search, Esc closes overlays
+document.addEventListener("keydown", async (ev) => {
+  if ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === "k") {
+    ev.preventDefault();
+    state.spotlight.open = !state.spotlight.open;
+    state.spotlight.query = "";
+    state.spotlight.selectedIndex = 0;
+    renderApp();
+    if (state.spotlight.open) {
+      window.setTimeout(() => document.getElementById("spotlight-search-input")?.focus(), 20);
+      if (state.builtinModal.cmdList.length === 0) {
+        void api.btCmdList().then((list) => { state.builtinModal.cmdList = list; });
+      }
+      if (state.builtinModal.glossaryList.length === 0) {
+        void api.btGlossaryList().then((list) => { state.builtinModal.glossaryList = list; });
+      }
+    }
+    return;
+  }
+
+  if (state.spotlight.open) {
+    if (ev.key === "Escape") {
+      ev.preventDefault();
+      state.spotlight.open = false;
+      renderApp();
+      return;
+    }
+    if (ev.key === "ArrowDown") {
+      ev.preventDefault();
+      state.spotlight.selectedIndex += 1;
+      renderApp();
+      return;
+    }
+    if (ev.key === "ArrowUp") {
+      ev.preventDefault();
+      state.spotlight.selectedIndex = Math.max(0, state.spotlight.selectedIndex - 1);
+      renderApp();
+      return;
+    }
+    if (ev.key === "Enter") {
+      ev.preventDefault();
+      await executeSpotlightIndex(state.spotlight.selectedIndex);
+      return;
+    }
+  }
+
+  if (ev.key === "Enter" && (ev.target as HTMLElement | null)?.id === "ls-query-input") {
+    ev.preventDefault();
+    await runLocalSearchNow();
+    return;
+  }
+
   if ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === "f") {
     ev.preventDefault();
     const input = document.getElementById(
@@ -1903,6 +2718,21 @@ document.addEventListener("input", (ev) => {
     renderApp();
   } else if (el.id === "bt-vault-search") {
     state.builtinModal.vaultSearch = el.value;
+    renderApp();
+  } else if (el.id === "spotlight-search-input") {
+    state.spotlight.query = el.value;
+    state.spotlight.selectedIndex = 0;
+    renderApp();
+  } else if (el.id === "ls-query-input") {
+    state.localSearch.query = el.value;
+  } else if (el.id === "ls-opt-content") {
+    state.localSearch.searchContent = (el as HTMLInputElement).checked;
+  } else if (el.id === "ls-opt-pdf") {
+    state.localSearch.searchPdf = (el as HTMLInputElement).checked;
+  } else if (el.id === "dna-include-vault") {
+    state.dnaPlugins.includeVault = (el as HTMLInputElement).checked;
+  } else if (el.id === "bt-crypto-expected") {
+    state.builtinModal.cryptoExpectedHash = el.value;
     renderApp();
   } else if (el.classList.contains("bt-cmd-var-input")) {
     const k = el.getAttribute("data-var-key");
@@ -1979,6 +2809,95 @@ document.addEventListener("dragend", () => {
   });
 });
 
+function syncWfEditorMeta(): void {
+  if (!state.workflows.editing) return;
+  const iconEl = document.getElementById("wf-ed-icon") as HTMLInputElement | null;
+  const nameEl = document.getElementById("wf-ed-name") as HTMLInputElement | null;
+  const descEl = document.getElementById("wf-ed-desc") as HTMLInputElement | null;
+  if (iconEl) state.workflows.editing.icon = iconEl.value.trim() || "⚡";
+  if (nameEl) state.workflows.editing.name = nameEl.value;
+  if (descEl) state.workflows.editing.description = descEl.value;
+}
+
+async function runLocalSearchNow(): Promise<void> {
+  const input = document.getElementById("ls-query-input") as HTMLInputElement | null;
+  if (input) state.localSearch.query = input.value;
+  if (!state.localSearch.query.trim()) {
+    showToast("请输入要检索的文件名或正文关键词");
+    return;
+  }
+  state.localSearch.searching = true;
+  renderApp();
+  try {
+    state.localSearch.result = await api.btLocalSearch(
+      state.localSearch.query,
+      state.localSearch.searchContent,
+      state.localSearch.searchPdf
+    );
+  } catch (err) {
+    showToast(String(err));
+  }
+  state.localSearch.searching = false;
+  renderApp();
+}
+
+async function executeSpotlightIndex(idx: number): Promise<void> {
+  const results = buildSpotlightResults(
+    state.spotlight.query,
+    state.apps,
+    state.atlas,
+    state.builtinModal.vault,
+    state.workflows.list,
+    state.builtinModal.cmdList,
+    state.builtinModal.glossaryList
+  );
+  const picked = results[Math.min(idx, Math.max(0, results.length - 1))];
+  state.spotlight.open = false;
+  if (!picked) {
+    if (state.spotlight.query.trim()) {
+      state.localSearch.query = state.spotlight.query.trim();
+      state.activeView = "search";
+      renderApp();
+      await runLocalSearchNow();
+    } else {
+      renderApp();
+    }
+    return;
+  }
+
+  if (picked.kind === "app") {
+    renderApp();
+    await handleLaunch(picked.id, false);
+  } else if (picked.kind === "builtin") {
+    state.builtinModal.activeTool = picked.id as BuiltinToolId;
+    renderApp();
+    if (picked.id === "builtin:site_vault" && !state.builtinModal.vault) {
+      state.builtinModal.vault = await api.btVaultLoad();
+      renderApp();
+    }
+  } else if (picked.kind === "workflow") {
+    state.workflows.selectedId = picked.id;
+    state.activeView = "workflows";
+    renderApp();
+  } else if (picked.kind === "vault") {
+    state.builtinModal.activeTool = "builtin:site_vault";
+    state.builtinModal.vaultSelectedId = picked.id;
+    renderApp();
+  } else if (picked.kind === "template" && picked.extra) {
+    void navigator.clipboard.writeText(picked.extra);
+    renderApp();
+    showToast(`已复制模板：${picked.title}`);
+  } else if (picked.kind === "glossary") {
+    state.builtinModal.activeTool = "builtin:glossary";
+    state.builtinModal.glossarySearch = picked.title.split(" — ")[0] || "";
+    renderApp();
+  } else if (picked.kind === "atlas") {
+    state.activeView = "atlas";
+    state.drawerTarget = { kind: "atlas", dictId: picked.id };
+    renderApp();
+  }
+}
+
 // Bootstrap application & register native file drag-and-drop
 async function init(): Promise<void> {
   renderApp();
@@ -1992,15 +2911,28 @@ async function init(): Promise<void> {
     },
     async (paths) => {
       try {
-        const [payload, added, errors] = await api.addDroppedFiles(paths);
-        applyPayload(payload);
-        state.initialized = true;
-        renderApp();
-        if (added > 0) {
-          showToast(`已成功解析并添加 ${added} 款拖入的工具`);
-        }
-        if (errors.length > 0) {
-          showToast(errors[0]);
+        // Smart Drop Routing:
+        // If on My Tools and all dropped files are .exe/.lnk -> add as tools directly;
+        // Otherwise stage into Dynamic Drop Island (灵动暂存岛) so user can collect, copy/move, zip, or run workflows!
+        const allExe =
+          state.activeView === "my_tools" &&
+          paths.length > 0 &&
+          paths.every((p) => /\.(exe|lnk|app|appimage|desktop)$/i.test(p));
+
+        if (allExe) {
+          const [payload, added, errors] = await api.addDroppedFiles(paths);
+          applyPayload(payload);
+          state.initialized = true;
+          renderApp();
+          if (added > 0) showToast(`已成功解析并添加 ${added} 款拖入的工具`);
+          if (errors.length > 0) showToast(errors[0]);
+        } else {
+          state.shelfItems = await api.btShelfAdd(paths);
+          if (state.activeView !== "home" && state.activeView !== "workflows") {
+            state.activeView = "home";
+          }
+          renderApp();
+          showToast(`🏝️ 已暂存 ${paths.length} 项到灵动暂存岛，可随时复制/移动/打包或运行流水线`);
         }
       } catch (err) {
         showToast(String(err));
@@ -2009,9 +2941,23 @@ async function init(): Promise<void> {
   );
 
   try {
-    const payload = await api.bootstrapApp();
+    const [payload, shelf, wfs, vault, dirs, plugs] = await Promise.all([
+      api.bootstrapApp(),
+      api.btShelfList().catch(() => [] as ShelfItem[]),
+      api.btWfList().catch(() => []),
+      api.btVaultLoad().catch(() => null),
+      api.btSearchDirsGet().catch(() => []),
+      api.btPluginsList().catch(() => []),
+    ]);
     state.initialized = true;
     applyPayload(payload);
+    state.shelfItems = shelf;
+    state.workflows.list = wfs;
+    state.workflows.selectedId = wfs[0]?.id ?? null;
+    state.builtinModal.vault = vault;
+    state.localSearch.dirs = dirs;
+    state.dnaPlugins.plugins = plugs;
+    state.dnaPlugins.activePluginId = plugs[0]?.id ?? null;
     renderApp();
     if (payload.scan_report) {
       const r = payload.scan_report;
@@ -2024,6 +2970,22 @@ async function init(): Promise<void> {
     renderApp();
     showToast(`初始化失败：${String(err)}`);
   }
+
+  // Live TOTP 2FA refresh tick every 5 seconds when unlocked & visible
+  window.setInterval(async () => {
+    const v = state.builtinModal.vault;
+    if (!v || v.locked) return;
+    const hasTotp = v.sites.some((s) => s.totp_secret);
+    if (!hasTotp) return;
+    if (state.activeView === "home" || state.builtinModal.activeTool === "builtin:site_vault") {
+      try {
+        state.builtinModal.vault = await api.btVaultLoad();
+        renderApp();
+      } catch {
+        // ignore
+      }
+    }
+  }, 5000);
 }
 
 void init();

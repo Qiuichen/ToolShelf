@@ -26,6 +26,7 @@ export interface SettingsDraft {
   max_scan_depth: number;
   max_exes_per_dir: number;
   hide_runtimes: boolean;
+  minimize_to_tray: boolean;
   blacklist_text: string;
 }
 
@@ -35,6 +36,7 @@ export function createSettingsDraft(cfg: AppConfig): SettingsDraft {
     max_scan_depth: cfg.max_scan_depth,
     max_exes_per_dir: cfg.max_exes_per_dir,
     hide_runtimes: cfg.hide_runtimes,
+    minimize_to_tray: Boolean(cfg.minimize_to_tray),
     blacklist_text: cfg.exe_blacklist.join("\n"),
   };
 }
@@ -141,6 +143,14 @@ export function renderSettingsModal(
                 ${draft.hide_runtimes ? "checked" : ""}
               />
               <span>自动隐藏系统底层运行库（如 Microsoft Visual C++ Redistributable、.NET Runtime、Windows SDK）</span>
+            </label>
+            <label style="display:flex;align-items:center;gap:8px;cursor:pointer;padding:4px 0;">
+              <input
+                id="settings-minimize-tray"
+                type="checkbox"
+                ${draft.minimize_to_tray ? "checked" : ""}
+              />
+              <span>点击窗口关闭按钮时最小化到系统托盘常驻（点击托盘图标可随时秒开）</span>
             </label>
           </div>
 

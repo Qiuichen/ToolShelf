@@ -45,6 +45,15 @@ export const BUILTIN_TOOLS: BuiltinToolDef[] = [
     svgIcon: `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>`,
   },
   {
+    id: "builtin:crypto_lock",
+    name: "文件验真 & AES-256 加密锁",
+    shortName: "哈希校验/加密",
+    category: "内置 · 效率资产",
+    summary: "秒算安装包 MD5 / SHA-256 / SHA-512 防篡改比对，支持对敏感合同/压缩包进行纯离线 AES-256-GCM 加解密 (.tslock)",
+    tags: ["SHA256校验", "MD5验真", "AES256文件加密", "防篡改", "网盘加密"],
+    svgIcon: `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><rect x="9" y="11" width="6" height="5" rx="1"/><path d="M10 11V9a2 2 0 1 1 4 0v2"/></svg>`,
+  },
+  {
     id: "builtin:pdf",
     name: "PDF 离线排版台",
     shortName: "PDF 排版",

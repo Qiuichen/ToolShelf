@@ -1149,6 +1149,7 @@ fn bt_vault_save_cred(
     username: String,
     password: String,
     note: String,
+    totp_secret: Option<String>,
     state: State<'_, SharedState>,
 ) -> Result<builtin_tools::site_vault::SiteVaultPayload, String> {
     let guard = state.lock().map_err(|_| "状态锁异常".to_string())?;
@@ -1159,6 +1160,7 @@ fn bt_vault_save_cred(
         username,
         password,
         note,
+        totp_secret.unwrap_or_default(),
     )
 }
 
@@ -1199,6 +1201,475 @@ fn bt_vault_gen_password(len: usize) -> String {
     builtin_tools::site_vault::generate_strong_password(len)
 }
 
+#[tauri::command]
+async fn bt_vault_export_tsvault(
+    app: AppHandle,
+    state: State<'_, SharedState>,
+) -> Result<Option<String>, String> {
+    let data_dir = {
+        let guard = state.lock().map_err(|_| "状态锁异常".to_string())?;
+        guard.storage.data_dir.clone()
+    };
+    tauri::async_runtime::spawn_blocking(move || {
+        use tauri_plugin_dialog::DialogExt;
+        let picked = app
+            .dialog()
+            .file()
+            .set_title("导出加密密码箱备份 (.tsvault)")
+            .set_file_name("ToolShelf-Vault.tsvault")
+            .add_filter("ToolShelf Vault", &["tsvault"])
+            .blocking_save_file();
+        let Some(fp) = picked else {
+            return Ok(None);
+        };
+        let path = fp.into_path().map_err(|e| e.to_string())?;
+        builtin_tools::site_vault::export_tsvault(&data_dir, &path).map(Some)
+    })
+    .await
+    .map_err(|e| e.to_string())?
+}
+
+#[tauri::command]
+async fn bt_vault_import_tsvault(
+    app: AppHandle,
+    state: State<'_, SharedState>,
+) -> Result<Option<builtin_tools::site_vault::SiteVaultPayload>, String> {
+    let (data_dir, master) = {
+        let guard = state.lock().map_err(|_| "状态锁异常".to_string())?;
+        (guard.storage.data_dir.clone(), guard.vault_master_password.clone())
+    };
+    tauri::async_runtime::spawn_blocking(move || {
+        use tauri_plugin_dialog::DialogExt;
+        let picked = app
+            .dialog()
+            .file()
+            .set_title("导入加密密码箱备份 (.tsvault)")
+            .add_filter("ToolShelf Vault", &["tsvault", "json"])
+            .blocking_pick_file();
+        let Some(fp) = picked else {
+            return Ok(None);
+        };
+        let path = fp.into_path().map_err(|e| e.to_string())?;
+        builtin_tools::site_vault::import_tsvault(&data_dir, &path, master.as_deref()).map(Some)
+    })
+    .await
+    .map_err(|e| e.to_string())?
+}
+
+// ==================== v3.0 Crypto & Hash ====================
+
+#[tauri::command]
+async fn bt_pick_any_files(app: AppHandle, title: Option<String>) -> Result<Vec<String>, String> {
+    let t = title.unwrap_or_else(|| "选择一个或多个文件".to_string());
+    tauri::async_runtime::spawn_blocking(move || {
+        use tauri_plugin_dialog::DialogExt;
+        Ok(app
+            .dialog()
+            .file()
+            .set_title(&t)
+            .blocking_pick_files()
+            .unwrap_or_default()
+            .into_iter()
+            .filter_map(|fp| fp.into_path().ok())
+            .map(|p| p.to_string_lossy().to_string())
+            .collect())
+    })
+    .await
+    .map_err(|e| e.to_string())?
+}
+
+#[tauri::command]
+async fn bt_file_hash(paths: Vec<String>) -> Result<Vec<builtin_tools::crypto_tool::FileHashResult>, String> {
+    tauri::async_runtime::spawn_blocking(move || builtin_tools::crypto_tool::hash_files(&paths))
+        .await
+        .map_err(|e| e.to_string())?
+}
+
+#[tauri::command]
+async fn bt_file_encrypt(
+    input_path: String,
+    password: String,
+) -> Result<builtin_tools::crypto_tool::FileCryptoResult, String> {
+    tauri::async_runtime::spawn_blocking(move || {
+        builtin_tools::crypto_tool::encrypt_file(&input_path, &password)
+    })
+    .await
+    .map_err(|e| e.to_string())?
+}
+
+#[tauri::command]
+async fn bt_file_decrypt(
+    input_path: String,
+    password: String,
+) -> Result<builtin_tools::crypto_tool::FileCryptoResult, String> {
+    tauri::async_runtime::spawn_blocking(move || {
+        builtin_tools::crypto_tool::decrypt_file(&input_path, &password)
+    })
+    .await
+    .map_err(|e| e.to_string())?
+}
+
+// ==================== v3.0 Local Search ====================
+
+#[tauri::command]
+fn bt_search_dirs_get(state: State<'_, SharedState>) -> Result<Vec<String>, String> {
+    let guard = state.lock().map_err(|_| "状态锁异常".to_string())?;
+    Ok(builtin_tools::local_search::load_search_dirs(&guard.storage.data_dir))
+}
+
+#[tauri::command]
+fn bt_search_dirs_save(
+    dirs: Vec<String>,
+    state: State<'_, SharedState>,
+) -> Result<Vec<String>, String> {
+    let guard = state.lock().map_err(|_| "状态锁异常".to_string())?;
+    builtin_tools::local_search::save_search_dirs(&guard.storage.data_dir, dirs)
+}
+
+#[tauri::command]
+async fn bt_local_search(
+    query: String,
+    search_content: bool,
+    search_pdf: bool,
+    state: State<'_, SharedState>,
+) -> Result<builtin_tools::local_search::LocalSearchResponse, String> {
+    let data_dir = {
+        let guard = state.lock().map_err(|_| "状态锁异常".to_string())?;
+        guard.storage.data_dir.clone()
+    };
+    tauri::async_runtime::spawn_blocking(move || {
+        builtin_tools::local_search::run_local_search(&data_dir, &query, search_content, search_pdf, 80)
+    })
+    .await
+    .map_err(|e| e.to_string())?
+}
+
+#[tauri::command]
+fn bt_open_local_path(path: String, reveal_parent: bool) -> Result<(), String> {
+    let p = PathBuf::from(&path);
+    if !p.exists() {
+        return Err("路径不存在".to_string());
+    }
+    if reveal_parent {
+        if p.is_dir() {
+            actions::explorer::open_in_explorer_highlight(None, Some(&path))
+        } else {
+            actions::explorer::open_in_explorer_highlight(Some(&path), None)
+        }
+    } else {
+        #[cfg(target_os = "windows")]
+        {
+            std::process::Command::new("explorer.exe")
+                .arg(&path)
+                .spawn()
+                .map_err(|e| format!("打开路径失败: {}", e))?;
+            Ok(())
+        }
+        #[cfg(target_os = "macos")]
+        {
+            std::process::Command::new("/usr/bin/open")
+                .arg(&path)
+                .spawn()
+                .map_err(|e| format!("打开路径失败: {}", e))?;
+            Ok(())
+        }
+        #[cfg(not(any(target_os = "windows", target_os = "macos")))]
+        {
+            std::process::Command::new("xdg-open")
+                .arg(&path)
+                .spawn()
+                .map_err(|e| format!("打开路径失败: {}", e))?;
+            Ok(())
+        }
+    }
+}
+
+// ==================== v3.0 Dynamic Drop Shelf (灵动暂存岛) ====================
+
+#[tauri::command]
+fn bt_shelf_list(state: State<'_, SharedState>) -> Result<Vec<builtin_tools::drop_shelf::ShelfItem>, String> {
+    let guard = state.lock().map_err(|_| "状态锁异常".to_string())?;
+    Ok(builtin_tools::drop_shelf::list_shelf_items(&guard.storage.data_dir))
+}
+
+#[tauri::command]
+fn bt_shelf_add(
+    paths: Vec<String>,
+    state: State<'_, SharedState>,
+) -> Result<Vec<builtin_tools::drop_shelf::ShelfItem>, String> {
+    let guard = state.lock().map_err(|_| "状态锁异常".to_string())?;
+    builtin_tools::drop_shelf::add_shelf_items(&guard.storage.data_dir, paths)
+}
+
+#[tauri::command]
+fn bt_shelf_remove(
+    id: String,
+    state: State<'_, SharedState>,
+) -> Result<Vec<builtin_tools::drop_shelf::ShelfItem>, String> {
+    let guard = state.lock().map_err(|_| "状态锁异常".to_string())?;
+    builtin_tools::drop_shelf::remove_shelf_item(&guard.storage.data_dir, &id)
+}
+
+#[tauri::command]
+fn bt_shelf_clear(state: State<'_, SharedState>) -> Result<Vec<builtin_tools::drop_shelf::ShelfItem>, String> {
+    let guard = state.lock().map_err(|_| "状态锁异常".to_string())?;
+    builtin_tools::drop_shelf::clear_shelf(&guard.storage.data_dir)
+}
+
+#[tauri::command]
+async fn bt_shelf_transfer(
+    app: AppHandle,
+    ids: Vec<String>,
+    move_files: bool,
+    state: State<'_, SharedState>,
+) -> Result<Option<builtin_tools::drop_shelf::ShelfTransferResult>, String> {
+    let data_dir = {
+        let guard = state.lock().map_err(|_| "状态锁异常".to_string())?;
+        guard.storage.data_dir.clone()
+    };
+    tauri::async_runtime::spawn_blocking(move || {
+        use tauri_plugin_dialog::DialogExt;
+        let picked = app
+            .dialog()
+            .file()
+            .set_title(if move_files {
+                "选择要移动到的目标文件夹"
+            } else {
+                "选择要复制到的目标文件夹"
+            })
+            .blocking_pick_folder();
+        let Some(fp) = picked else {
+            return Ok(None);
+        };
+        let dir = fp.into_path().map_err(|e| e.to_string())?;
+        builtin_tools::drop_shelf::transfer_shelf_items(
+            &data_dir,
+            ids,
+            &dir.to_string_lossy(),
+            move_files,
+        )
+        .map(Some)
+    })
+    .await
+    .map_err(|e| e.to_string())?
+}
+
+#[tauri::command]
+async fn bt_shelf_zip(
+    app: AppHandle,
+    ids: Vec<String>,
+    state: State<'_, SharedState>,
+) -> Result<Option<builtin_tools::drop_shelf::ShelfTransferResult>, String> {
+    let data_dir = {
+        let guard = state.lock().map_err(|_| "状态锁异常".to_string())?;
+        guard.storage.data_dir.clone()
+    };
+    tauri::async_runtime::spawn_blocking(move || {
+        use tauri_plugin_dialog::DialogExt;
+        let picked = app
+            .dialog()
+            .file()
+            .set_title("将暂存岛文件打包为 ZIP")
+            .set_file_name("ToolShelf-Staged.zip")
+            .add_filter("ZIP Archive", &["zip"])
+            .blocking_save_file();
+        let Some(fp) = picked else {
+            return Ok(None);
+        };
+        let path = fp.into_path().map_err(|e| e.to_string())?;
+        builtin_tools::drop_shelf::zip_shelf_items(&data_dir, ids, &path.to_string_lossy())
+            .map(Some)
+    })
+    .await
+    .map_err(|e| e.to_string())?
+}
+
+// ==================== v3.0 Offline Workflows (快捷指令) ====================
+
+#[tauri::command]
+fn bt_wf_list(state: State<'_, SharedState>) -> Result<Vec<builtin_tools::workflow_engine::WorkflowDef>, String> {
+    let guard = state.lock().map_err(|_| "状态锁异常".to_string())?;
+    Ok(builtin_tools::workflow_engine::load_workflows(&guard.storage.data_dir))
+}
+
+#[tauri::command]
+fn bt_wf_save(
+    workflow: builtin_tools::workflow_engine::WorkflowDef,
+    state: State<'_, SharedState>,
+) -> Result<Vec<builtin_tools::workflow_engine::WorkflowDef>, String> {
+    let guard = state.lock().map_err(|_| "状态锁异常".to_string())?;
+    builtin_tools::workflow_engine::upsert_workflow(&guard.storage.data_dir, workflow)
+}
+
+#[tauri::command]
+fn bt_wf_delete(
+    id: String,
+    state: State<'_, SharedState>,
+) -> Result<Vec<builtin_tools::workflow_engine::WorkflowDef>, String> {
+    let guard = state.lock().map_err(|_| "状态锁异常".to_string())?;
+    builtin_tools::workflow_engine::delete_workflow(&guard.storage.data_dir, &id)
+}
+
+#[tauri::command]
+fn bt_wf_toggle_pin(
+    id: String,
+    state: State<'_, SharedState>,
+) -> Result<Vec<builtin_tools::workflow_engine::WorkflowDef>, String> {
+    let guard = state.lock().map_err(|_| "状态锁异常".to_string())?;
+    builtin_tools::workflow_engine::toggle_pin_workflow(&guard.storage.data_dir, &id)
+}
+
+#[tauri::command]
+async fn bt_wf_run(
+    workflow_id: String,
+    input_files: Vec<String>,
+    runtime_password: Option<String>,
+    state: State<'_, SharedState>,
+) -> Result<builtin_tools::workflow_engine::WorkflowRunResult, String> {
+    let data_dir = {
+        let guard = state.lock().map_err(|_| "状态锁异常".to_string())?;
+        guard.storage.data_dir.clone()
+    };
+    tauri::async_runtime::spawn_blocking(move || {
+        builtin_tools::workflow_engine::run_workflow(
+            &data_dir,
+            &workflow_id,
+            input_files,
+            runtime_password,
+        )
+    })
+    .await
+    .map_err(|e| e.to_string())?
+}
+
+// ==================== v3.0 Machine DNA (个人数字行李箱) ====================
+
+#[tauri::command]
+fn bt_dna_preview(state: State<'_, SharedState>) -> Result<builtin_tools::machine_dna::MachineDnaSnapshot, String> {
+    let guard = state.lock().map_err(|_| "状态锁异常".to_string())?;
+    let atlas = guard.dict.build_atlas(&guard.apps, guard.config.hide_runtimes);
+    Ok(builtin_tools::machine_dna::build_snapshot(&guard.apps, &atlas))
+}
+
+#[tauri::command]
+async fn bt_dna_export(
+    app: AppHandle,
+    include_vault: bool,
+    state: State<'_, SharedState>,
+) -> Result<Option<builtin_tools::machine_dna::MachineDnaExportResult>, String> {
+    let (data_dir, apps, atlas) = {
+        let guard = state.lock().map_err(|_| "状态锁异常".to_string())?;
+        let atlas = guard.dict.build_atlas(&guard.apps, guard.config.hide_runtimes);
+        (guard.storage.data_dir.clone(), guard.apps.clone(), atlas)
+    };
+    tauri::async_runtime::spawn_blocking(move || {
+        use tauri_plugin_dialog::DialogExt;
+        let picked = app
+            .dialog()
+            .file()
+            .set_title("打包个人数字行李箱 (.zip)")
+            .set_file_name("ToolShelf-Machine-DNA.zip")
+            .add_filter("Digital Suitcase ZIP", &["zip"])
+            .blocking_save_file();
+        let Some(fp) = picked else {
+            return Ok(None);
+        };
+        let path = fp.into_path().map_err(|e| e.to_string())?;
+        builtin_tools::machine_dna::export_suitcase_zip(
+            &data_dir,
+            &apps,
+            &atlas,
+            include_vault,
+            &path.to_string_lossy(),
+        )
+        .map(Some)
+    })
+    .await
+    .map_err(|e| e.to_string())?
+}
+
+#[tauri::command]
+async fn bt_dna_diff_dialog(
+    app: AppHandle,
+    state: State<'_, SharedState>,
+) -> Result<Option<builtin_tools::machine_dna::MachineDnaDiffResult>, String> {
+    let (apps, atlas) = {
+        let guard = state.lock().map_err(|_| "状态锁异常".to_string())?;
+        let atlas = guard.dict.build_atlas(&guard.apps, guard.config.hide_runtimes);
+        (guard.apps.clone(), atlas)
+    };
+    tauri::async_runtime::spawn_blocking(move || {
+        use tauri_plugin_dialog::DialogExt;
+        let picked = app
+            .dialog()
+            .file()
+            .set_title("选择另一台电脑的数字行李箱 (.zip) 或 machine_dna.json")
+            .add_filter("Machine DNA", &["zip", "json"])
+            .blocking_pick_file();
+        let Some(fp) = picked else {
+            return Ok(None);
+        };
+        let path = fp.into_path().map_err(|e| e.to_string())?;
+        builtin_tools::machine_dna::diff_with_snapshot(&path.to_string_lossy(), &apps, &atlas)
+            .map(Some)
+    })
+    .await
+    .map_err(|e| e.to_string())?
+}
+
+// ==================== v3.0 Micro-Plugins (离线微插件工坊) ====================
+
+#[tauri::command]
+fn bt_plugins_list(state: State<'_, SharedState>) -> Result<Vec<builtin_tools::plugin_hub::MicroPlugin>, String> {
+    let guard = state.lock().map_err(|_| "状态锁异常".to_string())?;
+    Ok(builtin_tools::plugin_hub::list_plugins(&guard.storage.data_dir))
+}
+
+#[tauri::command]
+fn bt_plugins_save(
+    plugin: builtin_tools::plugin_hub::MicroPlugin,
+    state: State<'_, SharedState>,
+) -> Result<Vec<builtin_tools::plugin_hub::MicroPlugin>, String> {
+    let guard = state.lock().map_err(|_| "状态锁异常".to_string())?;
+    builtin_tools::plugin_hub::save_plugin(&guard.storage.data_dir, plugin)
+}
+
+#[tauri::command]
+async fn bt_plugins_import_dialog(
+    app: AppHandle,
+    state: State<'_, SharedState>,
+) -> Result<Option<Vec<builtin_tools::plugin_hub::MicroPlugin>>, String> {
+    let data_dir = {
+        let guard = state.lock().map_err(|_| "状态锁异常".to_string())?;
+        guard.storage.data_dir.clone()
+    };
+    tauri::async_runtime::spawn_blocking(move || {
+        use tauri_plugin_dialog::DialogExt;
+        let picked = app
+            .dialog()
+            .file()
+            .set_title("导入 ToolShelf 离线微插件 (.json)")
+            .add_filter("ToolShelf Micro-Plugin", &["json"])
+            .blocking_pick_file();
+        let Some(fp) = picked else {
+            return Ok(None);
+        };
+        let path = fp.into_path().map_err(|e| e.to_string())?;
+        builtin_tools::plugin_hub::import_plugin_file(&data_dir, &path.to_string_lossy()).map(Some)
+    })
+    .await
+    .map_err(|e| e.to_string())?
+}
+
+#[tauri::command]
+fn bt_plugins_delete(
+    id: String,
+    state: State<'_, SharedState>,
+) -> Result<Vec<builtin_tools::plugin_hub::MicroPlugin>, String> {
+    let guard = state.lock().map_err(|_| "状态锁异常".to_string())?;
+    builtin_tools::plugin_hub::delete_plugin(&guard.storage.data_dir, &id)
+}
+
 fn main() {
     let storage = StorageManager::init();
     let config = storage.load_config();
@@ -1214,10 +1685,71 @@ fn main() {
         apps,
         vault_master_password: None,
     }));
+    let tray_state = shared_state.clone();
 
     tauri::Builder::default()
         .plugin(tauri_plugin_dialog::init())
         .manage(shared_state)
+        .setup(|app| {
+            use tauri::menu::{Menu, MenuItem};
+            use tauri::tray::{MouseButton, MouseButtonState, TrayIconBuilder, TrayIconEvent};
+            use tauri::Manager;
+
+            if let Ok(show_i) = MenuItem::with_id(app, "tray_show", "显示 ToolShelf 主界面", true, None::<&str>) {
+                if let Ok(quit_i) = MenuItem::with_id(app, "tray_quit", "退出 ToolShelf", true, None::<&str>) {
+                    if let Ok(menu) = Menu::with_items(app, &[&show_i, &quit_i]) {
+                        let mut builder = TrayIconBuilder::new()
+                            .menu(&menu)
+                            .tooltip("ToolShelf — 纯离线桌面效率中枢")
+                            .on_menu_event(|app, event| match event.id.as_ref() {
+                                "tray_show" => {
+                                    if let Some(win) = app.get_webview_window("main") {
+                                        let _ = win.show();
+                                        let _ = win.unminimize();
+                                        let _ = win.set_focus();
+                                    }
+                                }
+                                "tray_quit" => {
+                                    app.exit(0);
+                                }
+                                _ => {}
+                            })
+                            .on_tray_icon_event(|tray, event| {
+                                if let TrayIconEvent::Click {
+                                    button: MouseButton::Left,
+                                    button_state: MouseButtonState::Up,
+                                    ..
+                                } = event
+                                {
+                                    let app = tray.app_handle();
+                                    if let Some(win) = app.get_webview_window("main") {
+                                        let _ = win.show();
+                                        let _ = win.unminimize();
+                                        let _ = win.set_focus();
+                                    }
+                                }
+                            });
+                        if let Some(icon) = app.default_window_icon() {
+                            builder = builder.icon(icon.clone());
+                        }
+                        let _ = builder.build(app);
+                    }
+                }
+            }
+            Ok(())
+        })
+        .on_window_event(move |window, event| {
+            if let tauri::WindowEvent::CloseRequested { api, .. } = event {
+                let hide_to_tray = tray_state
+                    .lock()
+                    .map(|g| g.config.minimize_to_tray)
+                    .unwrap_or(false);
+                if hide_to_tray {
+                    api.prevent_close();
+                    let _ = window.hide();
+                }
+            }
+        })
         .invoke_handler(tauri::generate_handler![
             bootstrap_app,
             scan_all,
@@ -1266,6 +1798,34 @@ fn main() {
             bt_vault_add_site,
             bt_vault_del_site,
             bt_vault_gen_password,
+            bt_vault_export_tsvault,
+            bt_vault_import_tsvault,
+            bt_pick_any_files,
+            bt_file_hash,
+            bt_file_encrypt,
+            bt_file_decrypt,
+            bt_search_dirs_get,
+            bt_search_dirs_save,
+            bt_local_search,
+            bt_open_local_path,
+            bt_shelf_list,
+            bt_shelf_add,
+            bt_shelf_remove,
+            bt_shelf_clear,
+            bt_shelf_transfer,
+            bt_shelf_zip,
+            bt_wf_list,
+            bt_wf_save,
+            bt_wf_delete,
+            bt_wf_toggle_pin,
+            bt_wf_run,
+            bt_dna_preview,
+            bt_dna_export,
+            bt_dna_diff_dialog,
+            bt_plugins_list,
+            bt_plugins_save,
+            bt_plugins_import_dialog,
+            bt_plugins_delete,
             bt_save_list,
             bt_save_add_custom,
             bt_save_create_snapshot,

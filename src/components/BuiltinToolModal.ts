@@ -3,6 +3,8 @@ import { ICONS, escapeHtml, highlightText } from "../icons";
 import type {
   BuiltinToolId,
   CmdTemplate,
+  FileCryptoResult,
+  FileHashResult,
   GlossaryItem,
   HostsProfile,
   ImageCompressReport,
@@ -77,6 +79,13 @@ export interface BuiltinToolModalState {
   portFilter: string;
   hostsContent: string;
   hostsProfiles: HostsProfile[];
+  // 9. Crypto & Hash (v3.0)
+  cryptoTab: "hash" | "lock";
+  cryptoHashResults: FileHashResult[];
+  cryptoExpectedHash: string;
+  cryptoTargetFile: string;
+  cryptoPassword: string;
+  cryptoResult: FileCryptoResult | null;
 }
 
 export function createInitialBuiltinState(): BuiltinToolModalState {
@@ -138,6 +147,12 @@ export function createInitialBuiltinState(): BuiltinToolModalState {
     portFilter: "",
     hostsContent: "",
     hostsProfiles: [],
+    cryptoTab: "hash",
+    cryptoHashResults: [],
+    cryptoExpectedHash: "",
+    cryptoTargetFile: "",
+    cryptoPassword: "",
+    cryptoResult: null,
   };
 }
 
@@ -289,6 +304,9 @@ export function renderBuiltinToolModal(st: BuiltinToolModalState): string {
       break;
     case "builtin:glossary":
       body = renderGlossaryTab(st);
+      break;
+    case "builtin:crypto_lock":
+      body = renderCryptoLockBody(st);
       break;
     case "builtin:save_shelf":
       body = renderSaveShelfBody(st);
@@ -1018,7 +1036,9 @@ function renderSiteVaultBody(st: BuiltinToolModalState): string {
       >
         🔑 仅看已存账号 (${savedCount})
       </button>
-      <div style="margin-left:auto;display:flex;gap:6px;">
+      <div style="margin-left:auto;display:flex;gap:6px;flex-wrap:wrap;">
+        <button class="btn btn-sm" data-action="bt-vault-export" title="导出加密 .tsvault 单文件用于换电脑迁移">📤 导出 .tsvault</button>
+        <button class="btn btn-sm" data-action="bt-vault-import" title="导入加密 .tsvault 备份">📥 导入</button>
         <button class="btn btn-sm" data-action="bt-vault-toggle-master-panel">
           🔒 ${vault.has_master_password ? "主密码设置" : "设主密码锁"}
         </button>
@@ -1214,11 +1234,38 @@ function renderSiteVaultBody(st: BuiltinToolModalState): string {
                 </button>
                 <button
                   class="btn btn-sm"
-                  data-action="copy-url"
-                  data-url="${escapeHtml(selected.password)}"
+                  data-action="copy-secret"
+                  data-val="${escapeHtml(selected.password)}"
                   ${!selected.password ? "disabled" : ""}
-                >复制密码</button>
+                  title="复制密码并在 30 秒后自动清空剪贴板"
+                >安全复制</button>
               </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">
+                <span>🛡️ 离线 2FA 动态验证器（TOTP Base32 密钥，可选）</span>
+                ${
+                  selected.totp_code
+                    ? `<button class="totp-code-pill" data-action="copy-secret" data-val="${escapeHtml(
+                        selected.totp_code
+                      )}" title="点击复制 6 位实时验证码（30秒自毁）">
+                        <span>${escapeHtml(selected.totp_code.slice(0, 3))} ${escapeHtml(
+                          selected.totp_code.slice(3)
+                        )}</span>
+                        <small>${selected.totp_remaining}s</small>
+                      </button>`
+                    : ""
+                }
+              </label>
+              <input
+                id="bt-vault-cred-totp"
+                class="form-control"
+                type="text"
+                style="font-family:var(--font-mono);font-size:12.5px;"
+                placeholder="粘贴 GitHub / N网 / Steam 开启 2FA 时的 Base32 密钥（如 JBSWY3DPEHPK3PXP）"
+                value="${escapeHtml(selected.totp_secret || "")}"
+              />
             </div>
 
             <div class="form-group">
@@ -1251,6 +1298,102 @@ function renderSiteVaultBody(st: BuiltinToolModalState): string {
         }
       </div>
     </div>
+  `;
+}
+
+function renderCryptoLockBody(st: BuiltinToolModalState): string {
+  const expected = st.cryptoExpectedHash.trim().toLowerCase();
+  return `
+    <div style="display:flex;gap:8px;margin-bottom:12px;">
+      <button class="capsule-btn ${st.cryptoTab === "hash" ? "active" : ""}" data-action="bt-crypto-tab" data-tab="hash">
+        🛡️ 文件防篡改哈希校验 (MD5 / SHA-256 / SHA-512)
+      </button>
+      <button class="capsule-btn ${st.cryptoTab === "lock" ? "active" : ""}" data-action="bt-crypto-tab" data-tab="lock">
+        🔐 AES-256-GCM 离线文件加解密 (.tslock)
+      </button>
+    </div>
+
+    ${
+      st.cryptoTab === "hash"
+        ? `
+      <div style="display:flex;gap:8px;align-items:center;margin-bottom:10px;flex-wrap:wrap;">
+        <button class="btn btn-primary" data-action="bt-crypto-pick-hash" ${st.busy ? "disabled" : ""}>
+          ${st.busy ? "计算中…" : "选择文件计算哈希…"}
+        </button>
+        <input
+          id="bt-crypto-expected"
+          class="form-control"
+          style="flex:1;min-width:260px;font-family:var(--font-mono);font-size:12px;"
+          placeholder="可选：粘贴官网公布的 MD5 / SHA-256 哈希值自动比对是否一致…"
+          value="${escapeHtml(st.cryptoExpectedHash)}"
+        />
+      </div>
+      ${
+        st.cryptoHashResults.length === 0
+          ? `<div class="empty-state">选择任意安装包、压缩包或镜像文件，纯离线秒算 MD5 / SHA-256 / SHA-512 指纹</div>`
+          : `<div style="display:flex;flex-direction:column;gap:8px;max-height:380px;overflow-y:auto;">
+              ${st.cryptoHashResults
+                .map((r) => {
+                  const matched =
+                    expected.length >= 16 &&
+                    (r.md5 === expected || r.sha256 === expected || r.sha512 === expected);
+                  const mismatched = expected.length >= 16 && !matched;
+                  return `
+                  <div class="info-kv-box" style="${
+                    matched
+                      ? "border-color:#22c55e;background:rgba(34,197,94,0.06);"
+                      : mismatched
+                        ? "border-color:#ef4444;background:rgba(239,68,68,0.06);"
+                        : ""
+                  }">
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+                      <strong>${escapeHtml(r.file_name)}</strong>
+                      ${
+                        matched
+                          ? `<span class="pill" style="background:#22c55e;color:#fff;">✅ 哈希完全一致</span>`
+                          : mismatched
+                            ? `<span class="pill" style="background:#ef4444;color:#fff;">⚠️ 哈希不匹配</span>`
+                            : `<span style="font-size:11.5px;color:var(--text-muted);">${(r.size_bytes / 1024).toFixed(1)} KB</span>`
+                      }
+                    </div>
+                    <div class="kv-row"><span class="kv-key">MD5</span><span class="kv-val" style="font-family:var(--font-mono);font-size:11.5px;">${r.md5}</span><button class="btn btn-sm" data-action="copy-url" data-url="${r.md5}">复制</button></div>
+                    <div class="kv-row"><span class="kv-key">SHA-256</span><span class="kv-val" style="font-family:var(--font-mono);font-size:11.5px;">${r.sha256}</span><button class="btn btn-sm" data-action="copy-url" data-url="${r.sha256}">复制</button></div>
+                    <div class="kv-row"><span class="kv-key">SHA-512</span><span class="kv-val" style="font-family:var(--font-mono);font-size:11px;word-break:break-all;">${r.sha512}</span><button class="btn btn-sm" data-action="copy-url" data-url="${r.sha512}">复制</button></div>
+                  </div>
+                `;
+                })
+                .join("")}
+            </div>`
+      }
+    `
+        : `
+      <div class="info-kv-box">
+        <div class="form-group">
+          <label class="form-label"><span>目标文件（加密任意文件生成 .tslock，或选择 .tslock 解密还原）</span></label>
+          <div style="display:flex;gap:8px;">
+            <input id="bt-crypto-file" class="form-control" readonly value="${escapeHtml(st.cryptoTargetFile)}" placeholder="点击右侧选择文件…" />
+            <button class="btn" data-action="bt-crypto-pick-lock">选择文件…</button>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label"><span>加密 / 解密口令（AES-256-GCM + 60,000 轮 SHA-256 KDF，至少 4 位）</span></label>
+          <input id="bt-crypto-pwd" class="form-control" type="password" value="${escapeHtml(st.cryptoPassword)}" placeholder="输入加密或解密口令…" />
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button class="btn btn-primary" data-action="bt-crypto-encrypt" ${st.busy ? "disabled" : ""}>🔐 离线加密 (.tslock)</button>
+          <button class="btn" data-action="bt-crypto-decrypt" ${st.busy ? "disabled" : ""}>🔓 离线解密还原</button>
+        </div>
+        ${
+          st.cryptoResult
+            ? `<div style="margin-top:12px;padding:10px 12px;border-radius:10px;background:var(--accent-soft);display:flex;justify-content:space-between;align-items:center;gap:8px;">
+                <span style="font-size:12.5px;">✅ ${escapeHtml(st.cryptoResult.summary)}</span>
+                <button class="btn btn-sm" data-action="reveal-local-path" data-path="${escapeHtml(st.cryptoResult.output_path)}">📂 打开位置</button>
+              </div>`
+            : ""
+        }
+      </div>
+    `
+    }
   `;
 }
 

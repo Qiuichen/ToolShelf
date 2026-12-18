@@ -96,6 +96,9 @@ export interface AppConfig {
   builtin_pinned_state: "expanded" | "collapsed" | "hidden" | string;
   atlas_custom_order: string[];
   atlas_only_owned: boolean;
+  focus_mode?: string;
+  focus_groups?: Record<string, string[]>;
+  minimize_to_tray?: boolean;
 }
 
 export interface FloodDirNotice {
@@ -155,7 +158,15 @@ export interface UpdateOverridesInput {
   manual_dict_id: string | null;
 }
 
-export type ActiveView = "my_tools" | "atlas";
+export type ActiveView =
+  | "home"
+  | "my_tools"
+  | "atlas"
+  | "workflows"
+  | "studio"
+  | "search"
+  | "dna_plugins";
+export type FocusMode = "all" | "office" | "gaming" | "dev";
 export type SourceFilter = "all" | "installed" | "portable" | "favorites" | "hidden";
 export type AtlasStatusFilter = "all" | "downloaded" | "undownloaded";
 export type AtlasSortMode = "grouped" | "lit_first" | "custom";
@@ -164,6 +175,7 @@ export type BuiltinToolId =
   | "builtin:cmd_shelf"
   | "builtin:site_vault"
   | "builtin:glossary"
+  | "builtin:crypto_lock"
   | "builtin:pdf"
   | "builtin:image"
   | "builtin:file_tidy"
@@ -237,6 +249,9 @@ export interface SiteEntry {
   username: string;
   password: string;
   note: string;
+  totp_secret: string;
+  totp_code: string;
+  totp_remaining: number;
   updated_at: string;
 }
 
@@ -288,4 +303,130 @@ export interface HostsProfile {
   id: string;
   name: string;
   content: string;
+}
+
+export interface FileHashResult {
+  path: string;
+  file_name: string;
+  size_bytes: number;
+  md5: string;
+  sha256: string;
+  sha512: string;
+}
+
+export interface FileCryptoResult {
+  output_path: string;
+  size_bytes: number;
+  summary: string;
+}
+
+export interface LocalSearchHit {
+  path: string;
+  file_name: string;
+  parent_dir: string;
+  ext: string;
+  size_bytes: number;
+  modified_ts: number;
+  match_type: "filename" | "content" | "pdf" | string;
+  snippet: string;
+  line_number: number;
+}
+
+export interface LocalSearchResponse {
+  query: string;
+  dirs: string[];
+  scanned_files: number;
+  duration_ms: number;
+  hits: LocalSearchHit[];
+}
+
+export interface ShelfItem {
+  id: string;
+  path: string;
+  name: string;
+  ext: string;
+  is_dir: boolean;
+  size_bytes: number;
+  file_kind: "image" | "pdf" | "archive" | "executable" | "text" | "folder" | "other" | string;
+  added_at: string;
+  exists: boolean;
+}
+
+export interface ShelfTransferResult {
+  count: number;
+  target_dir: string;
+  summary: string;
+}
+
+export interface WorkflowStep {
+  kind: "batch_rename" | "image_compress" | "pdf_merge" | "file_hash" | "file_encrypt" | "zip_pack" | string;
+  label: string;
+  params: Record<string, string>;
+}
+
+export interface WorkflowDef {
+  id: string;
+  name: string;
+  icon: string;
+  description: string;
+  pinned: boolean;
+  is_builtin: boolean;
+  steps: WorkflowStep[];
+}
+
+export interface WorkflowRunResult {
+  workflow_name: string;
+  output_dir: string;
+  output_files: string[];
+  logs: string[];
+}
+
+export interface DnaAppRecord {
+  name: string;
+  category: string;
+  version: string;
+  source: string;
+  matched_dict_id: string | null;
+  homepage: string;
+  download_url: string;
+  install_hint: string;
+}
+
+export interface MachineDnaSnapshot {
+  format: string;
+  machine_name: string;
+  platform: string;
+  exported_at: string;
+  total_apps: number;
+  atlas_lit_count: number;
+  apps: DnaAppRecord[];
+}
+
+export interface MachineDnaExportResult {
+  output_path: string;
+  total_apps: number;
+  included_files: string[];
+  summary: string;
+}
+
+export interface MachineDnaDiffResult {
+  remote_machine: string;
+  remote_platform: string;
+  remote_exported_at: string;
+  missing_on_this_pc: DnaAppRecord[];
+  extra_on_this_pc: DnaAppRecord[];
+  common_count: number;
+  restore_script: string;
+}
+
+export interface MicroPlugin {
+  id: string;
+  name: string;
+  icon: string;
+  category: string;
+  version: string;
+  author: string;
+  description: string;
+  html: string;
+  file_path: string;
 }
