@@ -1,4 +1,4 @@
-import { escapeHtml } from "../icons";
+import { ICONS, escapeHtml, getIconStyle, renderGlyph } from "../icons";
 import type { LocalSearchResponse } from "../types";
 
 export interface LocalSearchState {
@@ -21,10 +21,10 @@ export function renderLocalSearchView(st: LocalSearchState): string {
     <div class="workspace-page" data-scroll-preserve="local-search">
       <div class="workspace-header">
         <div>
-          <h2>🔍 本地文档与全文秒搜 (Local Search)</h2>
+          <h2 class="inline-ico-heading">${renderGlyph("search", getIconStyle() === "squircle" ? 28 : 22)}<span>本地文档与全文秒搜 (Local Search)</span></h2>
           <p>纯 Rust 本地引擎，离线搜索指定目录的文件名、代码/Markdown/TXT/JSON 正文及 PDF 文档内容</p>
         </div>
-        <button class="btn" data-action="ls-add-dir">＋ 添加检索目录</button>
+        <button class="btn" data-action="ls-add-dir">${ICONS.plus}<span>添加检索目录</span></button>
       </div>
 
       <!-- Indexed Dirs -->
@@ -37,8 +37,8 @@ export function renderLocalSearchView(st: LocalSearchState): string {
                 .map(
                   (d, idx) => `
               <span class="ls-dir-chip" title="${escapeHtml(d)}">
-                <span>📁 ${escapeHtml(d)}</span>
-                <button class="chip-btn chip-del" data-action="ls-remove-dir" data-idx="${idx}" title="移除该目录">✕</button>
+                ${ICONS.folder}<span>${escapeHtml(d)}</span>
+                <button class="chip-btn chip-del" data-action="ls-remove-dir" data-idx="${idx}" title="移除该目录">${ICONS.close}</button>
               </span>
             `
                 )
@@ -57,7 +57,7 @@ export function renderLocalSearchView(st: LocalSearchState): string {
             placeholder="输入文件名或正文关键词（如合同条款、发票号、函数名），按回车开始极速离线检索…"
           />
           <button class="btn btn-primary" data-action="ls-run" ${st.searching ? "disabled" : ""}>
-            ${st.searching ? "检索中…" : "🔍 立即检索"}
+            ${ICONS.search}<span>${st.searching ? "检索中…" : "立即检索"}</span>
           </button>
         </div>
         <div class="ls-options-row">
@@ -97,8 +97,8 @@ export function renderLocalSearchView(st: LocalSearchState): string {
                       <span class="ls-hit-size">${fmtSize(hit.size_bytes)}</span>
                     </div>
                     <div class="ls-hit-actions">
-                      <button class="btn" data-action="ls-stage-file" data-path="${escapeHtml(hit.path)}" title="暂存到灵动岛">🏝️ 暂存</button>
-                      <button class="btn" data-action="reveal-local-path" data-path="${escapeHtml(hit.path)}">📂 定位</button>
+                      <button class="btn" data-action="ls-stage-file" data-path="${escapeHtml(hit.path)}" title="暂存到灵动岛">${renderGlyph("island", 14, "precision")}<span>暂存</span></button>
+                      <button class="btn" data-action="reveal-local-path" data-path="${escapeHtml(hit.path)}">${ICONS.folder}<span>定位</span></button>
                       <button class="btn btn-primary" data-action="open-local-path" data-path="${escapeHtml(hit.path)}">打开</button>
                     </div>
                   </div>

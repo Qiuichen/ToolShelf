@@ -99,6 +99,7 @@ export interface AppConfig {
   focus_mode?: string;
   focus_groups?: Record<string, string[]>;
   minimize_to_tray?: boolean;
+  icon_style?: "precision" | "squircle";
 }
 
 export interface FloodDirNotice {

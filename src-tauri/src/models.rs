@@ -220,6 +220,9 @@ pub struct AppConfig {
     /// Hide window to system tray when clicking close button
     #[serde(default)]
     pub minimize_to_tray: bool,
+    /// Icon design system: "precision" (default, crisp 1.5px optical lines) | "squircle" (Apple SF gradient badges)
+    #[serde(default = "default_icon_style")]
+    pub icon_style: String,
 }
 
 fn default_pinned_state() -> String {
@@ -228,6 +231,10 @@ fn default_pinned_state() -> String {
 
 fn default_focus_mode() -> String {
     "all".to_string()
+}
+
+fn default_icon_style() -> String {
+    "precision".to_string()
 }
 
 impl Default for AppConfig {
@@ -245,6 +252,7 @@ impl Default for AppConfig {
             focus_mode: "all".to_string(),
             focus_groups: std::collections::HashMap::new(),
             minimize_to_tray: false,
+            icon_style: "precision".to_string(),
         }
     }
 }

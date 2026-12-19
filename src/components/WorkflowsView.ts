@@ -1,4 +1,4 @@
-import { escapeHtml } from "../icons";
+import { ICONS, escapeHtml, getIconStyle, renderGlyph } from "../icons";
 import type { ShelfItem, WorkflowDef, WorkflowRunResult, WorkflowStep } from "../types";
 
 export interface WorkflowsViewState {
@@ -20,6 +20,17 @@ export const STEP_TEMPLATES: Array<{ kind: string; label: string; defaultParams:
   { kind: "file_encrypt", label: "AES-256-GCM 离线加密 (.tslock)", defaultParams: { password: "" } },
 ];
 
+function wfIconKey(id: string): "bt_pdf" | "bt_image" | "bt_crypto_lock" | "shield" | "zip" | "workflows" {
+  switch (id) {
+    case "wf-invoice-pack": return "bt_pdf";
+    case "wf-web-img": return "bt_image";
+    case "wf-secret-lock": return "bt_crypto_lock";
+    case "wf-release-check": return "shield";
+    case "wf-quick-zip": return "zip";
+    default: return "workflows";
+  }
+}
+
 export function renderWorkflowsView(
   st: WorkflowsViewState,
   shelfItems: ShelfItem[]
@@ -27,15 +38,16 @@ export function renderWorkflowsView(
   const selected = st.list.find((w) => w.id === st.selectedId) ?? st.list[0] ?? null;
   const shelfFiles = shelfItems.filter((i) => !i.is_dir && i.exists);
   const needsPwd = selected?.steps.some((s) => s.kind === "file_encrypt") ?? false;
+  const icoSize = getIconStyle() === "squircle" ? 30 : 20;
 
   return `
     <div class="workspace-page" data-scroll-preserve="workflows">
       <div class="workspace-header">
         <div>
-          <h2>⚡ 离线快捷指令流水线 (Workflows)</h2>
+          <h2 class="inline-ico-heading">${renderGlyph("workflows", getIconStyle() === "squircle" ? 28 : 22)}<span>离线快捷指令流水线 (Workflows)</span></h2>
           <p>像 macOS 快捷指令一样将多个离线原子动作串成积木，文件拖入后在独立副本目录全自动运行（绝不破坏原文件）</p>
         </div>
-        <button class="btn btn-primary" data-action="wf-new">＋ 新建快捷指令</button>
+        <button class="btn btn-primary" data-action="wf-new">${ICONS.plus}<span>新建快捷指令</span></button>
       </div>
 
       ${st.editing ? renderWorkflowEditor(st.editing) : ""}
@@ -48,10 +60,10 @@ export function renderWorkflowsView(
               (wf) => `
             <div class="wf-card ${selected?.id === wf.id ? "active" : ""}" data-action="wf-select" data-id="${escapeHtml(wf.id)}">
               <div class="wf-card-top">
-                <span class="wf-icon">${wf.icon}</span>
+                <span class="wf-icon">${renderGlyph(wfIconKey(wf.id), icoSize)}</span>
                 <div class="wf-card-info">
                   <div class="wf-card-name">${escapeHtml(wf.name)}</div>
-                  <div class="wf-card-meta">${wf.steps.length} 个步骤 ${wf.pinned ? "· 📌 已置顶主页" : ""}</div>
+                  <div class="wf-card-meta">${wf.steps.length} 个步骤 ${wf.pinned ? "· 已置顶主页" : ""}</div>
                 </div>
               </div>
               <div class="wf-card-desc">${escapeHtml(wf.description)}</div>
@@ -69,17 +81,17 @@ export function renderWorkflowsView(
               : `
             <div class="wf-runner-head">
               <div>
-                <h3>${selected.icon} ${escapeHtml(selected.name)}</h3>
+                <h3 class="inline-ico-heading">${renderGlyph(wfIconKey(selected.id), getIconStyle() === "squircle" ? 26 : 19)}<span>${escapeHtml(selected.name)}</span></h3>
                 <p>${escapeHtml(selected.description)}</p>
               </div>
               <div style="display:flex;gap:8px;flex-wrap:wrap;">
                 <button class="btn" data-action="wf-toggle-pin" data-id="${escapeHtml(selected.id)}">
-                  ${selected.pinned ? "取消置顶" : "📌 置顶到主页"}
+                  ${renderGlyph("pin", 14, "precision")}<span>${selected.pinned ? "取消置顶" : "置顶到主页"}</span>
                 </button>
-                <button class="btn" data-action="wf-edit" data-id="${escapeHtml(selected.id)}">编辑积木</button>
+                <button class="btn" data-action="wf-edit" data-id="${escapeHtml(selected.id)}">${ICONS.edit}<span>编辑积木</span></button>
                 ${
                   !selected.is_builtin
-                    ? `<button class="btn btn-danger" data-action="wf-delete" data-id="${escapeHtml(selected.id)}">删除</button>`
+                    ? `<button class="btn btn-danger" data-action="wf-delete" data-id="${escapeHtml(selected.id)}">${ICONS.trash}<span>删除</span></button>`
                     : ""
                 }
               </div>
@@ -106,10 +118,10 @@ export function renderWorkflowsView(
               <div class="wf-input-head">
                 <strong>输入文件（已选 ${st.inputFiles.length} 个）</strong>
                 <div style="display:flex;gap:8px;">
-                  <button class="btn" data-action="wf-pick-files">选择本地文件…</button>
+                  <button class="btn" data-action="wf-pick-files">${ICONS.folder}<span>选择本地文件…</span></button>
                   ${
                     shelfFiles.length > 0
-                      ? `<button class="btn btn-accent-soft" data-action="wf-use-shelf">🏝️ 导入灵动暂存岛 (${shelfFiles.length})</button>`
+                      ? `<button class="btn btn-accent-soft" data-action="wf-use-shelf">${renderGlyph("island", 14, "precision")}<span>导入灵动暂存岛 (${shelfFiles.length})</span></button>`
                       : ""
                   }
                   ${
@@ -133,14 +145,14 @@ export function renderWorkflowsView(
               ${
                 needsPwd
                   ? `<div style="margin-top:10px;display:flex;align-items:center;gap:8px;">
-                      <label style="font-size:12.5px;font-weight:600;">🔐 本次加密口令：</label>
+                      <label class="inline-ico-text" style="font-size:12.5px;font-weight:600;">${renderGlyph("lock", 14, "precision")}<span>本次加密口令：</span></label>
                       <input id="wf-runtime-pwd" class="text-input" type="password" value="${escapeHtml(st.runtimePassword)}" placeholder="至少 4 位加密口令" style="max-width:260px;" />
                     </div>`
                   : ""
               }
               <div style="margin-top:12px;">
                 <button class="btn btn-primary" data-action="wf-run" data-id="${escapeHtml(selected.id)}" ${st.running ? "disabled" : ""}>
-                  ${st.running ? "正在执行流水线…" : "▶ 立即执行快捷指令"}
+                  ${ICONS.play}<span>${st.running ? "正在执行流水线…" : "立即执行快捷指令"}</span>
                 </button>
               </div>
             </div>
@@ -150,8 +162,8 @@ export function renderWorkflowsView(
                 ? `
               <div class="wf-log-box">
                 <div class="wf-log-head">
-                  <strong>✅ 执行完成：${escapeHtml(st.lastResult.workflow_name)}</strong>
-                  <button class="btn" data-action="open-local-path" data-path="${escapeHtml(st.lastResult.output_dir)}">📂 打开输出目录</button>
+                  <strong class="inline-ico-text">${renderGlyph("check", 15, "precision")}<span>执行完成：${escapeHtml(st.lastResult.workflow_name)}</span></strong>
+                  <button class="btn" data-action="open-local-path" data-path="${escapeHtml(st.lastResult.output_dir)}">${ICONS.folder}<span>打开输出目录</span></button>
                 </div>
                 <div class="wf-log-lines">
                   ${st.lastResult.logs.map((l) => `<div>${escapeHtml(l)}</div>`).join("")}
@@ -182,7 +194,7 @@ function renderWorkflowEditor(wf: WorkflowDef): string {
         <button class="btn" data-action="wf-edit-cancel">取消</button>
       </div>
       <div class="wf-editor-row">
-        <input id="wf-ed-icon" class="text-input" value="${escapeHtml(wf.icon)}" style="width:64px;text-align:center;" placeholder="⚡" />
+        <input id="wf-ed-icon" class="text-input" value="${escapeHtml(wf.icon)}" style="width:64px;text-align:center;" placeholder="WF" />
         <input id="wf-ed-name" class="text-input" value="${escapeHtml(wf.name)}" placeholder="指令名称，如：周报素材打包" style="flex:1;" />
         <input id="wf-ed-desc" class="text-input" value="${escapeHtml(wf.description)}" placeholder="一句话说明" style="flex:1.5;" />
       </div>
@@ -206,12 +218,12 @@ function renderWorkflowEditor(wf: WorkflowDef): string {
         }
         <div class="wf-add-step-bar">
           ${STEP_TEMPLATES.map(
-            (t) => `<button class="btn" data-action="wf-ed-add-step" data-kind="${t.kind}">＋ ${escapeHtml(t.label)}</button>`
+            (t) => `<button class="btn" data-action="wf-ed-add-step" data-kind="${t.kind}">${ICONS.plus}<span>${escapeHtml(t.label)}</span></button>`
           ).join("")}
         </div>
       </div>
       <div style="margin-top:12px;display:flex;justify-content:flex-end;gap:8px;">
-        <button class="btn btn-primary" data-action="wf-ed-save">💾 保存快捷指令</button>
+        <button class="btn btn-primary" data-action="wf-ed-save">${ICONS.check}<span>保存快捷指令</span></button>
       </div>
     </div>
   `;

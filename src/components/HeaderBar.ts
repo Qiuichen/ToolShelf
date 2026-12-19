@@ -1,4 +1,4 @@
-import { ICONS, escapeHtml } from "../icons";
+import { ICONS, escapeHtml, getIconStyle, renderAppLogo, renderGlyph } from "../icons";
 import type { ActiveView } from "../types";
 
 export interface HeaderBarProps {
@@ -14,11 +14,11 @@ export interface HeaderBarProps {
   exportMenuOpen: boolean;
 }
 
-const FOCUS_LABELS: Record<string, string> = {
-  all: "✨ 全部模式",
-  office: "💼 专注办公",
-  gaming: "🎮 游戏娱乐",
-  dev: "💻 开发调试",
+const FOCUS_META: Record<string, { icon: "focus_all" | "office" | "gaming" | "dev"; label: string }> = {
+  all: { icon: "focus_all", label: "全部模式" },
+  office: { icon: "office", label: "专注办公" },
+  gaming: { icon: "gaming", label: "游戏娱乐" },
+  dev: { icon: "dev", label: "开发调试" },
 };
 
 export function renderHeaderBar(props: HeaderBarProps): string {
@@ -27,13 +27,15 @@ export function renderHeaderBar(props: HeaderBarProps): string {
     props.activeView === "my_tools"
       ? "筛选本机工具名、简介、厂商或路径... (Ctrl+F)"
       : "筛选图鉴工具名或需求场景... (Ctrl+F)";
+  const fm = FOCUS_META[props.focusMode] || FOCUS_META.all;
+  const iconStyle = getIconStyle();
 
   return `
     <header class="header-bar">
-      <div class="brand-title" data-action="switch-view" data-view="home" style="cursor:pointer" title="返回 ToolShelf v3.0 主页工作台">
-        ${ICONS.logo}
+      <div class="brand-title" data-action="switch-view" data-view="home" style="cursor:pointer" title="返回 ToolShelf 主页工作台">
+        ${renderAppLogo(24)}
         <span>ToolShelf</span>
-        <span class="brand-ver-pill">3.0</span>
+        <span class="brand-ver-pill">3.1</span>
       </div>
 
       ${
@@ -69,7 +71,7 @@ export function renderHeaderBar(props: HeaderBarProps): string {
       <div class="header-actions">
         ${
           showInlineFilter
-            ? `<button class="btn" data-action="open-spotlight" title="呼出全局 Spotlight (Ctrl+K)">⌘K <span>秒搜</span></button>`
+            ? `<button class="btn" data-action="open-spotlight" title="呼出全局 Spotlight (Ctrl+K)">${ICONS.search}<span>秒搜</span></button>`
             : ""
         }
         <button
@@ -77,7 +79,20 @@ export function renderHeaderBar(props: HeaderBarProps): string {
           data-action="cycle-focus-mode"
           title="点击切换工作区场景模式（办公 / 游戏 / 开发 / 全部）"
         >
-          <span>${FOCUS_LABELS[props.focusMode] || "✨ 全部模式"}</span>
+          ${renderGlyph(fm.icon, 15, "precision")}
+          <span>${fm.label}</span>
+        </button>
+
+        <button
+          class="btn btn-icon-only icon-style-btn ${iconStyle === "squircle" ? "is-squircle" : ""}"
+          data-action="toggle-icon-style"
+          title="${
+            iconStyle === "precision"
+              ? "当前图标风格：极细精密线条 (C) — 点击切换为 Apple 彩釉徽章 (A)"
+              : "当前图标风格：Apple 彩釉徽章 (A) — 点击切换为极细精密线条 (C)"
+          }"
+        >
+          ${renderGlyph("palette", 15, "precision")}
         </button>
 
         <button
@@ -100,7 +115,7 @@ export function renderHeaderBar(props: HeaderBarProps): string {
         </button>
 
         <div class="dropdown-wrap">
-          <button class="btn" data-action="toggle-export-menu" title="导入字典、导出清单与备份">
+          <button class="btn" data-action="toggle-export-menu" title="导入字典、导出清单与设置">
             ${ICONS.exportFile}
             <span>更多 ▾</span>
           </button>
@@ -108,8 +123,12 @@ export function renderHeaderBar(props: HeaderBarProps): string {
             props.exportMenuOpen
               ? `
             <div class="dropdown-menu">
+              <button class="dropdown-item" data-action="toggle-icon-style">
+                <span>切换图标风格：${iconStyle === "precision" ? "Apple 彩釉徽章 (A)" : "极细精密线条 (C)"}</span>
+                <small style="color:var(--text-muted)">当前 ${iconStyle === "precision" ? "C" : "A"}</small>
+              </button>
               <button class="dropdown-item" data-action="open-settings">
-                <span>扫描与托盘设置…</span>
+                <span>扫描、图标与托盘设置…</span>
               </button>
               <button class="dropdown-item" data-action="import-dict">
                 <span>导入外部离线字典 (.json)</span>

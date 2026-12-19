@@ -1,5 +1,5 @@
 import { BUILTIN_TOOLS } from "../builtinTools";
-import { ICONS, escapeHtml, highlightText } from "../icons";
+import { ICONS, escapeHtml, highlightText, renderGlyph } from "../icons";
 import type {
   BuiltinToolId,
   CmdTemplate,
@@ -966,7 +966,7 @@ function renderGlossaryTab(st: BuiltinToolModalState): string {
             ${
               item.example
                 ? `<div style="font-size:11.5px;color:var(--text-muted);">
-                    💡 场景：${highlightText(item.example, st.glossarySearch)}
+                    场景：${highlightText(item.example, st.glossarySearch)}
                   </div>`
                 : ""
             }
@@ -1034,13 +1034,13 @@ function renderSiteVaultBody(st: BuiltinToolModalState): string {
         class="capsule-btn check-toggle ${st.vaultOnlyWithCred ? "active" : ""}"
         data-action="bt-vault-toggle-only-cred"
       >
-        🔑 仅看已存账号 (${savedCount})
+        ${renderGlyph("key", 13, "precision")}<span>仅看已存账号 (${savedCount})</span>
       </button>
       <div style="margin-left:auto;display:flex;gap:6px;flex-wrap:wrap;">
-        <button class="btn btn-sm" data-action="bt-vault-export" title="导出加密 .tsvault 单文件用于换电脑迁移">📤 导出 .tsvault</button>
-        <button class="btn btn-sm" data-action="bt-vault-import" title="导入加密 .tsvault 备份">📥 导入</button>
+        <button class="btn btn-sm" data-action="bt-vault-export" title="导出加密 .tsvault 单文件用于换电脑迁移">${renderGlyph("upload", 13, "precision")}<span>导出 .tsvault</span></button>
+        <button class="btn btn-sm" data-action="bt-vault-import" title="导入加密 .tsvault 备份">${renderGlyph("download", 13, "precision")}<span>导入</span></button>
         <button class="btn btn-sm" data-action="bt-vault-toggle-master-panel">
-          🔒 ${vault.has_master_password ? "主密码设置" : "设主密码锁"}
+          ${renderGlyph("lock", 13, "precision")}<span>${vault.has_master_password ? "主密码设置" : "设主密码锁"}</span>
         </button>
         ${
           vault.has_master_password
@@ -1131,7 +1131,7 @@ function renderSiteVaultBody(st: BuiltinToolModalState): string {
                 )}</span>
                 ${
                   s.has_credential
-                    ? `<span class="pill pill-atlas-linked" title="已保存加密账号/密码">🔑</span>`
+                    ? `<span class="pill pill-atlas-linked" title="已保存加密账号/密码">${renderGlyph("key", 12, "precision")}</span>`
                     : ""
                 }
               </div>
@@ -1187,7 +1187,7 @@ function renderSiteVaultBody(st: BuiltinToolModalState): string {
 
           <div class="info-kv-box" style="border-color:rgba(0,122,255,0.28);">
             <div class="form-label" style="margin-bottom:8px;">
-              <span>🔑 专属本地加密账号密码（AES-256-GCM 密文存于 data/site_vault.enc.json）</span>
+              <span class="inline-ico-text">${renderGlyph("key", 14, "precision")}<span>专属本地加密账号密码（AES-256-GCM 密文存于 data/site_vault.enc.json）</span></span>
               ${
                 selected.updated_at
                   ? `<span style="font-weight:400;color:var(--text-muted);">更新于 ${escapeHtml(
@@ -1230,7 +1230,7 @@ function renderSiteVaultBody(st: BuiltinToolModalState): string {
                   ${st.vaultShowPwd ? "隐藏" : "显示"}
                 </button>
                 <button class="btn btn-sm" data-action="bt-vault-gen-pwd" title="离线随机生成 16 位高强度密码">
-                  🎲 生成
+                  ${renderGlyph("dice", 13, "precision")}<span>生成</span>
                 </button>
                 <button
                   class="btn btn-sm"
@@ -1244,7 +1244,7 @@ function renderSiteVaultBody(st: BuiltinToolModalState): string {
 
             <div class="form-group">
               <label class="form-label">
-                <span>🛡️ 离线 2FA 动态验证器（TOTP Base32 密钥，可选）</span>
+                <span class="inline-ico-text">${renderGlyph("shield", 14, "precision")}<span>离线 2FA 动态验证器（TOTP Base32 密钥，可选）</span></span>
                 ${
                   selected.totp_code
                     ? `<button class="totp-code-pill" data-action="copy-secret" data-val="${escapeHtml(
@@ -1306,10 +1306,10 @@ function renderCryptoLockBody(st: BuiltinToolModalState): string {
   return `
     <div style="display:flex;gap:8px;margin-bottom:12px;">
       <button class="capsule-btn ${st.cryptoTab === "hash" ? "active" : ""}" data-action="bt-crypto-tab" data-tab="hash">
-        🛡️ 文件防篡改哈希校验 (MD5 / SHA-256 / SHA-512)
+        ${renderGlyph("shield", 14, "precision")}<span>文件防篡改哈希校验 (MD5 / SHA-256 / SHA-512)</span>
       </button>
       <button class="capsule-btn ${st.cryptoTab === "lock" ? "active" : ""}" data-action="bt-crypto-tab" data-tab="lock">
-        🔐 AES-256-GCM 离线文件加解密 (.tslock)
+        ${renderGlyph("lock", 14, "precision")}<span>AES-256-GCM 离线文件加解密 (.tslock)</span>
       </button>
     </div>
 
@@ -1350,9 +1350,9 @@ function renderCryptoLockBody(st: BuiltinToolModalState): string {
                       <strong>${escapeHtml(r.file_name)}</strong>
                       ${
                         matched
-                          ? `<span class="pill" style="background:#22c55e;color:#fff;">✅ 哈希完全一致</span>`
+                          ? `<span class="pill" style="background:#22c55e;color:#fff;">${renderGlyph("check", 12, "precision")}<span>哈希完全一致</span></span>`
                           : mismatched
-                            ? `<span class="pill" style="background:#ef4444;color:#fff;">⚠️ 哈希不匹配</span>`
+                            ? `<span class="pill" style="background:#ef4444;color:#fff;">${ICONS.warning}<span>哈希不匹配</span></span>`
                             : `<span style="font-size:11.5px;color:var(--text-muted);">${(r.size_bytes / 1024).toFixed(1)} KB</span>`
                       }
                     </div>
@@ -1380,14 +1380,14 @@ function renderCryptoLockBody(st: BuiltinToolModalState): string {
           <input id="bt-crypto-pwd" class="form-control" type="password" value="${escapeHtml(st.cryptoPassword)}" placeholder="输入加密或解密口令…" />
         </div>
         <div style="display:flex;gap:8px;">
-          <button class="btn btn-primary" data-action="bt-crypto-encrypt" ${st.busy ? "disabled" : ""}>🔐 离线加密 (.tslock)</button>
-          <button class="btn" data-action="bt-crypto-decrypt" ${st.busy ? "disabled" : ""}>🔓 离线解密还原</button>
+          <button class="btn btn-primary" data-action="bt-crypto-encrypt" ${st.busy ? "disabled" : ""}>${renderGlyph("lock", 14, "precision")}<span>离线加密 (.tslock)</span></button>
+          <button class="btn" data-action="bt-crypto-decrypt" ${st.busy ? "disabled" : ""}>${renderGlyph("unlock", 14, "precision")}<span>离线解密还原</span></button>
         </div>
         ${
           st.cryptoResult
             ? `<div style="margin-top:12px;padding:10px 12px;border-radius:10px;background:var(--accent-soft);display:flex;justify-content:space-between;align-items:center;gap:8px;">
-                <span style="font-size:12.5px;">✅ ${escapeHtml(st.cryptoResult.summary)}</span>
-                <button class="btn btn-sm" data-action="reveal-local-path" data-path="${escapeHtml(st.cryptoResult.output_path)}">📂 打开位置</button>
+                <span class="inline-ico-text" style="font-size:12.5px;">${renderGlyph("check", 14, "precision")}<span>${escapeHtml(st.cryptoResult.summary)}</span></span>
+                <button class="btn btn-sm" data-action="reveal-local-path" data-path="${escapeHtml(st.cryptoResult.output_path)}">${ICONS.folder}<span>打开位置</span></button>
               </div>`
             : ""
         }
@@ -1455,9 +1455,9 @@ function renderSaveShelfBody(st: BuiltinToolModalState): string {
                             .map(
                               (sf) => `
                           <div style="display:flex;align-items:center;justify-content:space-between;padding:4px 0;font-size:12px;">
-                            <span>📦 ${escapeHtml(sf.file_name)} <small style="color:var(--text-muted)">(${escapeHtml(
+                            <span class="inline-ico-text">${renderGlyph("zip", 14, "precision")}<span>${escapeHtml(sf.file_name)} <small style="color:var(--text-muted)">(${escapeHtml(
                                 sf.formatted_size
-                              )})</small></span>
+                              )})</small></span></span>
                             <button
                               class="btn btn-sm"
                               data-action="bt-save-restore"

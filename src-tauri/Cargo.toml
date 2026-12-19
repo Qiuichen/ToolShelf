@@ -1,6 +1,6 @@
 [package]
 name = "toolshelf"
-version = "3.0.0"
+version = "3.1.0"
 description = "ToolShelf — 跨平台纯离线小工具扫描与图鉴管理器（Windows / macOS / Linux）"
 authors = ["ToolShelf Contributors"]
 edition = "2021"

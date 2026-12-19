@@ -1,12 +1,13 @@
-import { BUILTIN_CATEGORIES, BUILTIN_TOOLS } from "../builtinTools";
-import { escapeHtml } from "../icons";
+import { BUILTIN_CATEGORIES, BUILTIN_TOOLS, getBuiltinToolIcon } from "../builtinTools";
+import { escapeHtml, getIconStyle, renderGlyph } from "../icons";
 
 export function renderStudioView(): string {
+  const icoSize = getIconStyle() === "squircle" ? 36 : 22;
   return `
     <div class="workspace-page" data-scroll-preserve="studio">
       <div class="workspace-header">
         <div>
-          <h2>🧰 内置离线工坊 (Built-in Studio)</h2>
+          <h2 class="inline-ico-heading">${renderGlyph("studio", getIconStyle() === "squircle" ? 28 : 22)}<span>内置离线工坊 (Built-in Studio)</span></h2>
           <p>共 ${BUILTIN_TOOLS.length} 款开箱即用的纯离线高频工具，零联网、零上传、数据全部保存在本地 data/ 目录</p>
         </div>
       </div>
@@ -22,7 +23,7 @@ export function renderStudioView(): string {
                   (t) => `
                 <button class="studio-card" data-action="open-builtin" data-id="${t.id}">
                   <div class="studio-card-top">
-                    <span class="studio-card-icon">${t.svgIcon}</span>
+                    <span class="studio-card-icon ${getIconStyle() === "squircle" ? "is-bare" : ""}">${getBuiltinToolIcon(t.id, icoSize)}</span>
                     <div class="studio-card-title">${escapeHtml(t.name)}</div>
                   </div>
                   <p class="studio-card-desc">${escapeHtml(t.summary)}</p>

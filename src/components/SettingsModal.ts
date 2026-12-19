@@ -1,4 +1,4 @@
-import { ICONS, escapeHtml } from "../icons";
+import { ICONS, escapeHtml, renderGlyph } from "../icons";
 import type { AppConfig, StorageInfo } from "../types";
 
 export const DEFAULT_BLACKLIST_PATTERNS: string[] = [
@@ -27,6 +27,7 @@ export interface SettingsDraft {
   max_exes_per_dir: number;
   hide_runtimes: boolean;
   minimize_to_tray: boolean;
+  icon_style: "precision" | "squircle";
   blacklist_text: string;
 }
 
@@ -37,6 +38,7 @@ export function createSettingsDraft(cfg: AppConfig): SettingsDraft {
     max_exes_per_dir: cfg.max_exes_per_dir,
     hide_runtimes: cfg.hide_runtimes,
     minimize_to_tray: Boolean(cfg.minimize_to_tray),
+    icon_style: cfg.icon_style === "squircle" ? "squircle" : "precision",
     blacklist_text: cfg.exe_blacklist.join("\n"),
   };
 }
@@ -132,6 +134,36 @@ export function renderSettingsModal(
                 max="200"
                 value="${draft.max_exes_per_dir}"
               />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label"><span>界面图标设计体系（C 默认精密线条 / A 苹果彩釉徽章）</span></label>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+              <button
+                type="button"
+                class="icon-theme-opt ${draft.icon_style === "precision" ? "active" : ""}"
+                data-action="settings-pick-icon-style"
+                data-style="precision"
+              >
+                ${renderGlyph("atlas", 20, "precision")}
+                <div>
+                  <div style="font-weight:600;font-size:12.5px;">C · 极细精密线条（默认）</div>
+                  <div style="font-size:11px;color:var(--text-muted);">Raycast / Vercel 单色 1.5px 光学线</div>
+                </div>
+              </button>
+              <button
+                type="button"
+                class="icon-theme-opt ${draft.icon_style === "squircle" ? "active" : ""}"
+                data-action="settings-pick-icon-style"
+                data-style="squircle"
+              >
+                ${renderGlyph("atlas", 22, "squircle")}
+                <div>
+                  <div style="font-weight:600;font-size:12.5px;">A · Apple 彩釉圆角徽章</div>
+                  <div style="font-size:11px;color:var(--text-muted);">macOS 系统设置渐变超椭圆徽章</div>
+                </div>
+              </button>
             </div>
           </div>
 

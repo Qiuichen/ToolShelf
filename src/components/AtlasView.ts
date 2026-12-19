@@ -3,7 +3,7 @@ import {
   type BuiltinToolDef,
   isBuiltinCategory,
 } from "../builtinTools";
-import { ICONS, escapeHtml, getCategorySvg, highlightText } from "../icons";
+import { ICONS, escapeHtml, getCategorySvg, highlightText, renderGlyph } from "../icons";
 import type { AtlasItem, AtlasSortMode, AtlasStatusFilter } from "../types";
 
 export interface AtlasViewProps {
@@ -128,7 +128,7 @@ function renderBuiltinPinnedSection(
   if (pinnedState === "collapsed" && !query) {
     return `
       <div class="builtin-pinned-collapsed">
-        <span class="builtin-pinned-title" style="font-size:12.5px;">⚡ 内置免装 (${BUILTIN_TOOLS.length})</span>
+        <span class="builtin-pinned-title inline-ico-text" style="font-size:12.5px;">${renderGlyph("workflows", 14, "precision")}<span>内置免装 (${BUILTIN_TOOLS.length})</span></span>
         ${BUILTIN_TOOLS.map(
           (t) => `
           <button
@@ -150,8 +150,9 @@ function renderBuiltinPinnedSection(
   return `
     <section class="builtin-pinned-wrap">
       <div class="builtin-pinned-header">
-        <div class="builtin-pinned-title">
-          <span>⚡ 内置轻量离线工具（置顶 · 免下载点开即用）</span>
+        <div class="builtin-pinned-title inline-ico-text">
+          ${renderGlyph("workflows", 15, "precision")}
+          <span>内置轻量离线工具（置顶 · 免下载点开即用）</span>
           <span class="status-badge-lit">${matched.length} 款自带</span>
         </div>
         ${
@@ -227,8 +228,9 @@ export function renderAtlasView(props: AtlasViewProps): string {
   if (viewingBuiltinCat) {
     contentHtml = `
       <div class="atlas-cat-heading">
-        <div class="atlas-cat-title">
-          <span>⚡ ${escapeHtml(props.selectedCategory)}（内置免装 · 100% 纯离线）</span>
+        <div class="atlas-cat-title inline-ico-text">
+          ${renderGlyph("studio", 15, "precision")}
+          <span>${escapeHtml(props.selectedCategory)}（内置免装 · 100% 纯离线）</span>
         </div>
         <span class="nav-badge has-lit">${builtinInCat.length} 款开箱即用</span>
       </div>

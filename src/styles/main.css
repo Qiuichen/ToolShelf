@@ -2788,3 +2788,125 @@ textarea.form-control {
   margin-top: 12px;
   background: #ffffff;
 }
+
+
+/* ==================== ToolShelf v3.1 Dual SVG Icon System (C: Precision + A: Squircle) ==================== */
+
+.ts-ico,
+.ts-logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  line-height: 0;
+}
+
+.ts-ico-linear {
+  color: currentColor;
+}
+
+.ts-ico-squircle {
+  border-radius: 26%;
+  color: #ffffff;
+  box-shadow:
+    0 2px 5px rgba(0, 0, 0, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.36);
+}
+
+.ts-logo-squircle {
+  border-radius: 26%;
+  background: linear-gradient(145deg, #0a84ff 0%, #4f46e5 100%);
+  box-shadow:
+    0 2px 8px rgba(10, 132, 255, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.42);
+}
+
+.ts-logo-linear {
+  border-radius: 24%;
+  border: 1.5px solid var(--text-primary);
+  color: var(--text-primary);
+}
+
+.icon-style-btn.is-squircle {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.inline-ico-heading,
+.inline-ico-text,
+.bento-h3 {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.inline-ico-text {
+  gap: 5px;
+}
+
+.studio-card-icon.is-bare {
+  background: transparent;
+  width: auto;
+  height: auto;
+}
+
+.icon-theme-opt {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1.5px solid var(--border-color);
+  background: var(--bg-subtle);
+  color: var(--text-primary);
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.icon-theme-opt:hover {
+  border-color: var(--accent);
+}
+
+.icon-theme-opt.active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.chip-icon {
+  display: inline-flex;
+  align-items: center;
+}
+
+.wf-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.wf-tile-icon {
+  display: inline-flex;
+  align-items: center;
+  margin-bottom: 2px;
+}
+
+.nav-label .ts-ico {
+  opacity: 0.88;
+}
+
+.nav-item.active .nav-label .ts-ico-linear {
+  opacity: 1;
+  color: var(--accent);
+}
+
+.btn .ts-ico {
+  pointer-events: none;
+}
+
+.builtin-card-icon:has(.ts-ico-squircle),
+.card-icon-lit:has(.ts-ico-squircle) {
+  background: transparent;
+  box-shadow: none;
+}

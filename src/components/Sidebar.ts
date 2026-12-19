@@ -1,5 +1,5 @@
 import { BUILTIN_CATEGORIES, BUILTIN_TOOLS } from "../builtinTools";
-import { escapeHtml, getCategorySvg } from "../icons";
+import { escapeHtml, getCategorySvg, getIconStyle, renderGlyph } from "../icons";
 import type {
   ActiveView,
   AppItem,
@@ -32,36 +32,37 @@ export function renderSidebar(props: SidebarProps): string {
   const visibleApps = nonRuntimeApps.filter((a) => !a.hidden);
   const atlasLit = props.atlas.filter((x) => x.is_downloaded).length;
   const atlasTotal = props.atlas.length;
+  const icoSize = getIconStyle() === "squircle" ? 20 : 17;
 
   const primaryNav = `
     <div class="sidebar-group-title">工作台</div>
     <button class="nav-item ${props.activeView === "home" ? "active" : ""}" data-action="switch-view" data-view="home">
-      <span class="nav-label"><span class="nav-emoji">🏠</span><span>主页工作台</span></span>
-      ${props.shelfCount > 0 ? `<span class="nav-badge has-lit" title="灵动暂存岛文件数">🏝️ ${props.shelfCount}</span>` : ""}
+      <span class="nav-label">${renderGlyph("home", icoSize)}<span>主页工作台</span></span>
+      ${props.shelfCount > 0 ? `<span class="nav-badge has-lit" title="灵动暂存岛文件数">${renderGlyph("island", 13, "precision")} ${props.shelfCount}</span>` : ""}
     </button>
     <button class="nav-item ${props.activeView === "my_tools" ? "active" : ""}" data-action="switch-view" data-view="my_tools">
-      <span class="nav-label"><span class="nav-emoji">📦</span><span>我的工具</span></span>
+      <span class="nav-label">${renderGlyph("tools", icoSize)}<span>我的工具</span></span>
       <span class="nav-badge">${visibleApps.length}</span>
     </button>
     <button class="nav-item ${props.activeView === "atlas" ? "active" : ""}" data-action="switch-view" data-view="atlas">
-      <span class="nav-label"><span class="nav-emoji">🗺️</span><span>小工具图鉴</span></span>
+      <span class="nav-label">${renderGlyph("atlas", icoSize)}<span>小工具图鉴</span></span>
       <span class="nav-badge">${atlasLit}/${atlasTotal}</span>
     </button>
 
     <div class="sidebar-group-title" style="margin-top:8px;">效率与生态</div>
     <button class="nav-item ${props.activeView === "workflows" ? "active" : ""}" data-action="switch-view" data-view="workflows">
-      <span class="nav-label"><span class="nav-emoji">⚡</span><span>快捷指令</span></span>
+      <span class="nav-label">${renderGlyph("workflows", icoSize)}<span>快捷指令</span></span>
       <span class="nav-badge">${props.workflowsCount}</span>
     </button>
     <button class="nav-item ${props.activeView === "studio" ? "active" : ""}" data-action="switch-view" data-view="studio">
-      <span class="nav-label"><span class="nav-emoji">🧰</span><span>内置工坊</span></span>
+      <span class="nav-label">${renderGlyph("studio", icoSize)}<span>内置工坊</span></span>
       <span class="nav-badge">${BUILTIN_TOOLS.length}</span>
     </button>
     <button class="nav-item ${props.activeView === "search" ? "active" : ""}" data-action="switch-view" data-view="search">
-      <span class="nav-label"><span class="nav-emoji">🔍</span><span>本地秒搜</span></span>
+      <span class="nav-label">${renderGlyph("search", icoSize)}<span>本地秒搜</span></span>
     </button>
     <button class="nav-item ${props.activeView === "dna_plugins" ? "active" : ""}" data-action="switch-view" data-view="dna_plugins">
-      <span class="nav-label"><span class="nav-emoji">🧳</span><span>行李箱 & 插件</span></span>
+      <span class="nav-label">${renderGlyph("dna", icoSize)}<span>行李箱 & 插件</span></span>
       ${props.pluginsCount > 0 ? `<span class="nav-badge">${props.pluginsCount}</span>` : ""}
     </button>
   `;
@@ -109,7 +110,7 @@ function renderMyToolsSubFilters(
     { key: "all", label: "全部工具", count: visibleApps.length },
     { key: "installed", label: "已安装软件", count: installedCount },
     { key: "portable", label: "绿色便携工具", count: portableCount },
-    { key: "favorites", label: "已收藏 (★)", count: favCount },
+    { key: "favorites", label: "已收藏", count: favCount },
     { key: "hidden", label: "已隐藏", count: hiddenCount },
   ];
 

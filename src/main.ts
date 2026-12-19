@@ -37,7 +37,7 @@ import {
   type WorkflowsViewState,
   renderWorkflowsView,
 } from "./components/WorkflowsView";
-import { escapeHtml } from "./icons";
+import { escapeHtml, setIconStyle } from "./icons";
 import type {
   ActiveView,
   AppConfig,
@@ -114,6 +114,7 @@ const state: UIState = {
     focus_mode: "all",
     focus_groups: {},
     minimize_to_tray: false,
+    icon_style: "precision",
   },
   storage: {
     data_dir: "./data",
@@ -349,6 +350,7 @@ function syncSettingsDraftFromDom(): void {
 }
 
 function renderApp(): void {
+  setIconStyle(state.config.icon_style);
   const root = document.getElementById("app");
   if (!root) return;
 
@@ -690,6 +692,7 @@ async function saveSettingsInternal(triggerScan: boolean): Promise<void> {
     max_exes_per_dir: draft.max_exes_per_dir,
     hide_runtimes: draft.hide_runtimes,
     minimize_to_tray: draft.minimize_to_tray,
+    icon_style: draft.icon_style,
     exe_blacklist: blacklist,
   };
 
@@ -814,6 +817,30 @@ document.addEventListener("click", async (ev) => {
       state.config = { ...state.config, focus_mode: next };
       renderApp();
       void api.saveSettings(state.config);
+      break;
+    }
+
+    case "toggle-icon-style": {
+      const nextStyle = state.config.icon_style === "squircle" ? "precision" : "squircle";
+      state.config = { ...state.config, icon_style: nextStyle };
+      state.exportMenuOpen = false;
+      setIconStyle(nextStyle);
+      renderApp();
+      void api.saveSettings(state.config);
+      showToast(
+        nextStyle === "precision"
+          ? "已切换为图标风格 C：极细精密线条（默认）"
+          : "已切换为图标风格 A：Apple SF 彩釉圆角徽章"
+      );
+      break;
+    }
+
+    case "settings-pick-icon-style": {
+      if (!state.settingsDraft) break;
+      syncSettingsDraftFromDom();
+      const s = actionEl.getAttribute("data-style") === "squircle" ? "squircle" : "precision";
+      state.settingsDraft.icon_style = s;
+      renderApp();
       break;
     }
 
@@ -1500,8 +1527,10 @@ document.addEventListener("click", async (ev) => {
     // =========================================================================
     // Built-in Offline Tools Modal Actions
     // =========================================================================
+    case "open-builtin":
     case "open-builtin-tool": {
-      const bid = actionEl.getAttribute("data-builtin-id") as BuiltinToolId | null;
+      const bid = (actionEl.getAttribute("data-builtin-id") ||
+        actionEl.getAttribute("data-id")) as BuiltinToolId | null;
       if (!bid) break;
       state.builtinModal.activeTool = bid;
       state.drawerTarget = null;
@@ -2932,7 +2961,7 @@ async function init(): Promise<void> {
             state.activeView = "home";
           }
           renderApp();
-          showToast(`🏝️ 已暂存 ${paths.length} 项到灵动暂存岛，可随时复制/移动/打包或运行流水线`);
+          showToast(`已暂存 ${paths.length} 项到灵动暂存岛，可随时复制/移动/打包或运行流水线`);
         }
       } catch (err) {
         showToast(String(err));
